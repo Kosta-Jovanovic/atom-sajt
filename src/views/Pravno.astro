@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { t, formatDatum, type Jezik } from '../i18n';
+const { jezik, stranica } = Astro.props as { jezik: Jezik; stranica: 'privatnost' | 'uslovi-koriscenja' };
+const tx = t(jezik);
+const unos = (await getEntry('pravno', `${jezik}/${stranica}`))!;
+const { Content } = await render(unos);
+---
+<Base jezik={jezik} naslov={unos.data.naslov}>
+  <PageHero nadnaslov={`${tx.pravno.azurirano}: ${formatDatum(unos.data.azurirano, jezik)}`} naslov={unos.data.naslov} />
+  <article class="section"><div class="wrap prose"><Content /></div></article>
+</Base>

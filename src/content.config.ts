@@ -13,4 +13,13 @@ const vesti = defineCollection({
   }),
 });
 
-export const collections = { vesti };
+// Pravne stranice: src/content/pravno/sr/*.md i src/content/pravno/en/*.md
+const pravno = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pravno' }),
+  schema: z.object({
+    naslov: z.string(),
+    azurirano: z.coerce.date(),
+  }),
+});
+
+export const collections = { vesti, pravno };

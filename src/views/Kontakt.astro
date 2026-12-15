@@ -18,7 +18,7 @@ const stavke = [
     <div class="wrap">
       <dl>
         {stavke.map((s) => (
-          <div class="red reveal">
+          <div class="red">
             <dt>{s.n}</dt>
             <dd>{s.href ? <a href={s.href} rel={s.href.startsWith('http') ? 'noopener' : undefined}>{s.v}</a> : s.v}</dd>
           </div>

@@ -32,6 +32,10 @@ const godina = new Date().getFullYear();
     </div>
     <div class="bottom">
       <span>© {godina} ATOM</span>
+      <span class="pravno">
+        <a href={putanja(jezik, '/privatnost/')}>{tx.pravno.privatnost}</a>
+        <a href={putanja(jezik, '/uslovi-koriscenja/')}>{tx.pravno.uslovi}</a>
+      </span>
       <span class="slogan">{tx.slogan}</span>
     </div>
   </div>
@@ -48,5 +52,6 @@ const godina = new Date().getFullYear();
   a { color: var(--muted); text-decoration: none; width: fit-content; }
   a:hover { color: var(--accent-text); }
   .bottom { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+  .pravno { display: flex; gap: 20px; }
   .slogan { font-family: var(--font-naslovi); font-weight: 700; color: var(--accent-text); }
 </style>

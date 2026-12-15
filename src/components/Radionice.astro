@@ -11,7 +11,7 @@ const stavke = t(jezik).radionice.stavke;
 ---
 <ol class="lista">
   {stavke.map((r, i) => (
-    <li class="red reveal">
+    <li class="red">
       <span class="broj">{String(i + 1).padStart(2, '0')}</span>
       <div class="foto">
         {slike[i] ? <Image src={slike[i]!} alt={r.alt} width={480} /> : <div class="znak"><Image src={mark} alt="" width={120} height={120} /></div>}

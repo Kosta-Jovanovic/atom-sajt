@@ -7,7 +7,7 @@ const vesti = limit ? sve.slice(0, limit) : sve;
 ---
 <ul class="vesti">
   {vesti.map((v) => (
-    <li class="reveal">
+    <li >
       <a href={putanja(jezik, `/vesti/${v.slug}/`)} class="vest">
         <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
         <span class="naslov">{v.data.naslov}</span>

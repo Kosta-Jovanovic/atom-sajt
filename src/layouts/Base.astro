@@ -27,11 +27,14 @@ const enUrl = new URL(drugiJezik(put, 'en'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{punNaslov}</title>
     <meta name="description" content={opisStr} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={new URL(put, Astro.site)} />
-    <link rel="alternate" hreflang="sr" href={srUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={srUrl} />
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="sr" href={srUrl} />}
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="x-default" href={srUrl} />}
     <meta property="og:title" content={punNaslov} />
     <meta property="og:description" content={opisStr} />
     <meta property="og:locale" content={tx.ogLocale} />
@@ -64,13 +67,5 @@ const enUrl = new URL(drugiJezik(put, 'en'), Astro.site);
       <slot />
     </main>
     <Footer jezik={jezik} />
-    <script>
-      // Pojavljivanje elemenata pri skrolovanju
-      const io = new IntersectionObserver(
-        (unosi) => unosi.forEach((u) => { if (u.isIntersecting) { u.target.classList.add('vidljivo'); io.unobserve(u.target); } }),
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    </script>
   </body>
 </html>

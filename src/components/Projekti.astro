@@ -9,7 +9,7 @@ const { jezik } = Astro.props as { jezik: Jezik };
 const p = t(jezik).projekti;
 ---
 <div class="projekti">
-  <article id="proton" class="projekat reveal">
+  <article id="proton" class="projekat">
     <div class="slika">
       <Image src={protonFinale} alt={p.proton.slikaAlt} width={900} />
     </div>
@@ -20,7 +20,7 @@ const p = t(jezik).projekti;
       <p class="podrska">{p.proton.podrska}</p>
     </div>
   </article>
-  <article id="atomcast" class="projekat obrnuto reveal">
+  <article id="atomcast" class="projekat obrnuto">
     <div class="slika ac">
       <Image src={atomcastLogo} alt="ATOMCast" width={240} height={240} class="ac-logo" />
       <Image src={atomcastEp1} alt={p.atomcast.slikaAlt} height={300} class="ac-ep" />

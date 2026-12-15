@@ -94,6 +94,7 @@ export default {
     dugme: 'Kontaktirajte nas',
   },
   slogan: 'Istražuj. Uči. Stvaraj.',
+  pravno: { privatnost: 'Politika privatnosti', uslovi: 'Uslovi korišćenja', azurirano: 'Poslednja izmena' },
   podnozje: {
     kontakt: 'Kontakt',
     pratite: 'Pratite nas',

@@ -14,19 +14,19 @@ const tx = t(jezik);
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-tekst">
-        <p class="eyebrow reveal">{tx.hero.nadnaslov}</p>
-        <h1 class="reveal" data-delay="1">
+        <p class="eyebrow">{tx.hero.nadnaslov}</p>
+        <h1 >
           {tx.hero.naslov.map((rec, i) => (
             <span class:list={['rec', { naglasak: i === tx.hero.naslov.length - 1 }]}>{rec}</span>
           ))}
         </h1>
-        <p class="lead reveal" data-delay="2">{tx.hero.tekst}</p>
-        <div class="dugmad reveal" data-delay="3">
+        <p class="lead">{tx.hero.tekst}</p>
+        <div class="dugmad">
           <a href={putanja(jezik, '/radionice-i-projekti/')} class="btn btn-primary">{tx.hero.dugme1}</a>
           <a href={putanja(jezik, '/o-nama/')} class="btn btn-ghost">{tx.hero.dugme2}</a>
         </div>
       </div>
-      <figure class="hero-vizual reveal" data-delay="2">
+      <figure class="hero-vizual">
         <Atom>
           <Image src={glavna} alt={tx.hero.slikaAlt} width={900} loading="eager" />
         </Atom>
@@ -45,7 +45,7 @@ const tx = t(jezik);
 
   <section class="section">
     <div class="wrap">
-      <header class="glava reveal">
+      <header class="glava">
         <p class="eyebrow">{tx.projekti.nadnaslov}</p>
         <h2 class="h2">{tx.projekti.naslov}</h2>
       </header>
@@ -55,7 +55,7 @@ const tx = t(jezik);
 
   <section class="section tamnija">
     <div class="wrap">
-      <header class="red-glava reveal">
+      <header class="red-glava">
         <h2 class="h2">{tx.radionice.naslov}</h2>
         <a class="link-arrow" href={putanja(jezik, '/radionice-i-projekti/')}>{tx.ui.sveRadionice} <span>→</span></a>
       </header>
@@ -65,9 +65,9 @@ const tx = t(jezik);
 
   <section class="section">
     <div class="wrap o-nama">
-      <p class="eyebrow reveal">{tx.oNama.nadnaslov}</p>
-      <p class="izjava reveal">{tx.oNama.misija}</p>
-      <div class="mv reveal">
+      <p class="eyebrow">{tx.oNama.nadnaslov}</p>
+      <p class="izjava">{tx.oNama.misija}</p>
+      <div class="mv">
         <div>
           <h3>{tx.oNama.vizijaNaslov}</h3>
           <p>{tx.oNama.vizija}</p>
@@ -88,7 +88,7 @@ const tx = t(jezik);
 
   <section class="section">
     <div class="wrap">
-      <header class="red-glava reveal">
+      <header class="red-glava">
         <h2 class="h2">{tx.meni.vesti}</h2>
         <a class="link-arrow" href={putanja(jezik, '/vesti/')}>{tx.ui.sveVesti} <span>→</span></a>
       </header>

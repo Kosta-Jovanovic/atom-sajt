@@ -96,6 +96,7 @@ const en: typeof sr = {
     dugme: 'Contact us',
   },
   slogan: 'Explore. Learn. Create.',
+  pravno: { privatnost: 'Privacy policy', uslovi: 'Terms of use', azurirano: 'Last updated' },
   podnozje: {
     kontakt: 'Contact',
     pratite: 'Follow us',

@@ -3,9 +3,9 @@ const { nadnaslov, naslov, uvod } = Astro.props;
 ---
 <section class="page-hero">
   <div class="wrap">
-    {nadnaslov && <p class="eyebrow reveal"><Fragment set:html={nadnaslov} /></p>}
-    <h1 class="reveal" data-delay="1">{naslov}</h1>
-    {uvod && <p class="lead reveal" data-delay="2">{uvod}</p>}
+    {nadnaslov && <p class="eyebrow"><Fragment set:html={nadnaslov} /></p>}
+    <h1 >{naslov}</h1>
+    {uvod && <p class="lead">{uvod}</p>}
     <slot />
   </div>
 </section>
