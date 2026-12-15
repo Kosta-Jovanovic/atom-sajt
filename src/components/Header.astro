@@ -4,6 +4,7 @@ import { t, putanja, drugiJezik, type Jezik } from '../i18n';
 const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
 const meni = [
+  { href: putanja(jezik, '/'), tekst: tx.meni.pocetna, tacno: true },
   { href: putanja(jezik, '/o-nama/'), tekst: tx.meni.oNama },
   { href: putanja(jezik, '/radionice-i-projekti/'), tekst: tx.meni.projekti },
   { href: putanja(jezik, '/vesti/'), tekst: tx.meni.vesti },
@@ -18,7 +19,7 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
     </a>
     <nav id="glavni-meni" aria-label="Glavni meni" data-meni>
       {meni.map((s) => (
-        <a href={s.href} class="nav-link" aria-current={put.startsWith(s.href) ? 'page' : undefined}>{s.tekst}</a>
+        <a href={s.href} class="nav-link" aria-current={(s.tacno ? put === s.href : put.startsWith(s.href)) ? 'page' : undefined}>{s.tekst}</a>
       ))}
       <a href={putanja(jezik, '/kontakt/')} class="btn btn-primary nav-cta">{tx.meni.kontakt}</a>
     </nav>
@@ -61,16 +62,16 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
 
 <style>
   .site-header { position: fixed; inset: 0 0 auto; z-index: 50; padding: 18px 0; transition: background 0.3s, border-color 0.3s, padding 0.3s; border-bottom: 1px solid transparent; }
-  .site-header.skrolovano, .site-header.otvoren { background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--border); padding: 12px 0; }
+  .site-header.skrolovano, .site-header.otvoren { background: var(--bg); border-bottom-color: var(--border); padding: 12px 0; }
   .bar { display: flex; align-items: center; gap: 24px; }
   .brand { display: flex; margin-right: auto; }
   nav { display: flex; align-items: center; gap: 6px; }
-  .nav-link { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 14px; border-radius: 999px; transition: background 0.2s; }
-  .nav-link:hover { background: var(--surface-2); }
-  .nav-link[aria-current='page'] { color: var(--accent-text); }
+  .nav-link { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 12px; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+  .nav-link:hover { text-decoration: underline; text-decoration-color: var(--border); }
+  .nav-link[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); }
   .nav-cta { margin-left: 8px; padding: 11px 20px; font-size: 15px; }
   .alati { display: flex; gap: 8px; align-items: center; }
-  .alat { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px var(--font-tekst); text-decoration: none; letter-spacing: 0.04em; transition: border-color 0.2s; }
+  .alat { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px var(--font-tekst); text-decoration: none; letter-spacing: 0.04em; transition: border-color 0.2s; }
   .alat:hover { border-color: var(--accent); }
   .ikona { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   :global([data-theme='light']) .sunce, :global(:root:not([data-theme='light'])) .mesec { display: none; }

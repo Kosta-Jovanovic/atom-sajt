@@ -4,7 +4,7 @@ export default {
   ogLocale: 'sr_RS',
   naziv: 'Akademija za tehnološko obrazovanje i multidisciplinarni razvoj',
   opis: 'ATOM je udruženje iz Novog Sada koje mlade uči da nauku i tehnologiju istražuju, prave i primenjuju, kroz radionice, projekte, takmičenja i mentorstvo.',
-  meni: { oNama: 'O nama', projekti: 'Radionice i projekti', vesti: 'Vesti', kontakt: 'Kontakt' },
+  meni: { pocetna: 'Početna', oNama: 'O nama', projekti: 'Radionice i projekti', vesti: 'Vesti', kontakt: 'Kontakt' },
   ui: {
     preskoci: 'Preskoči na sadržaj',
     tema: 'Promeni temu (tamna/svetla)',

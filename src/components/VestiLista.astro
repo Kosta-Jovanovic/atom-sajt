@@ -5,23 +5,28 @@ const { jezik, limit } = Astro.props as { jezik: Jezik; limit?: number };
 const sve = await vestiNaJeziku(jezik);
 const vesti = limit ? sve.slice(0, limit) : sve;
 ---
-<div class="vesti">
-  {vesti.map((v, i) => (
-    <a href={putanja(jezik, `/vesti/${v.slug}/`)} class="card vest reveal" data-delay={String(i % 3)}>
-      <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
-      <span class="naslov">{v.data.naslov}</span>
-      <span class="opis">{v.data.kratakOpis}</span>
-      <span class="strelica" aria-hidden="true">→</span>
-    </a>
+<ul class="vesti">
+  {vesti.map((v) => (
+    <li class="reveal">
+      <a href={putanja(jezik, `/vesti/${v.slug}/`)} class="vest">
+        <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
+        <span class="naslov">{v.data.naslov}</span>
+        <span class="strelica" aria-hidden="true">→</span>
+      </a>
+    </li>
   ))}
-</div>
+</ul>
 
 <style>
-  .vesti { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
-  .vest { text-decoration: none; color: var(--text); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; }
-  time { font-size: 13px; color: var(--accent-text); font-weight: 600; letter-spacing: 0.04em; }
-  .naslov { font-family: var(--font-naslovi); font-size: 22px; font-weight: 700; line-height: 1.3; }
-  .opis { color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .strelica { margin-top: auto; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border); display: grid; place-items: center; transition: background 0.2s, color 0.2s, transform 0.2s; }
-  .vest:hover .strelica { background: var(--accent); color: var(--navy); border-color: var(--accent); transform: translateX(4px); }
+  .vesti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .vest { display: grid; grid-template-columns: 200px 1fr 40px; gap: 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  time { font-size: 14px; color: var(--muted); }
+  .naslov { font-family: var(--font-naslovi); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.3; }
+  .strelica { font-size: 22px; color: var(--accent-text); transition: transform 0.2s; justify-self: end; }
+  .vest:hover .naslov { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .vest:hover .strelica { transform: translateX(4px); }
+  @media (max-width: 700px) {
+    .vest { grid-template-columns: 1fr 24px; gap: 8px 16px; }
+    time { grid-column: 1 / -1; }
+  }
 </style>

@@ -1,8 +1,7 @@
 ---
 const { nadnaslov, naslov, uvod } = Astro.props;
 ---
-<section class="page-hero grid-bg">
-  <div class="glow" style="width:640px;height:420px;right:-160px;top:-120px;background:var(--glow-1);opacity:.8"></div>
+<section class="page-hero">
   <div class="wrap">
     {nadnaslov && <p class="eyebrow reveal"><Fragment set:html={nadnaslov} /></p>}
     <h1 class="reveal" data-delay="1">{naslov}</h1>

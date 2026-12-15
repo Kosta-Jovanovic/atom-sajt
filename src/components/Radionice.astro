@@ -9,32 +9,37 @@ const { jezik } = Astro.props as { jezik: Jezik };
 const slike = [paznja, cacak, null];
 const stavke = t(jezik).radionice.stavke;
 ---
-<div class="kartice">
+<ol class="lista">
   {stavke.map((r, i) => (
-    <article class="card kartica reveal" data-delay={String(i)}>
-      {slike[i] ? (
-        <div class="foto"><Image src={slike[i]!} alt={r.alt} width={640} /></div>
-      ) : (
-        <div class="foto znak"><Image src={mark} alt="" width={150} height={150} /></div>
-      )}
-      <div class="telo">
-        <p class="meta">{r.meta}</p>
-        <h3>{r.naslov}</h3>
-        <p>{r.opis}</p>
+    <li class="red reveal">
+      <span class="broj">{String(i + 1).padStart(2, '0')}</span>
+      <div class="foto">
+        {slike[i] ? <Image src={slike[i]!} alt={r.alt} width={480} /> : <div class="znak"><Image src={mark} alt="" width={120} height={120} /></div>}
       </div>
-    </article>
+      <div class="telo">
+        <h3>{r.naslov}</h3>
+        <p class="meta">{r.meta}</p>
+      </div>
+      <p class="opis">{r.opis}</p>
+    </li>
   ))}
-</div>
+</ol>
 
 <style>
-  .kartice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
-  .foto { height: 230px; overflow: hidden; background: var(--bg-2); }
-  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform 0.8s; }
-  .kartica:hover .foto :global(img) { transform: scale(1.05); }
-  .znak { display: grid; place-items: center; background: radial-gradient(circle, var(--glow-1), transparent 65%), #021c32; }
-  .znak :global(img) { width: 150px; height: 150px; object-fit: contain; animation: okret 30s linear infinite; }
-  @keyframes okret { to { transform: rotate(360deg); } }
-  .telo { padding: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
-  .meta { font-size: 13px; letter-spacing: 0.04em; color: var(--accent-text); font-weight: 600; }
-  h3 { font-size: 23px; font-weight: 700; color: var(--text); }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .red { display: grid; grid-template-columns: 48px 200px 1fr 1.2fr; gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .broj { font-family: var(--font-naslovi); font-weight: 700; color: var(--accent-text); font-size: 15px; }
+  .foto { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #021c32; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .znak { width: 100%; height: 100%; display: grid; place-items: center; }
+  .znak :global(img) { width: 60% !important; height: auto !important; object-fit: contain; }
+  .telo { display: flex; flex-direction: column; gap: 8px; }
+  h3 { font-size: 26px; font-weight: 700; line-height: 1.15; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .opis { color: var(--muted); font-size: 16px; line-height: 1.65; }
+  @media (max-width: 860px) {
+    .red { grid-template-columns: 120px 1fr; gap: 16px 20px; align-items: start; }
+    .broj { display: none; }
+    .opis { grid-column: 1 / -1; }
+  }
 </style>

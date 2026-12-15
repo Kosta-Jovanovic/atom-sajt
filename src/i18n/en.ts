@@ -6,7 +6,7 @@ const en: typeof sr = {
   ogLocale: 'en_GB',
   naziv: 'Academy for Technological Education and Multidisciplinary Development',
   opis: 'ATOM is a Novi Sad based association that helps young people explore, build and apply science and technology through workshops, projects, competitions and mentoring.',
-  meni: { oNama: 'About us', projekti: 'Workshops & projects', vesti: 'News', kontakt: 'Contact' },
+  meni: { pocetna: 'Home', oNama: 'About us', projekti: 'Workshops & projects', vesti: 'News', kontakt: 'Contact' },
   ui: {
     preskoci: 'Skip to content',
     tema: 'Toggle theme (dark/light)',
