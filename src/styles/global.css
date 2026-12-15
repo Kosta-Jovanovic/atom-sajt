@@ -1,0 +1,72 @@
+/* Boje iz ATOM brendbuka */
+:root {
+  --navy: #021c32;
+  --orange: #eb7407;
+  --orange-dark: #8a4a05; /* narandžasta za tekst na svetloj pozadini (prolazi kontrast) */
+  --cream: #eeddb8;
+  --paper: #fbf7ee;
+  --line: #e6d9bc;
+  --muted: #4a5a68;
+  --font-naslovi: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --font-tekst: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --sirina: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-tekst);
+  color: var(--navy);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-naslovi); margin: 0; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--orange-dark); }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--orange); color: var(--navy); padding: 10px 16px; border-radius: 8px; z-index: 10;
+}
+.skip-link:focus { left: 8px; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; }
+
+.eyebrow {
+  font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--orange-dark);
+}
+
+.btn {
+  display: inline-block; font-weight: 600; text-decoration: none;
+  padding: 15px 28px; border-radius: 8px; font-size: 17px;
+  border: 1.5px solid transparent;
+}
+.btn-primary { background: var(--orange); color: var(--navy); }
+.btn-primary:hover { background: #f59a45; }
+.btn-outline { border-color: var(--cream); color: var(--cream); }
+.btn-outline:hover { background: rgba(238, 221, 184, 0.1); }
+
+.link-arrow { font-weight: 600; text-decoration: none; }
+.link-arrow:hover { text-decoration: underline; }
+
+.section { padding: 96px 24px; }
+.section-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 40px; }
+.section-head h2, .page-title { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 800; }
+
+.page-hero { background: var(--navy); color: #fff; padding: 72px 24px; }
+.page-hero .eyebrow { color: var(--orange); }
+.page-hero p.lead { color: var(--cream); font-size: 20px; line-height: 1.55; max-width: 680px; margin-top: 16px; }
+
+.prose { font-size: 18px; line-height: 1.7; max-width: 720px; }
+.prose p + p, .prose p + h2, .prose h2 + p { margin-top: 1em; }
+.prose h2 { font-size: 28px; margin-top: 1.5em; }

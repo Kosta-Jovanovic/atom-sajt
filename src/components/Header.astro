@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-h.png';
+
+const meni = [
+  { href: '/o-nama/', tekst: 'O nama' },
+  { href: '/radionice-i-projekti/', tekst: 'Radionice i projekti' },
+  { href: '/vesti/', tekst: 'Vesti' },
+];
+const putanja = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" aria-label="ATOM, početna strana">
+      <Image src={logo} alt="STEM klub ATOM" height={56} densities={[1, 2]} class="logo" loading="eager" />
+    </a>
+    <nav aria-label="Glavni meni">
+      {meni.map((s) => (
+        <a href={s.href} aria-current={putanja.startsWith(s.href) ? 'page' : undefined}>{s.tekst}</a>
+      ))}
+      <a href="/kontakt/" class="btn btn-primary kontakt" aria-current={putanja.startsWith('/kontakt') ? 'page' : undefined}>Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { background: var(--navy); padding: 18px 24px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .logo { height: 56px; width: auto; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 500; }
+  nav a { color: var(--cream); text-decoration: none; }
+  nav a:not(.kontakt):hover, nav a[aria-current='page']:not(.kontakt) { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--orange); }
+  nav .kontakt { color: var(--navy); padding: 12px 20px; font-size: 16px; }
+  @media (max-width: 560px) {
+    .logo { height: 44px; }
+    nav { gap: 8px 18px; font-size: 15px; }
+  }
+</style>

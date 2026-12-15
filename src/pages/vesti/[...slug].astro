@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const vesti = await getCollection('vesti');
+  return vesti.map((v) => ({ params: { slug: v.id }, props: { v } }));
+}
+const { v } = Astro.props;
+const { Content } = await render(v);
+const fmt = new Intl.DateTimeFormat('sr-Latn-RS', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base naslov={v.data.naslov} opis={v.data.kratakOpis}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/vesti/" style="color: inherit">Vesti</a> · <time datetime={v.data.datum.toISOString().slice(0, 10)}>{fmt.format(v.data.datum)}</time></p>
+      <h1 class="page-title" style="max-width: 900px">{v.data.naslov}</h1>
+    </div>
+  </section>
+  <article class="section">
+    <div class="wrap prose"><Content /></div>
+  </article>
+</Base>

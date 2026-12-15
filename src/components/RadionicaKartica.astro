@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+const { r } = Astro.props;
+---
+<article class:list={['kartica', { tamna: r.tamna }]}>
+  {r.tamna ? (
+    <div class="znak"><Image src={r.slika} alt={r.alt} width={170} height={170} /></div>
+  ) : (
+    <Image src={r.slika} alt={r.alt} width={640} class="foto" />
+  )}
+  <div class="telo">
+    <p class="meta">{r.meta}</p>
+    <h3>{r.naslov}</h3>
+    <p>{r.opis}</p>
+  </div>
+</article>
+
+<style>
+  .kartica { flex: 1 1 320px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tamna { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .foto { width: 100%; height: 220px; object-fit: cover; object-position: 50% 70%; }
+  .znak { height: 220px; display: flex; align-items: center; justify-content: center; }
+  .znak img { width: 170px; height: 170px; object-fit: contain; }
+  .telo { padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .tamna .meta, .tamna p { color: var(--cream); }
+  h3 { font-size: 22px; font-weight: 700; }
+</style>
