@@ -83,8 +83,9 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
 
   @media (max-width: 920px) {
     .burger { display: inline-grid; }
-    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: var(--bg); border-bottom: 1px solid var(--border); }
     .otvoren nav { display: flex; }
+    .site-header.otvoren { background: var(--bg); }
     .nav-link { font-size: 18px; padding: 14px 12px; }
     .nav-cta { margin: 8px 0 0; justify-content: center; }
     .brand :global(img) { height: 40px !important; }

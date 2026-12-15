@@ -14,7 +14,7 @@
   --glow-1: rgba(235, 116, 7, 0.55);
   --glow-2: rgba(255, 170, 60, 0.28);
   --grid: rgba(238, 221, 184, 0.05);
-  --header-bg: rgba(1, 14, 26, 0.72);
+  --header-bg: rgba(1, 14, 26, 0.86);
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
 }
 
@@ -32,7 +32,7 @@
   --glow-1: rgba(235, 116, 7, 0.28);
   --glow-2: rgba(255, 190, 110, 0.3);
   --grid: rgba(2, 28, 50, 0.05);
-  --header-bg: rgba(251, 247, 238, 0.8);
+  --header-bg: rgba(251, 247, 238, 0.9);
   --shadow: 0 30px 70px -35px rgba(2, 28, 50, 0.35);
 }
 
