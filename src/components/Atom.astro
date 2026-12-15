@@ -3,7 +3,7 @@
 // U sredini (jezgro) je slika. Sve se kreće sporo; isključeno ako sistem traži manje pokreta.
 const ORBITE = 8;
 const RX = 188;
-const RY = 64;
+const RY = 54;
 const putanja = `M ${-RX} 0 a ${RX} ${RY} 0 1 0 ${2 * RX} 0 a ${RX} ${RY} 0 1 0 ${-2 * RX} 0`;
 const orbite = Array.from({ length: ORBITE }, (_, i) => ({
   ugao: (180 / ORBITE) * i,

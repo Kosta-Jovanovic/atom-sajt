@@ -25,8 +25,8 @@ export default {
     tekst: 'ATOM okuplja mlade koji nauku i tehnologiju ne uče napamet, već je istražuju, prave i primenjuju: kroz radionice, projekte, takmičenja i mentorstvo, od Novog Sada do cele Srbije.',
     dugme1: 'Pogledaj projekte',
     dugme2: 'Upoznaj ATOM',
-    slikaAlt: 'Srednjoškolci prave meteo stanicu na radionici u Čačku',
-    slikaOpis: 'Radionica „Meteo stanica“ · Kulturni centar Čačak, decembar 2025.',
+    slikaAlt: 'Učesnici i organizatori na finalu takmičenja PROTON 2026',
+    slikaOpis: 'Finale takmičenja PROTON 2026 · Omladinski centar OPENS, Novi Sad',
   },
   brojke: [
     { broj: '6', tekst: 'timova u finalu takmičenja PROTON 2026' },

@@ -27,8 +27,8 @@ const en: typeof sr = {
     tekst: 'ATOM brings together young people who don’t memorise science and technology, but explore, build and apply it: through workshops, projects, competitions and mentoring, from Novi Sad to all of Serbia.',
     dugme1: 'See our projects',
     dugme2: 'Meet ATOM',
-    slikaAlt: 'High school students building a weather station at a workshop in Čačak',
-    slikaOpis: '“Weather station” workshop · Čačak Cultural Centre, December 2025',
+    slikaAlt: 'Participants and organisers at the PROTON 2026 final',
+    slikaOpis: 'PROTON 2026 final · OPENS Youth Centre, Novi Sad',
   },
   brojke: [
     { broj: '6', tekst: 'teams in the PROTON 2026 final' },
