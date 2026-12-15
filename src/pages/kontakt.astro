@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base naslov="Kontakt">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Kontakt</p>
+      <h1 class="page-title">Javite nam se</h1>
+      <p class="lead">Za saradnju, radionice u vašoj školi ili gradu, medije i sva druga pitanja.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap kontakt">
+      <div><h2>Imejl</h2><a href="mailto:office@atom.org.rs">office@atom.org.rs</a></div>
+      <div><h2>Telefon</h2><a href="tel:+381604483808">+381 60 44 83808</a></div>
+      <div><h2>Instagram</h2><a href="https://www.instagram.com/atom.org.rs/" rel="noopener">@atom.org.rs</a></div>
+      <div><h2>Sedište</h2><span>Novi Sad, Srbija</span></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .kontakt { display: flex; flex-wrap: wrap; gap: 24px; }
+  .kontakt > div { flex: 1 1 240px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
+  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  a { font-weight: 600; }
+</style>
