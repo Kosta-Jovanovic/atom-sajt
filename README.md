@@ -16,13 +16,16 @@ npm run build    # pravi gotov sajt u folderu dist/ (mora da prođe pre svakog P
 
 | Šta menjaš | Gde |
 | --- | --- |
-| Vesti (jedan članak = jedan fajl) | `src/content/vesti/` |
-| Radionice i predavanja | `src/data/projekti.ts` |
-| PROTON i ATOMCast kartice | `src/components/Projekti.astro` |
-| Misija i vizija | `src/components/Misija.astro` |
-| Meni u zaglavlju | `src/components/Header.astro` |
-| Boje i fontovi | `src/styles/global.css` |
+| Svi tekstovi sajta (srpski) | `src/i18n/sr.ts` |
+| Svi tekstovi sajta (engleski) | `src/i18n/en.ts` (isti ključevi kao u sr.ts) |
+| Vesti | `src/content/vesti/sr/` i `src/content/vesti/en/` (isti naziv fajla = ista vest) |
+| Izgled stranica | `src/views/` |
+| Delovi koji se ponavljaju (zaglavlje, podnožje, kartice) | `src/components/` |
+| Boje, tamna i svetla tema | `src/styles/global.css` |
 | Slike | `src/assets/` |
+
+Jezik: sajt sam bira srpski ili engleski po jeziku pregledača; izbor preko dugmeta SR/EN se pamti.
+Tema: podrazumevana je tamna; izbor preko dugmeta se pamti.
 
 ## Pravila za Git
 

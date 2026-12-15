@@ -1,24 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
-const { limit } = Astro.props;
-const sve = (await getCollection('vesti')).sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+import { vestiNaJeziku } from '../lib';
+import { putanja, formatDatum, type Jezik } from '../i18n';
+const { jezik, limit } = Astro.props as { jezik: Jezik; limit?: number };
+const sve = await vestiNaJeziku(jezik);
 const vesti = limit ? sve.slice(0, limit) : sve;
-const fmt = new Intl.DateTimeFormat('sr-Latn-RS', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <div class="vesti">
-  {vesti.map((v) => (
-    <a href={`/vesti/${v.id}/`} class="vest">
-      <time datetime={v.data.datum.toISOString().slice(0, 10)}>{fmt.format(v.data.datum)}</time>
+  {vesti.map((v, i) => (
+    <a href={putanja(jezik, `/vesti/${v.slug}/`)} class="card vest reveal" data-delay={String(i % 3)}>
+      <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
       <span class="naslov">{v.data.naslov}</span>
+      <span class="opis">{v.data.kratakOpis}</span>
+      <span class="strelica" aria-hidden="true">→</span>
     </a>
   ))}
 </div>
 
 <style>
-  .vesti { display: flex; flex-wrap: wrap; gap: 24px; }
-  .vest { flex: 1 1 320px; min-width: 0; text-decoration: none; color: var(--navy); border-top: 3px solid var(--navy); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .vest:hover { border-top-color: var(--orange); }
-  .vest:hover .naslov { text-decoration: underline; }
-  time { font-size: 14px; color: var(--muted); }
-  .naslov { font-family: var(--font-naslovi); font-size: 21px; font-weight: 700; line-height: 1.3; }
+  .vesti { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .vest { text-decoration: none; color: var(--text); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; }
+  time { font-size: 13px; color: var(--accent-text); font-weight: 600; letter-spacing: 0.04em; }
+  .naslov { font-family: var(--font-naslovi); font-size: 22px; font-weight: 700; line-height: 1.3; }
+  .opis { color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .strelica { margin-top: auto; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border); display: grid; place-items: center; transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .vest:hover .strelica { background: var(--accent); color: var(--navy); border-color: var(--accent); transform: translateX(4px); }
 </style>

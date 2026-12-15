@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import VestiLista from '../components/VestiLista.astro';
+import { t, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const tx = t(jezik);
+---
+<Base jezik={jezik} naslov={tx.meni.vesti}>
+  <PageHero nadnaslov={tx.meni.vesti} naslov={tx.stranicaVesti.naslov} />
+  <section class="section"><div class="wrap"><VestiLista jezik={jezik} /></div></section>
+</Base>

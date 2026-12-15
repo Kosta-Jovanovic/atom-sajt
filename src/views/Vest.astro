@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { t, putanja, formatDatum, type Jezik } from '../i18n';
+const { jezik, vest } = Astro.props as { jezik: Jezik; vest: any };
+const tx = t(jezik);
+const { Content } = await render(vest);
+const nad = `<a href="${putanja(jezik, '/vesti/')}" style="color:inherit">${tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
+---
+<Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis}>
+  <PageHero nadnaslov={nad} naslov={vest.data.naslov} />
+  <article class="section"><div class="wrap prose"><Content /></div></article>
+</Base>

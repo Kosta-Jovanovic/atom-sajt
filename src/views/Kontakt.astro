@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { t, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const tx = t(jezik);
+const k = tx.kontakt;
+---
+<Base jezik={jezik} naslov={tx.meni.kontakt}>
+  <PageHero nadnaslov={tx.meni.kontakt} naslov={k.naslov} uvod={k.uvod} />
+  <section class="section">
+    <div class="wrap kontakt">
+      <a class="card stavka reveal" href="mailto:office@atom.org.rs"><span>{k.imejl}</span><strong>office@atom.org.rs</strong></a>
+      <a class="card stavka reveal" data-delay="1" href="tel:+381604483808"><span>{k.telefon}</span><strong>+381 60 44 83808</strong></a>
+      <a class="card stavka reveal" data-delay="2" href="https://www.instagram.com/atom.org.rs/" rel="noopener"><span>Instagram</span><strong>@atom.org.rs</strong></a>
+      <div class="card stavka reveal" data-delay="3"><span>{k.sediste}</span><strong>{k.grad}</strong></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .kontakt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+  .stavka { padding: 32px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); }
+  .stavka span { font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-text); font-weight: 600; }
+  .stavka strong { font-family: var(--font-naslovi); font-size: 21px; overflow-wrap: anywhere; }
+</style>

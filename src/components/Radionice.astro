@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import paznja from '../assets/paznja.jpg';
+import cacak from '../assets/cacak-meteo.jpg';
+import mark from '../assets/mark.png';
+import { t, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+// Slike idu istim redom kao stavke u i18n/sr.ts i en.ts (radionice.stavke)
+const slike = [paznja, cacak, null];
+const stavke = t(jezik).radionice.stavke;
+---
+<div class="kartice">
+  {stavke.map((r, i) => (
+    <article class="card kartica reveal" data-delay={String(i)}>
+      {slike[i] ? (
+        <div class="foto"><Image src={slike[i]!} alt={r.alt} width={640} /></div>
+      ) : (
+        <div class="foto znak"><Image src={mark} alt="" width={150} height={150} /></div>
+      )}
+      <div class="telo">
+        <p class="meta">{r.meta}</p>
+        <h3>{r.naslov}</h3>
+        <p>{r.opis}</p>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .kartice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .foto { height: 230px; overflow: hidden; background: var(--bg-2); }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform 0.8s; }
+  .kartica:hover .foto :global(img) { transform: scale(1.05); }
+  .znak { display: grid; place-items: center; background: radial-gradient(circle, var(--glow-1), transparent 65%), #021c32; }
+  .znak :global(img) { width: 150px; height: 150px; object-fit: contain; animation: okret 30s linear infinite; }
+  @keyframes okret { to { transform: rotate(360deg); } }
+  .telo { padding: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .meta { font-size: 13px; letter-spacing: 0.04em; color: var(--accent-text); font-weight: 600; }
+  h3 { font-size: 23px; font-weight: 700; color: var(--text); }
+</style>

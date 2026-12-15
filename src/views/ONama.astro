@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { t, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const o = t(jezik).oNama;
+---
+<Base jezik={jezik} naslov={o.nadnaslov}>
+  <PageHero nadnaslov={o.nadnaslov} naslov={o.naslov} uvod={o.uvod} />
+  <section class="section">
+    <div class="wrap mv">
+      <div class="card blok reveal"><h2>{o.misijaNaslov}</h2><p>{o.misija}</p></div>
+      <div class="card blok reveal" data-delay="1"><h2>{o.vizijaNaslov}</h2><p>{o.vizija}</p></div>
+      <div class="card blok sirok reveal" data-delay="2"><h2>{o.staRadimoNaslov}</h2><p>{o.staRadimo}</p></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .mv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .blok { padding: 40px; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.75; color: var(--muted); }
+  .sirok { grid-column: 1 / -1; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-text); }
+</style>

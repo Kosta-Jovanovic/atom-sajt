@@ -4,43 +4,53 @@ import protonFinale from '../assets/proton-finale.jpg';
 import protonLogo from '../assets/proton.png';
 import atomcastLogo from '../assets/atomcast.png';
 import atomcastEp1 from '../assets/atomcast-ep1.jpg';
+import { t, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const p = t(jezik).projekti;
 ---
 <div class="projekti">
-  <article id="proton" class="projekat tamni">
-    <Image src={protonFinale} alt="Finalisti i organizatori na finalu PROTON 2026 u OPENS-u" width={900} class="naslovna" />
+  <article id="proton" class="card projekat reveal">
+    <div class="slika">
+      <Image src={protonFinale} alt={p.proton.slikaAlt} width={900} />
+      <Image src={protonLogo} alt="" width={120} height={120} class="znak" />
+    </div>
     <div class="telo">
-      <Image src={protonLogo} alt="PROTON 2026" width={96} height={96} class="znak" />
-      <h3>PROTON 2026</h3>
-      <p>Program za timove mladih od 15 do 25 godina koji rešavaju stvarne probleme svoje zajednice. Mentorski program, finale sa 6 timova u Omladinskom centru OPENS i 50.000 dinara za realizaciju pobedničke ideje.</p>
-      <p class="podrska">Uz podršku Ministarstva turizma i omladine</p>
+      <span class="oznaka">01</span>
+      <h3>{p.proton.naslov}</h3>
+      <p>{p.proton.tekst}</p>
+      <p class="podrska">{p.proton.podrska}</p>
     </div>
   </article>
-  <article id="atomcast" class="projekat">
-    <div class="atomcast-vrh">
-      <Image src={atomcastLogo} alt="ATOMCast" width={230} height={230} class="ac-logo" />
-      <Image src={atomcastEp1} alt="Prva epizoda ATOMCast-a sa timom Crni Stršljeni" height={250} class="ac-ep" />
+  <article id="atomcast" class="card projekat reveal" data-delay="1">
+    <div class="slika ac">
+      <Image src={atomcastLogo} alt="ATOMCast" width={220} height={220} class="ac-logo" />
+      <Image src={atomcastEp1} alt={p.atomcast.slikaAlt} height={260} class="ac-ep" />
     </div>
     <div class="telo">
-      <h3>ATOMCast</h3>
-      <p>Obrazovni podkast o mladim talentima iz nauke i tehnologije. Prva sezona: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i drugi. Na YouTube-u i Spotify-u.</p>
-      <p class="podrska">Uz podršku Grada Novog Sada, Kancelarije za mlade</p>
-      <a class="link-arrow" href="https://www.instagram.com/atomcast.rs/" rel="noopener">ATOMCast na Instagramu →</a>
+      <span class="oznaka">02</span>
+      <h3>{p.atomcast.naslov}</h3>
+      <p>{p.atomcast.tekst}</p>
+      <p class="podrska">{p.atomcast.podrska}</p>
+      <a class="link-arrow" href="https://www.instagram.com/atomcast.rs/" rel="noopener">{p.atomcast.link} <span>→</span></a>
     </div>
   </article>
 </div>
 
 <style>
-  .projekti { display: flex; flex-wrap: wrap; gap: 24px; }
-  .projekat { flex: 1 1 480px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 24px; }
-  .tamni { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .naslovna { width: 100%; height: 300px; object-fit: cover; }
-  .telo { padding: 32px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.6; }
-  .tamni .telo p { color: var(--cream); }
-  .znak { width: 96px; height: 96px; object-fit: contain; margin: -24px 0 -16px -12px; }
-  h3 { font-size: 28px; font-weight: 800; }
-  .podrska { font-size: 14px; color: var(--muted); }
-  .atomcast-vrh { height: 300px; background: var(--navy); display: flex; align-items: center; justify-content: center; gap: 24px; padding: 24px; }
-  .ac-logo { width: auto; height: 100%; max-height: 230px; object-fit: contain; min-width: 0; }
-  .ac-ep { height: 250px; width: auto; border-radius: 12px; min-width: 0; object-fit: cover; }
-  @media (max-width: 480px) { .ac-logo { max-height: 150px; } .ac-ep { height: 200px; } }
+  .projekti { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 28px; }
+  .projekat { display: flex; flex-direction: column; scroll-margin-top: 100px; }
+  .slika { position: relative; height: 320px; overflow: hidden; background: var(--bg-2); }
+  .slika > :global(img:first-child) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+  .projekat:hover .slika > :global(img:first-child) { transform: scale(1.04); }
+  .slika::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, transparent 55%); opacity: 0.85; pointer-events: none; }
+  .znak { position: absolute; left: 20px; bottom: 8px; width: 120px; height: 120px; object-fit: contain; z-index: 1; filter: drop-shadow(0 6px 20px rgba(0,0,0,.5)); }
+  .ac { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 24px; background: radial-gradient(circle at 30% 50%, var(--glow-1), transparent 60%), #021c32; }
+  .ac::after { display: none; }
+  .ac-logo { width: auto !important; height: 75% !important; max-height: 220px; object-fit: contain; min-width: 0; }
+  .ac-ep { height: 260px; width: auto; border-radius: 14px; min-width: 0; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); }
+  .telo { padding: 32px; display: flex; flex-direction: column; gap: 14px; font-size: 16.5px; line-height: 1.65; color: var(--muted); }
+  .oznaka { font-family: var(--font-naslovi); font-weight: 700; font-size: 14px; color: var(--accent-text); letter-spacing: 0.1em; }
+  h3 { font-size: 32px; font-weight: 800; color: var(--text); }
+  .podrska { font-size: 14px; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 4px; }
+  @media (max-width: 520px) { .slika { height: 240px; } .ac-ep { height: 190px; } }
 </style>
