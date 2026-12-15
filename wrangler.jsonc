@@ -1,0 +1,10 @@
+// Podešavanje za Cloudflare (Workers sa statičkim fajlovima).
+// Sajt je potpuno statičan: Astro pravi folder dist/, Cloudflare ga servira.
+{
+  "name": "atom-sajt",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
