@@ -113,6 +113,7 @@ const en: typeof sr = {
     kopiraj: 'Copy',
     kopirano: 'Copied',
     primer: 'Example',
+    serijski: 'Serial monitor',
   },
   stranicaVesti: { naslov: 'What’s new at ATOM' },
   kontakt: {

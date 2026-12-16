@@ -112,6 +112,7 @@ export default {
     kopiraj: 'Kopiraj',
     kopirano: 'Kopirano',
     primer: 'Primer',
+    serijski: 'Serijski monitor',
   },
   kontakt: {
     naslov: 'Javite nam se',

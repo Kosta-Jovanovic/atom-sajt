@@ -137,3 +137,26 @@ body:has(.traka) main { padding-top: var(--traka-h, 38px); }
 .kod-kopiraj svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .prose :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
 .page-hero .eyebrow { display: block; }
+
+/* Tekst tutorijala: podnaslovi, liste, tabele, napomene, šeme */
+.prose h3 { font-size: 20px; margin: 1.6em 0 0.5em; }
+.prose h2 + h3 { margin-top: 0.6em; }
+.prose ol { padding-left: 1.4em; margin: 0.8em 0; }
+.prose ol li::marker { color: var(--accent-text); font-weight: 700; }
+.prose ul li::marker { color: var(--accent); }
+.prose strong { color: var(--text); font-weight: 700; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.4em 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 15.5px; line-height: 1.5; }
+@media (max-width: 700px) { .prose table { display: block; overflow-x: auto; } }
+.prose thead th { text-align: left; font: 700 12.5px var(--font-tekst); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 2px solid var(--accent); white-space: nowrap; }
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose tbody tr:nth-child(even) td { background: var(--surface); }
+.prose td code { white-space: nowrap; }
+.prose blockquote { margin: 1.6em 0; padding: 16px 20px 16px 22px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 16.5px; line-height: 1.65; }
+.prose blockquote p + p { margin-top: 0.6em; }
+.prose blockquote strong:first-child { color: var(--accent-text); letter-spacing: 0.02em; }
+.prose p > img, .prose figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(238, 221, 184, 0.14); margin: 1.6em 0 0.4em; }
+.prose p:has(> img) + p > em:only-child { display: block; font-size: 14px; color: var(--muted); font-style: normal; margin-top: -0.6em; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.2em; }
+.prose li > input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin-right: 10px; vertical-align: -2px; }
+.prose img[src$=".svg"] { border: 0; border-radius: 14px; }

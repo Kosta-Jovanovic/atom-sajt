@@ -37,7 +37,7 @@ const maliLogo = providna && vest.data.slika.width < 800;
       <Image src={vest.data.slika} alt={vest.data.slikaAlt} widths={[800, 1280, 1800]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
     </figure>
   )}
-  <article class="section" data-kod-tekst={JSON.stringify({ kopiraj: tx.tutorijali.kopiraj, kopirano: tx.tutorijali.kopirano, primer: tx.tutorijali.primer })}>
+  <article class="section" data-kod-tekst={JSON.stringify({ kopiraj: tx.tutorijali.kopiraj, kopirano: tx.tutorijali.kopirano, primer: tx.tutorijali.primer, serijski: tx.tutorijali.serijski })}>
     <div class="wrap mreza">
       <aside class="strana" data-strana>
         <div class="lepljivo">
@@ -101,9 +101,9 @@ const maliLogo = providna && vest.data.slika.width < 800;
 
 <script>
   // Prozori za kod: zaglavlje sa jezikom i dugme za kopiranje
-  const nazivi: Record<string, string> = { cpp: 'Arduino · C++', c: 'C', arduino: 'Arduino', python: 'Python', js: 'JavaScript', bash: 'Terminal' };
   const clanak = document.querySelector<HTMLElement>('[data-kod-tekst]');
   const t = JSON.parse(clanak?.dataset.kodTekst ?? '{}');
+  const nazivi: Record<string, string> = { cpp: 'Arduino · C++', c: 'C', arduino: 'Arduino', python: 'Python', js: 'JavaScript', bash: 'Terminal', txt: t.serijski };
   document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
     const jezik = pre.dataset.language ?? 'plaintext';
     const okvir = document.createElement('div');
