@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 // Vesti: src/content/vesti/sr/*.md (srpski) i src/content/vesti/en/*.md (engleski).
 // Isti naziv fajla u oba foldera = ista vest na dva jezika.
 // slika (nije obavezna): putanja do slike u src/assets, npr. ../../../assets/vest.jpg
+// kategorija: tutorijal → fajl ide i dalje ovde, ali se prikazuje na stranici Tutorijali
 const vesti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/vesti' }),
   schema: ({ image }) =>
@@ -14,6 +15,9 @@ const vesti = defineCollection({
       kratakOpis: z.string(),
       slika: image().optional(),
       slikaAlt: z.string().default(''),
+      // 'tutorijal' = vodič (prikazuje se na /tutorijali/, ne među vestima)
+      kategorija: z.enum(['vest', 'tutorijal']).default('vest'),
+      redosled: z.number().default(100), // redosled tutorijala u seriji
     }),
 });
 

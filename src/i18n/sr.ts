@@ -88,6 +88,15 @@ export default {
     uvod: 'Takmičenja, podkast, radionice i predavanja kroz koje mladi uče praveći.',
   },
   stranicaVesti: { naslov: 'Šta je novo u ATOM-u' },
+  tutorijali: {
+    meni: 'Tutorijali',
+    naslov: 'Od senzora do meteo stanice',
+    uvod: 'Vodiči korak po korak kroz elektroniku i programiranje, nastali uz radionicu METEO. Kreni od prvog i na kraju imaš svoju meteo stanicu.',
+    serija: 'Serija: meteo stanica',
+    sledeci: 'Sledeći tutorijal',
+    prethodni: 'Prethodni tutorijal',
+    vidi: 'Tutorijali: od senzora do meteo stanice',
+  },
   kontakt: {
     naslov: 'Javite nam se',
     uvod: 'Za saradnju, radionice u vašoj školi ili gradu, medije i sva druga pitanja.',

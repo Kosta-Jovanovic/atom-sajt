@@ -4,10 +4,12 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, putanja, formatDatum, type Jezik } from '../i18n';
-const { jezik, vest } = Astro.props as { jezik: Jezik; vest: any };
+const { jezik, vest, prethodni, sledeci } = Astro.props as { jezik: Jezik; vest: any; prethodni?: any; sledeci?: any };
+const tutorijal = vest.data.kategorija === 'tutorijal';
+const baza = tutorijal ? '/tutorijali/' : '/vesti/';
 const tx = t(jezik);
 const { Content } = await render(vest);
-const nad = `<a href="${putanja(jezik, '/vesti/')}" style="color:inherit">${tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
+const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${tutorijal ? tx.tutorijali.meni : tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
 ---
 <Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={vest.data.slika?.format === 'png' ? undefined : vest.data.slika}>
   <PageHero nadnaslov={nad} naslov={vest.data.naslov} lang={vest.naSrpskom ? 'sr' : undefined} />
@@ -20,14 +22,26 @@ const nad = `<a href="${putanja(jezik, '/vesti/')}" style="color:inherit">${tx.u
     <div class="wrap prose">
       {vest.naSrpskom && <p class="napomena">This article is available in Serbian only.</p>}
       <div lang={vest.naSrpskom ? 'sr' : undefined}><Content /></div>
+      {tutorijal && (prethodni || sledeci) && (
+        <nav class="niz" aria-label={tx.tutorijali.meni}>
+          {prethodni ? <a href={putanja(jezik, `/tutorijali/${prethodni.slug}/`)} class="prethodni"><span>← {tx.tutorijali.prethodni}</span>{prethodni.data.naslov}</a> : <span />}
+          {sledeci && <a href={putanja(jezik, `/tutorijali/${sledeci.slug}/`)} class="sledeci"><span>{tx.tutorijali.sledeci} →</span>{sledeci.data.naslov}</a>}
+        </nav>
+      )}
     </div>
   </article>
 </Base>
 
 <style>
+  .niz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); }
+  .niz a { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-family: var(--font-naslovi); font-weight: 700; font-size: 18px; line-height: 1.3; }
+  .niz a:hover { border-color: var(--accent); }
+  .niz a span { font-family: var(--font-tekst); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+  .niz .sledeci { text-align: right; grid-column: 2; }
+  @media (max-width: 560px) { .niz { grid-template-columns: 1fr; } .niz .sledeci { grid-column: 1; } }
   .prose .napomena { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
   .slika { margin-top: 0; margin-bottom: 0; }
-  .slika :global(img) { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: cover; border-radius: 6px; }
+  .slika :global(img) { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin: 0 auto; border-radius: 6px; }
   .slika.logo { display: grid; place-items: center; background: #021c32; border-radius: 6px; padding: 48px; }
   .slika.logo :global(img) { width: auto; max-width: 320px; }
 </style>

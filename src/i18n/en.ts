@@ -89,6 +89,15 @@ const en: typeof sr = {
     naslov: 'From idea to project',
     uvod: 'Competitions, a podcast, workshops and talks where young people learn by building.',
   },
+  tutorijali: {
+    meni: 'Tutorials',
+    naslov: 'From sensors to a weather station',
+    uvod: 'Step-by-step guides to electronics and programming, created alongside the METEO workshop. Start with the first one and finish with your own weather station.',
+    serija: 'Series: weather station',
+    sledeci: 'Next tutorial',
+    prethodni: 'Previous tutorial',
+    vidi: 'Tutorials: from sensors to a weather station',
+  },
   stranicaVesti: { naslov: 'What’s new at ATOM' },
   kontakt: {
     naslov: 'Get in touch',

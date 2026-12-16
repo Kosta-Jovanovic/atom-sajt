@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { tutorijaliNaJeziku } from '../lib';
+import { t, putanja, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const tx = t(jezik);
+const lista = await tutorijaliNaJeziku(jezik);
+---
+<Base jezik={jezik} naslov={tx.tutorijali.meni} opis={tx.tutorijali.uvod}>
+  <PageHero nadnaslov={tx.tutorijali.meni} naslov={tx.tutorijali.naslov} uvod={tx.tutorijali.uvod} />
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow serija">{tx.tutorijali.serija}</p>
+      <ol class="koraci">
+        {lista.map((v, i) => (
+          <li>
+            <a href={putanja(jezik, `/tutorijali/${v.slug}/`)} class="korak">
+              <span class="br">{String(i + 1).padStart(2, '0')}</span>
+              <span class="tekst">
+                <span class="naslov" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.naslov}</span>
+                <span class="opis" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.kratakOpis}</span>
+              </span>
+              {v.data.slika ? <Image src={v.data.slika} alt="" width={480} class="baner" /> : <span />}
+              <span class="strelica" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .serija { margin-bottom: 24px; }
+  .koraci { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .korak { display: grid; grid-template-columns: 64px 1fr 240px 32px; gap: 28px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .br { font-family: var(--font-naslovi); font-weight: 800; font-size: 34px; color: var(--accent); letter-spacing: -0.03em; }
+  .tekst { display: flex; flex-direction: column; gap: 8px; }
+  .naslov { font-family: var(--font-naslovi); font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.25; }
+  .opis { color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 620px; }
+  .baner { width: 100%; height: auto; border-radius: 6px; }
+  .strelica { font-size: 22px; color: var(--accent-text); transition: transform 0.2s; justify-self: end; }
+  .korak:hover .naslov { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .korak:hover .strelica { transform: translateX(4px); }
+  @media (max-width: 860px) {
+    .korak { grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+    .baner, .strelica, .korak > span:empty { display: none; }
+    .br { font-size: 26px; }
+  }
+</style>

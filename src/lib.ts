@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { Jezik } from './i18n';
 
-export async function vestiNaJeziku(jezik: Jezik) {
+export async function sveObjaveNaJeziku(jezik: Jezik) {
   const sve = await getCollection('vesti');
   const naJeziku = sve
     .filter((v) => v.id.startsWith(`${jezik}/`))
@@ -15,6 +15,16 @@ export async function vestiNaJeziku(jezik: Jezik) {
           .filter((v) => v.id.startsWith('sr/') && !imaPrevod.has(v.id.slice(3)))
           .map((v) => ({ ...v, slug: v.id.slice(3), naSrpskom: true }));
   return [...naJeziku, ...rezerva].sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+}
+
+export async function vestiNaJeziku(jezik: Jezik) {
+  return (await sveObjaveNaJeziku(jezik)).filter((v) => v.data.kategorija === 'vest');
+}
+
+export async function tutorijaliNaJeziku(jezik: Jezik) {
+  return (await sveObjaveNaJeziku(jezik))
+    .filter((v) => v.data.kategorija === 'tutorijal')
+    .sort((a, b) => a.data.redosled - b.data.redosled);
 }
 
 export async function projektiNaJeziku(jezik: Jezik, vrsta?: 'projekat' | 'radionica') {

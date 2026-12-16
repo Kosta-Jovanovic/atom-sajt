@@ -2,8 +2,8 @@
 naslov: "Uvod u Arduino"
 datum: 2025-11-24T03:11:14
 kratakOpis: "Šta je Arduino, kako rade njegovi pinovi i komunikacije i zašto je i dalje prva stanica za elektroniku i prototipove."
-slika: ../../../assets/meteo-arduino.jpg
-slikaAlt: "Predavačica objašnjava pinove Arduino Uno ploče"
+kategorija: tutorijal
+redosled: 1
 ---
 
 ## 1. Uvod: zašto Arduino?
