@@ -12,7 +12,17 @@ const { Content } = await render(projekat);
 const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat.slug);
 ---
 <Base jezik={jezik} naslov={d.naslov} opis={d.uvod}>
-  <section class="glava">
+  {/* Slika (ili kolaž) stoji iza naslova; tekst je preko nje, sa zatamnjenjem levo */}
+  <section class:list={['glava', { 'sa-slikom': d.kolaz || d.slika }]}>
+    {(d.kolaz || d.slika) && (
+      <div class="pozadina-slika">
+        {d.kolaz ? (
+          <AtomcastKolaz jezik={jezik} siroko />
+        ) : (
+          <Image src={d.slika} alt={d.slikaAlt} widths={[800, 1280, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+        )}
+      </div>
+    )}
     <div class="wrap glava-red">
       <div class="glava-tekst">
         <p class="eyebrow"><a href={putanja(jezik, '/radionice-i-projekti/')}>{tx.meni.projekti}</a></p>
@@ -22,16 +32,7 @@ const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat
       {d.logo && <Image src={d.logo} alt="" width={160} height={160} class="logo" />}
     </div>
   </section>
-
-  {d.kolaz ? (
-    <AtomcastKolaz jezik={jezik} siroko />
-  ) : d.slika ? (
-    <figure class="velika">
-      <Image src={d.slika} alt={d.slikaAlt} widths={[800, 1280, 1800]} sizes="100vw" loading="eager" />
-    </figure>
-  ) : (
-    <div class="wrap"><div class="traka" /></div>
-  )}
+  {!(d.kolaz || d.slika) && <div class="wrap"><div class="traka" /></div>}
 
   <section class="section">
     <div class="wrap telo">
@@ -82,8 +83,14 @@ const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat
   .eyebrow a:hover { text-decoration: underline; }
   h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em; }
   .logo { width: 160px; height: 160px; object-fit: contain; flex: none; }
-  .velika { margin: 0; }
-  .velika :global(img) { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; }
+  .sa-slikom { position: relative; overflow: hidden; min-height: min(86vh, 52vw + 80px); display: flex; align-items: flex-end; padding-bottom: 72px; background: #021c32; }
+  .sa-slikom .glava-red { position: relative; width: 100%; }
+  .pozadina-slika { position: absolute; inset: 0; }
+  .pozadina-slika > :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pozadina-slika :global(.siroko) { height: 100%; padding: 0; }
+  .pozadina-slika::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2, 28, 50, 0.96) 0%, rgba(2, 28, 50, 0.7) 35%, rgba(2, 28, 50, 0.15) 75%, rgba(2, 28, 50, 0.45) 100%), linear-gradient(90deg, rgba(2, 28, 50, 0.6) 0%, rgba(2, 28, 50, 0) 60%); }
+  .sa-slikom h1, .sa-slikom .lead { color: #fff; }
+  .sa-slikom .eyebrow a { color: var(--accent); }
   .traka { border-top: 1px solid var(--border); }
   .telo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 80px; align-items: start; }
   .prose :global(ol) { padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.6em; }
@@ -115,5 +122,6 @@ const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat
   @media (max-width: 560px) {
     .glava { padding-top: 116px; }
     .glava-red { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
+    .sa-slikom { min-height: 78vh; padding-bottom: 48px; }
   }
 </style>
