@@ -30,7 +30,7 @@ const traka = pz.otvoren && !put.startsWith(stranicaPoziva(jezik));
     </a>
     <nav id="glavni-meni" aria-label="Glavni meni" data-meni>
       {meni.map((s) => (
-        <a href={s.href} class:list={['nav-link', { istaknuto: s.istaknuto }]} aria-current={(s.tacno ? put === s.href : put.startsWith(s.aktivno ?? s.href)) ? 'page' : undefined}>{s.tekst}</a>
+        <a href={s.href} class:list={['nav-link', { istaknuto: s.istaknuto }]} data-poziv={s.istaknuto ? 'meni' : undefined} aria-current={(s.tacno ? put === s.href : put.startsWith(s.aktivno ?? s.href)) ? 'page' : undefined}>{s.tekst}</a>
       ))}
       <a href={putanja(jezik, '/kontakt/')} class="btn btn-primary nav-cta">{tx.meni.kontakt}</a>
     </nav>
