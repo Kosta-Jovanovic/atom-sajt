@@ -1,7 +1,5 @@
 ---
 // Sekcija otvorenog poziva na Početnoj. Tekstovi: src/data/operativni-tim/
-import { Image } from 'astro:assets';
-import slika from '../assets/meteo-timovi.jpg';
 import { poziv, stranicaPoziva } from '../poziv';
 import type { Jezik } from '../i18n';
 const { jezik } = Astro.props as { jezik: Jezik };
@@ -21,9 +19,8 @@ const p = pz.tx.pocetna;
         </div>
       </div>
       <div class="desno">
-        <figure class="foto">
-          <Image src={slika} alt="" widths={[600, 900, 1200]} sizes="(max-width: 980px) 100vw, 560px" />
-        </figure>
+        <p class="broj" aria-hidden="true">{String(pz.tx.oblasti.length).padStart(2, '0')}</p>
+        <p class="broj-opis">{p.oblastiNaslov}</p>
         <ol class="oblasti">
           {pz.tx.oblasti.map((o, i) => (
             <li><span class="br">{String(i + 1).padStart(2, '0')}</span>{o.naziv}</li>
@@ -43,9 +40,10 @@ const p = pz.tx.pocetna;
   .tekst { font-size: 19px; line-height: 1.65; color: var(--muted); max-width: 560px; }
   .dugmad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
   .desno { display: flex; flex-direction: column; gap: 0; }
-  .foto { margin: 0; border-radius: 6px 6px 0 0; overflow: hidden; aspect-ratio: 16 / 9; }
-  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .oblasti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 6px 6px; }
+  .desno { border: 1px solid var(--border); border-radius: 6px; background: var(--bg); overflow: hidden; }
+  .broj { font-family: var(--font-naslovi); font-weight: 800; font-size: clamp(96px, 12vw, 160px); line-height: 0.85; letter-spacing: -0.06em; color: var(--accent); padding: 32px 28px 0; }
+  .broj-opis { padding: 12px 28px 28px; font-family: var(--font-naslovi); font-weight: 600; font-size: 20px; line-height: 1.3; max-width: 360px; }
+  .oblasti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
   .oblasti li { display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; font-size: 15px; font-weight: 500; line-height: 1.35; border-top: 1px solid var(--border); }
   .oblasti li:nth-child(odd) { border-right: 1px solid var(--border); }
   .br { font-family: var(--font-naslovi); font-weight: 700; font-size: 12px; color: var(--accent-text); letter-spacing: 0.06em; }

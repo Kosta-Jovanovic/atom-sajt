@@ -11,7 +11,8 @@
       "Bez obzira na to da li se baviš tehnologijom, naukom, dizajnom, organizacijom događaja ili komunikacijama, u ATOM-u postoji prostor za tvoj doprinos."
     ],
     "dugmePrijava": "Prijavi se",
-    "dugmeVise": "Upoznaj operativni tim"
+    "dugmeVise": "Upoznaj operativni tim",
+    "oblastiNaslov": "oblasti u kojima možeš da doprineseš"
   },
   "stranica": {
     "seoNaslov": "Otvoreni poziv za operativni tim",
@@ -64,7 +65,12 @@
       "oznaka": "Koga tražimo",
       "naslov": "Ne moraš već biti stručnjak",
       "tekst": "Ne tražimo gotove profesionalce. Važnije nam je da te stvar zanima, da preuzimaš inicijativu, da držiš reč i da želiš da učiš i radiš sa drugima. Znanje se stiče usput, i to je deo poente.",
-      "osobine": ["Interesovanje", "Inicijativa", "Odgovornost", "Spremnost na saradnju i učenje"]
+      "osobine": [
+        "Interesovanje",
+        "Inicijativa",
+        "Odgovornost",
+        "Spremnost na saradnju i učenje"
+      ]
     },
     "pitanja": {
       "oznaka": "Česta pitanja",
@@ -79,62 +85,130 @@
     {
       "naziv": "Projekti i operativne aktivnosti",
       "kratko": "Da projekti stignu od ideje do kraja.",
-      "aktivnosti": ["planiranje i praćenje projekata", "rokovi, zadaci i koordinacija timova", "priprema prijava na konkurse i izveštaja"],
+      "aktivnosti": [
+        "planiranje i praćenje projekata",
+        "rokovi, zadaci i koordinacija timova",
+        "priprema prijava na konkurse i izveštaja"
+      ],
       "interesovanja": "voliš red, planove i da stvari budu završene"
     },
     {
       "naziv": "Organizacija događaja",
       "kratko": "Radionice, predavanja, takmičenja i finala.",
-      "aktivnosti": ["logistika, prostor i satnica", "rad sa predavačima i učesnicima", "vođenje događaja na licu mesta"],
+      "aktivnosti": [
+        "logistika, prostor i satnica",
+        "rad sa predavačima i učesnicima",
+        "vođenje događaja na licu mesta"
+      ],
       "interesovanja": "uživaš kad se sve poklopi i ljudi odu zadovoljni"
     },
     {
       "naziv": "Marketing i komunikacije",
       "kratko": "Kako ATOM govori i ko za njega čuje.",
-      "aktivnosti": ["društvene mreže i plan objava", "tekstovi za sajt, vesti i saopštenja", "kampanje za pozive i događaje"],
+      "aktivnosti": [
+        "društvene mreže i plan objava",
+        "tekstovi za sajt, vesti i saopštenja",
+        "kampanje za pozive i događaje"
+      ],
       "interesovanja": "voliš da pišeš, pratiš mreže i znaš šta ljude zanima"
     },
     {
       "naziv": "Dizajn i kreativna produkcija",
       "kratko": "Vizuelni identitet svega što radimo.",
-      "aktivnosti": ["vizuali za mreže, plakate i prezentacije", "primena ATOM brenda", "materijali za događaje i projekte"],
+      "aktivnosti": [
+        "vizuali za mreže, plakate i prezentacije",
+        "primena ATOM brenda",
+        "materijali za događaje i projekte"
+      ],
       "interesovanja": "radiš u Figmi, Illustratoru, Canvi ili želiš da naučiš"
     },
     {
       "naziv": "Foto, video i medijska produkcija",
       "kratko": "Kamera, mikrofon i montaža.",
-      "aktivnosti": ["fotografisanje i snimanje događaja", "montaža videa i kratkih formata", "produkcija ATOMCast-a"],
+      "aktivnosti": [
+        "fotografisanje i snimanje događaja",
+        "montaža videa i kratkih formata",
+        "produkcija ATOMCast-a"
+      ],
       "interesovanja": "imaš oko za kadar ili te zanima audio i video"
     },
     {
       "naziv": "Partnerstva, sponzorstva i saradnja",
       "kratko": "Ljudi i organizacije koji nas podržavaju.",
-      "aktivnosti": ["kontakt sa školama, institucijama i firmama", "priprema ponuda za sponzore", "održavanje postojećih saradnji"],
+      "aktivnosti": [
+        "kontakt sa školama, institucijama i firmama",
+        "priprema ponuda za sponzore",
+        "održavanje postojećih saradnji"
+      ],
       "interesovanja": "lako pričaš sa ljudima i voliš da povezuješ"
     },
     {
       "naziv": "Nauka i obrazovanje",
       "kratko": "Sadržaj radionica, predavanja i programa.",
-      "aktivnosti": ["osmišljavanje radionica i materijala", "naučno-popularni tekstovi i predavanja", "mentorstvo mlađim učesnicima"],
+      "aktivnosti": [
+        "osmišljavanje radionica i materijala",
+        "naučno-popularni tekstovi i predavanja",
+        "mentorstvo mlađim učesnicima"
+      ],
       "interesovanja": "voliš da objašnjavaš i ne prestaješ da pitaš zašto"
     },
     {
       "naziv": "Tehnologija i digitalni razvoj",
       "kratko": "Sajt, platforma i alati.",
-      "aktivnosti": ["razvoj sajta i buduće ATOM platforme", "elektronika, Arduino i tehnički projekti", "digitalni alati za rad tima"],
+      "aktivnosti": [
+        "razvoj sajta i buduće ATOM platforme",
+        "elektronika, Arduino i tehnički projekti",
+        "digitalni alati za rad tima"
+      ],
       "interesovanja": "programiraš, praviš stvari ili želiš da počneš"
     }
   ],
   "inicijative": [
-    { "naziv": "PROTON", "opis": "Takmičenje za timove mladih koji rešavaju probleme svoje zajednice.", "status": "aktivno" },
-    { "naziv": "ATOMCast", "opis": "Podkast o mladim talentima iz nauke i tehnologije.", "status": "aktivno" },
-    { "naziv": "STEM radionice i obrazovni programi", "opis": "Radionice i predavanja u Novom Sadu i drugim gradovima.", "status": "aktivno" },
-    { "naziv": "Saradnja sa organizacijama i institucijama", "opis": "Širenje mreže škola, institucija i partnera.", "status": "aktivno" },
-    { "naziv": "ATOM digitalna platforma", "opis": "Online mesto za učenje, projekte i zajednicu mladih istraživača.", "status": "plan" },
-    { "naziv": "Obrazovno-istraživački prostor", "opis": "Stalni prostor sa opremom za rad, učenje i projekte.", "status": "plan" },
-    { "naziv": "Program naučno-popularnih predavanja", "opis": "Redovna predavanja otvorena za sve.", "status": "plan" },
-    { "naziv": "Naučna konferencija", "opis": "Konferencija na kojoj mladi predstavljaju svoj rad.", "status": "plan" },
-    { "naziv": "Istraživački i inženjerski projekti", "opis": "Dugoročni projekti koje timovi razvijaju od ideje do prototipa.", "status": "plan" }
+    {
+      "naziv": "PROTON",
+      "opis": "Takmičenje za timove mladih koji rešavaju probleme svoje zajednice.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOMCast",
+      "opis": "Podkast o mladim talentima iz nauke i tehnologije.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "STEM radionice i obrazovni programi",
+      "opis": "Radionice i predavanja u Novom Sadu i drugim gradovima.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "Saradnja sa organizacijama i institucijama",
+      "opis": "Širenje mreže škola, institucija i partnera.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOM digitalna platforma",
+      "opis": "Online mesto za učenje, projekte i zajednicu mladih istraživača.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Obrazovno-istraživački prostor",
+      "opis": "Stalni prostor sa opremom za rad, učenje i projekte.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Program naučno-popularnih predavanja",
+      "opis": "Redovna predavanja otvorena za sve.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Naučna konferencija",
+      "opis": "Konferencija na kojoj mladi predstavljaju svoj rad.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Istraživački i inženjerski projekti",
+      "opis": "Dugoročni projekti koje timovi razvijaju od ideje do prototipa.",
+      "status": "plan"
+    }
   ],
   "ocekivanja": [
     "Rad na konkretnim projektima, ne na papiru",

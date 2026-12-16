@@ -11,7 +11,8 @@
       "Whether you are into technology, science, design, event organisation or communications, there is room for your contribution at ATOM."
     ],
     "dugmePrijava": "Apply",
-    "dugmeVise": "Meet the operations team"
+    "dugmeVise": "Meet the operations team",
+    "oblastiNaslov": "areas where you can contribute"
   },
   "stranica": {
     "seoNaslov": "Open call for the operations team",
@@ -64,7 +65,12 @@
       "oznaka": "Who we are looking for",
       "naslov": "You do not have to be an expert yet",
       "tekst": "We are not looking for finished professionals. What matters more is that you care, take initiative, keep your word and want to learn and work with others. Skills come along the way, and that is part of the point.",
-      "osobine": ["Curiosity", "Initiative", "Responsibility", "Willingness to collaborate and learn"]
+      "osobine": [
+        "Curiosity",
+        "Initiative",
+        "Responsibility",
+        "Willingness to collaborate and learn"
+      ]
     },
     "pitanja": {
       "oznaka": "FAQ",
@@ -79,62 +85,130 @@
     {
       "naziv": "Projects and operations",
       "kratko": "Getting projects from idea to finish.",
-      "aktivnosti": ["planning and tracking projects", "deadlines, tasks and team coordination", "preparing grant applications and reports"],
+      "aktivnosti": [
+        "planning and tracking projects",
+        "deadlines, tasks and team coordination",
+        "preparing grant applications and reports"
+      ],
       "interesovanja": "you like order, plans and getting things done"
     },
     {
       "naziv": "Event organisation",
       "kratko": "Workshops, talks, competitions and finals.",
-      "aktivnosti": ["logistics, venues and schedules", "working with speakers and participants", "running events on the day"],
+      "aktivnosti": [
+        "logistics, venues and schedules",
+        "working with speakers and participants",
+        "running events on the day"
+      ],
       "interesovanja": "you enjoy it when everything clicks and people leave happy"
     },
     {
       "naziv": "Marketing and communications",
       "kratko": "How ATOM speaks and who hears about it.",
-      "aktivnosti": ["social media and content planning", "copy for the website, news and press releases", "campaigns for calls and events"],
+      "aktivnosti": [
+        "social media and content planning",
+        "copy for the website, news and press releases",
+        "campaigns for calls and events"
+      ],
       "interesovanja": "you like writing, follow social media and know what people care about"
     },
     {
       "naziv": "Design and creative production",
       "kratko": "The visual identity of everything we do.",
-      "aktivnosti": ["visuals for social media, posters and slides", "applying the ATOM brand", "materials for events and projects"],
+      "aktivnosti": [
+        "visuals for social media, posters and slides",
+        "applying the ATOM brand",
+        "materials for events and projects"
+      ],
       "interesovanja": "you work in Figma, Illustrator or Canva, or want to learn"
     },
     {
       "naziv": "Photo, video and media production",
       "kratko": "Camera, microphone and editing.",
-      "aktivnosti": ["photographing and filming events", "editing videos and short formats", "producing ATOMCast"],
+      "aktivnosti": [
+        "photographing and filming events",
+        "editing videos and short formats",
+        "producing ATOMCast"
+      ],
       "interesovanja": "you have an eye for framing or are into audio and video"
     },
     {
       "naziv": "Partnerships, sponsorships and collaboration",
       "kratko": "The people and organisations who support us.",
-      "aktivnosti": ["reaching out to schools, institutions and companies", "preparing sponsorship proposals", "looking after existing partnerships"],
+      "aktivnosti": [
+        "reaching out to schools, institutions and companies",
+        "preparing sponsorship proposals",
+        "looking after existing partnerships"
+      ],
       "interesovanja": "you talk to people easily and like connecting them"
     },
     {
       "naziv": "Science and education",
       "kratko": "The content of workshops, talks and programmes.",
-      "aktivnosti": ["designing workshops and materials", "popular science writing and talks", "mentoring younger participants"],
+      "aktivnosti": [
+        "designing workshops and materials",
+        "popular science writing and talks",
+        "mentoring younger participants"
+      ],
       "interesovanja": "you love explaining things and never stop asking why"
     },
     {
       "naziv": "Technology and digital development",
       "kratko": "The website, the platform and our tools.",
-      "aktivnosti": ["developing the website and the future ATOM platform", "electronics, Arduino and technical projects", "digital tools for the team"],
+      "aktivnosti": [
+        "developing the website and the future ATOM platform",
+        "electronics, Arduino and technical projects",
+        "digital tools for the team"
+      ],
       "interesovanja": "you code, build things or want to start"
     }
   ],
   "inicijative": [
-    { "naziv": "PROTON", "opis": "A competition for youth teams solving problems in their communities.", "status": "aktivno" },
-    { "naziv": "ATOMCast", "opis": "A podcast about young talent in science and technology.", "status": "aktivno" },
-    { "naziv": "STEM workshops and educational programmes", "opis": "Workshops and talks in Novi Sad and other cities.", "status": "aktivno" },
-    { "naziv": "Collaboration with organisations and institutions", "opis": "Growing our network of schools, institutions and partners.", "status": "aktivno" },
-    { "naziv": "ATOM digital platform", "opis": "An online place for learning, projects and a community of young researchers.", "status": "plan" },
-    { "naziv": "Education and research space", "opis": "A permanent space with equipment for work, learning and projects.", "status": "plan" },
-    { "naziv": "Popular science talk series", "opis": "Regular talks open to everyone.", "status": "plan" },
-    { "naziv": "Science conference", "opis": "A conference where young people present their work.", "status": "plan" },
-    { "naziv": "Research and engineering projects", "opis": "Long-term projects that teams develop from idea to prototype.", "status": "plan" }
+    {
+      "naziv": "PROTON",
+      "opis": "A competition for youth teams solving problems in their communities.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOMCast",
+      "opis": "A podcast about young talent in science and technology.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "STEM workshops and educational programmes",
+      "opis": "Workshops and talks in Novi Sad and other cities.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "Collaboration with organisations and institutions",
+      "opis": "Growing our network of schools, institutions and partners.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOM digital platform",
+      "opis": "An online place for learning, projects and a community of young researchers.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Education and research space",
+      "opis": "A permanent space with equipment for work, learning and projects.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Popular science talk series",
+      "opis": "Regular talks open to everyone.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Science conference",
+      "opis": "A conference where young people present their work.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Research and engineering projects",
+      "opis": "Long-term projects that teams develop from idea to prototype.",
+      "status": "plan"
+    }
   ],
   "ocekivanja": [
     "Work on real projects, not on paper",
