@@ -1,0 +1,174 @@
+{
+  "traka": {
+    "tekst": "Applications are open for the ATOM operations team.",
+    "link": "Join us"
+  },
+  "pocetna": {
+    "oznaka": "Open call",
+    "naslov": "Help us build ATOM.",
+    "tekst": [
+      "We have plenty of ideas, ambitious plans and a clear picture of what we want to create. Now we are looking for people who want to work on it with us.",
+      "Whether you are into technology, science, design, event organisation or communications, there is room for your contribution at ATOM."
+    ],
+    "dugmePrijava": "Apply",
+    "dugmeVise": "Meet the operations team"
+  },
+  "stranica": {
+    "seoNaslov": "Open call for the operations team",
+    "seoOpis": "ATOM is forming an operations team: people who want to design projects, organise events and build the organisation with us. No account needed to apply.",
+    "oznaka": "Open call",
+    "naslov": "We are not just looking for members. We are building a team.",
+    "uvod": "ATOM is forming an operations team: people who want to design projects, organise events, create content and build an organisation that will grow into much more than what we are today.",
+    "dugmePrijava": "Apply",
+    "dugmeOblasti": "See the areas",
+    "rokPrefiks": "Applications are open until",
+    "bezRoka": "Applications are open",
+    "zatvorenNaslov": "The call is currently closed",
+    "zatvorenTekst": "Thank you to everyone who applied. When we open a new call, we will announce it here and on Instagram. Until then, you can write to us at",
+    "rezervnaNapomena": "The button opens an email. Tell us briefly who you are and which area interests you.",
+    "zasto": {
+      "oznaka": "Why now",
+      "naslov": "From a small crew to a serious organisation",
+      "tekst": [
+        "So far ATOM has worked the way many young organisations do: a handful of people did almost everything. That is how PROTON, ATOMCast, our workshops and talks came to be.",
+        "For the coming years we are planning much more: a permanent space, a digital learning platform, science talks, a conference, research projects and new educational programmes. A few people cannot carry that.",
+        "That is why we are moving to functional teams with clear responsibilities. People who join now will not step into a finished structure. They will help us build it."
+      ]
+    },
+    "razlika": {
+      "naslov": "The operations team is not the same as membership",
+      "clanstvoNaslov": "Regular membership",
+      "clanstvo": "For those who want to take part in educational activities, use the future space and equipment, develop their own projects and be part of the community.",
+      "timNaslov": "Operations team",
+      "tim": "For those who want to take an active part in running and developing the organisation itself: to design, organise, create and take responsibility. The role is mostly voluntary."
+    },
+    "oblasti": {
+      "oznaka": "Find your area",
+      "naslov": "Where you can contribute",
+      "uvod": "These areas are a starting point. You do not need to know where you belong: tell us what interests you in your application and we will choose the area together.",
+      "radis": "What you do",
+      "zaTebe": "It is for you if",
+      "napomenaStem": "ATOM is not only for people from STEM. We need creatives, designers, organisers and communicators just as much as engineers."
+    },
+    "inicijative": {
+      "oznaka": "What we will work on",
+      "naslov": "Projects already running and those we are still building",
+      "aktivno": "Active",
+      "uPlanu": "Planned"
+    },
+    "ocekivanja": {
+      "oznaka": "What to expect",
+      "naslov": "Real work, real impact"
+    },
+    "koga": {
+      "oznaka": "Who we are looking for",
+      "naslov": "You do not have to be an expert yet",
+      "tekst": "We are not looking for finished professionals. What matters more is that you care, take initiative, keep your word and want to learn and work with others. Skills come along the way, and that is part of the point.",
+      "osobine": ["Curiosity", "Initiative", "Responsibility", "Willingness to collaborate and learn"]
+    },
+    "pitanja": {
+      "oznaka": "FAQ",
+      "naslov": "Before you apply"
+    },
+    "kraj": {
+      "naslov": "We are still building ATOM. Be part of it.",
+      "dugme": "Apply"
+    }
+  },
+  "oblasti": [
+    {
+      "naziv": "Projects and operations",
+      "kratko": "Getting projects from idea to finish.",
+      "aktivnosti": ["planning and tracking projects", "deadlines, tasks and team coordination", "preparing grant applications and reports"],
+      "interesovanja": "you like order, plans and getting things done"
+    },
+    {
+      "naziv": "Event organisation",
+      "kratko": "Workshops, talks, competitions and finals.",
+      "aktivnosti": ["logistics, venues and schedules", "working with speakers and participants", "running events on the day"],
+      "interesovanja": "you enjoy it when everything clicks and people leave happy"
+    },
+    {
+      "naziv": "Marketing and communications",
+      "kratko": "How ATOM speaks and who hears about it.",
+      "aktivnosti": ["social media and content planning", "copy for the website, news and press releases", "campaigns for calls and events"],
+      "interesovanja": "you like writing, follow social media and know what people care about"
+    },
+    {
+      "naziv": "Design and creative production",
+      "kratko": "The visual identity of everything we do.",
+      "aktivnosti": ["visuals for social media, posters and slides", "applying the ATOM brand", "materials for events and projects"],
+      "interesovanja": "you work in Figma, Illustrator or Canva, or want to learn"
+    },
+    {
+      "naziv": "Photo, video and media production",
+      "kratko": "Camera, microphone and editing.",
+      "aktivnosti": ["photographing and filming events", "editing videos and short formats", "producing ATOMCast"],
+      "interesovanja": "you have an eye for framing or are into audio and video"
+    },
+    {
+      "naziv": "Partnerships, sponsorships and collaboration",
+      "kratko": "The people and organisations who support us.",
+      "aktivnosti": ["reaching out to schools, institutions and companies", "preparing sponsorship proposals", "looking after existing partnerships"],
+      "interesovanja": "you talk to people easily and like connecting them"
+    },
+    {
+      "naziv": "Science and education",
+      "kratko": "The content of workshops, talks and programmes.",
+      "aktivnosti": ["designing workshops and materials", "popular science writing and talks", "mentoring younger participants"],
+      "interesovanja": "you love explaining things and never stop asking why"
+    },
+    {
+      "naziv": "Technology and digital development",
+      "kratko": "The website, the platform and our tools.",
+      "aktivnosti": ["developing the website and the future ATOM platform", "electronics, Arduino and technical projects", "digital tools for the team"],
+      "interesovanja": "you code, build things or want to start"
+    }
+  ],
+  "inicijative": [
+    { "naziv": "PROTON", "opis": "A competition for youth teams solving problems in their communities.", "status": "aktivno" },
+    { "naziv": "ATOMCast", "opis": "A podcast about young talent in science and technology.", "status": "aktivno" },
+    { "naziv": "STEM workshops and educational programmes", "opis": "Workshops and talks in Novi Sad and other cities.", "status": "aktivno" },
+    { "naziv": "Collaboration with organisations and institutions", "opis": "Growing our network of schools, institutions and partners.", "status": "aktivno" },
+    { "naziv": "ATOM digital platform", "opis": "An online place for learning, projects and a community of young researchers.", "status": "plan" },
+    { "naziv": "Education and research space", "opis": "A permanent space with equipment for work, learning and projects.", "status": "plan" },
+    { "naziv": "Popular science talk series", "opis": "Regular talks open to everyone.", "status": "plan" },
+    { "naziv": "Science conference", "opis": "A conference where young people present their work.", "status": "plan" },
+    { "naziv": "Research and engineering projects", "opis": "Long-term projects that teams develop from idea to prototype.", "status": "plan" }
+  ],
+  "ocekivanja": [
+    "Work on real projects, not on paper",
+    "Hands-on experience you will not get in a classroom",
+    "The chance to start your own initiative",
+    "Growth in professional and personal skills",
+    "Working with people from different fields",
+    "A direct say in what kind of organisation ATOM becomes",
+    "Freedom to suggest ideas and take responsibility"
+  ],
+  "pitanja": [
+    {
+      "pitanje": "How is the operations team different from regular membership?",
+      "odgovor": "Regular membership is for those who want to take part in activities and be part of the community. The operations team is for those who want to work on the organisation itself: designing projects, organising events, creating content and taking responsibility for part of the work."
+    },
+    {
+      "pitanje": "Is the role paid?",
+      "odgovor": "The role is mostly voluntary. This is not a job posting but an invitation to build something that matters to all of us."
+    },
+    {
+      "pitanje": "Do I need previous experience?",
+      "odgovor": "No. Curiosity, initiative and responsibility matter more to us than a CV. Experience is welcome, but it is not a requirement."
+    },
+    {
+      "pitanje": "Do I have to be from a STEM field?",
+      "odgovor": "No. The organisation needs designers, organisers, communicators and people with completely different interests just as much."
+    },
+    {
+      "pitanje": "What if I do not know which area suits me?",
+      "odgovor": "That is completely fine. Tell us in your application what interests you and what you like doing, and we will choose the area together."
+    },
+    {
+      "pitanje": "How do I apply?",
+      "odgovor": "Click the Apply button. You do not need an account on the website."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+// Sekcija otvorenog poziva na Početnoj. Tekstovi: src/data/operativni-tim/
+import { Image } from 'astro:assets';
+import slika from '../assets/meteo-timovi.jpg';
+import { poziv, stranicaPoziva } from '../poziv';
+import type { Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const pz = poziv(jezik);
+const p = pz.tx.pocetna;
+---
+{pz.otvoren && (
+  <section class="poziv-tim" aria-labelledby="poziv-tim-naslov">
+    <div class="wrap mreza">
+      <div class="levo">
+        <p class="eyebrow"><span class="puls" aria-hidden="true"></span>{p.oznaka}</p>
+        <h2 id="poziv-tim-naslov">{p.naslov}</h2>
+        {p.tekst.map((t) => <p class="tekst">{t}</p>)}
+        <div class="dugmad">
+          <a href={pz.prijava} class="btn btn-primary" data-poziv="pocetna" target={pz.imaFormular ? '_blank' : undefined} rel={pz.imaFormular ? 'noopener' : undefined}>{p.dugmePrijava} →</a>
+          <a href={stranicaPoziva(jezik)} class="btn btn-ghost">{p.dugmeVise}</a>
+        </div>
+      </div>
+      <div class="desno">
+        <figure class="foto">
+          <Image src={slika} alt="" widths={[600, 900, 1200]} sizes="(max-width: 980px) 100vw, 560px" />
+        </figure>
+        <ol class="oblasti">
+          {pz.tx.oblasti.map((o, i) => (
+            <li><span class="br">{String(i + 1).padStart(2, '0')}</span>{o.naziv}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .poziv-tim { position: relative; padding: 112px 0; background: var(--bg-2); border-top: 3px solid var(--accent); }
+  .mreza { display: grid; grid-template-columns: 1.05fr 1fr; gap: 72px; align-items: start; }
+  .levo { display: flex; flex-direction: column; gap: 22px; }
+  .puls { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  h2 { font-size: clamp(40px, 6vw, 76px); line-height: 0.98; font-weight: 800; letter-spacing: -0.04em; }
+  .tekst { font-size: 19px; line-height: 1.65; color: var(--muted); max-width: 560px; }
+  .dugmad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .desno { display: flex; flex-direction: column; gap: 0; }
+  .foto { margin: 0; border-radius: 6px 6px 0 0; overflow: hidden; aspect-ratio: 16 / 9; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .oblasti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 6px 6px; }
+  .oblasti li { display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; font-size: 15px; font-weight: 500; line-height: 1.35; border-top: 1px solid var(--border); }
+  .oblasti li:nth-child(odd) { border-right: 1px solid var(--border); }
+  .br { font-family: var(--font-naslovi); font-weight: 700; font-size: 12px; color: var(--accent-text); letter-spacing: 0.06em; }
+  @media (max-width: 980px) {
+    .mreza { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .poziv-tim { padding: 80px 0; }
+    .oblasti { grid-template-columns: 1fr; }
+    .oblasti li:nth-child(odd) { border-right: 0; }
+    .dugmad .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>

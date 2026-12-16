@@ -5,6 +5,7 @@ import Projekti from '../components/Projekti.astro';
 import Radionice from '../components/Radionice.astro';
 import VestiLista from '../components/VestiLista.astro';
 import Partneri from '../components/Partneri.astro';
+import PozivTim from '../components/PozivTim.astro';
 import glavna from '../assets/proton-2026-finale.jpg';
 import { t, putanja, type Jezik } from '../i18n';
 const { jezik } = Astro.props as { jezik: Jezik };
@@ -43,6 +44,8 @@ const tx = t(jezik);
       </dl>
     </div>
   </section>
+
+  <PozivTim jezik={jezik} />
 
   <section class="section">
     <div class="wrap">

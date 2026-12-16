@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { t, putanja, drugiJezik, type Jezik } from '../i18n';
+import { poziv, stranicaPoziva } from '../poziv';
 const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
 const meni = [
@@ -8,18 +9,27 @@ const meni = [
   { href: putanja(jezik, '/o-nama/'), tekst: tx.meni.oNama },
   { href: putanja(jezik, '/radionice-i-projekti/'), tekst: tx.meni.projekti },
   { href: putanja(jezik, '/vesti/'), tekst: tx.meni.vesti },
+  { href: putanja(jezik, '/pridruzi-se/operativni-tim/'), aktivno: putanja(jezik, '/pridruzi-se/'), tekst: tx.meni.pridruziSe, istaknuto: true },
 ];
 const put = Astro.url.pathname;
 const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
+const pz = poziv(jezik);
+// Traka se vidi na svim stranicama dok je poziv otvoren, osim na samoj stranici poziva
+const traka = pz.otvoren && !put.startsWith(stranicaPoziva(jezik));
 ---
-<header class="site-header" data-header>
+<header class:list={['site-header', { 'sa-trakom': traka }]} data-header>
+  {traka && (
+    <a class="traka" href={stranicaPoziva(jezik)} data-poziv="traka">
+      <span class="wrap traka-red"><span class="tacka" aria-hidden="true"></span><span>{pz.tx.traka.tekst} <strong>{pz.tx.traka.link} →</strong></span></span>
+    </a>
+  )}
   <div class="wrap bar">
     <a href={putanja(jezik, '/')} class="brand" aria-label="ATOM">
       <Logo visina={46} eager />
     </a>
     <nav id="glavni-meni" aria-label="Glavni meni" data-meni>
       {meni.map((s) => (
-        <a href={s.href} class="nav-link" aria-current={(s.tacno ? put === s.href : put.startsWith(s.href)) ? 'page' : undefined}>{s.tekst}</a>
+        <a href={s.href} class:list={['nav-link', { istaknuto: s.istaknuto }]} aria-current={(s.tacno ? put === s.href : put.startsWith(s.aktivno ?? s.href)) ? 'page' : undefined}>{s.tekst}</a>
       ))}
       <a href={putanja(jezik, '/kontakt/')} class="btn btn-primary nav-cta">{tx.meni.kontakt}</a>
     </nav>
@@ -56,6 +66,12 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
     burger.setAttribute('aria-expanded', String(otvoren));
     burger.setAttribute('aria-label', otvoren ? burger.dataset.zatvori! : burger.dataset.otvori!);
   });
+  const traka = document.querySelector<HTMLElement>('.traka');
+  if (traka) {
+    const visina = () => html.style.setProperty('--traka-h', `${traka.offsetHeight}px`);
+    visina();
+    new ResizeObserver(visina).observe(traka);
+  }
   const naSkrol = () => header.classList.toggle('skrolovano', window.scrollY > 20);
   naSkrol();
   window.addEventListener('scroll', naSkrol, { passive: true });
@@ -66,8 +82,18 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
   :global([data-theme='light'] body:has(.pozadina-slika)) .site-header:not(.skrolovano):not(.otvoren) { --text: #fff; --surface: rgba(255, 255, 255, 0.08); --border: rgba(255, 255, 255, 0.35); }
   :global([data-theme='light'] body:has(.pozadina-slika)) .site-header:not(.skrolovano):not(.otvoren) :global(.samo-tamna) { display: inline-block; }
   :global([data-theme='light'] body:has(.pozadina-slika)) .site-header:not(.skrolovano):not(.otvoren) :global(.samo-svetla) { display: none; }
+  .traka { display: block; background: var(--accent); color: var(--navy); text-decoration: none; font-size: 14px; line-height: 1.4; }
+  .traka-red { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 9px; padding-bottom: 9px; text-align: center; }
+  .traka strong { font-weight: 700; white-space: nowrap; }
+  .traka:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .tacka { width: 8px; height: 8px; border-radius: 50%; background: var(--navy); flex: none; }
+  .site-header.sa-trakom { padding-top: 0; }
+  .site-header.sa-trakom .bar { padding-top: 18px; transition: padding 0.3s; }
+  .site-header.sa-trakom.skrolovano .bar, .site-header.sa-trakom.otvoren .bar { padding-top: 12px; }
+  .nav-link.istaknuto { color: var(--accent-text); font-weight: 600; }
   .site-header { position: fixed; inset: 0 0 auto; z-index: 50; padding: 18px 0; transition: background 0.3s, border-color 0.3s, padding 0.3s; border-bottom: 1px solid transparent; }
   .site-header.skrolovano, .site-header.otvoren { background: var(--bg); border-bottom-color: var(--border); padding: 12px 0; }
+  .site-header.sa-trakom.skrolovano, .site-header.sa-trakom.otvoren { padding-top: 0; }
   .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
   .brand { display: flex; justify-self: start; }
   nav { display: flex; align-items: center; gap: 6px; }
@@ -90,6 +116,8 @@ const drugi: Jezik = jezik === 'sr' ? 'en' : 'sr';
 
   @media (max-width: 1080px) {
     .burger { display: inline-grid; }
+    .traka { font-size: 13px; }
+    .tacka { display: none; }
     nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: var(--bg); border-bottom: 1px solid var(--border); }
     .otvoren nav { display: flex; }
     .site-header.otvoren { background: var(--bg); }
