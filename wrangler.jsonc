@@ -3,12 +3,17 @@
 {
   "name": "atom-sajt",
   "compatibility_date": "2026-12-15",
+  // Worker samo prepisuje adresu slike za deljenje dok sajt nije na atom.org.rs
+  "main": "./worker/index.js",
   // Javna adresa na workers.dev i linkovi za pregled svakog PR-a
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Worker se pokreće samo za stranice, ne za slike i skripte
+    "run_worker_first": ["/*", "!/_astro/*"]
   },
   // Potrebno da bi svaki pull request dobio link za pregled (wrangler preview)
   "previews": {}
