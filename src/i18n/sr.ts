@@ -79,7 +79,7 @@ export default {
   partneri: {
     naslov: 'Sarađujemo i podržavaju nas',
     lista: [
-      { kljuc: 'ministarstvo', ime: 'Ministarstvo turizma i omladine' },
+      { kljuc: 'ministarstvo', ime: 'Ministarstvo turizma i omladine', uzIme: true },
       { kljuc: 'grad-novi-sad', ime: 'Grad Novi Sad · Kancelarija za mlade' },
       { kljuc: 'opens', ime: 'Omladinski centar OPENS' },
       { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },

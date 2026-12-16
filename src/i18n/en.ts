@@ -81,7 +81,7 @@ const en: typeof sr = {
   partneri: {
     naslov: 'Partners and supporters',
     lista: [
-      { kljuc: 'ministarstvo', ime: 'Ministry of Tourism and Youth' },
+      { kljuc: 'ministarstvo', ime: 'Ministry of Tourism and Youth', uzIme: true },
       { kljuc: 'grad-novi-sad', ime: 'City of Novi Sad · Youth Office' },
       { kljuc: 'opens', ime: 'OPENS Youth Centre' },
       { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },

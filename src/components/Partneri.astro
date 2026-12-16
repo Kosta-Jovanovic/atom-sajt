@@ -8,7 +8,7 @@ const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
 const logoi = import.meta.glob<{ default: ImageMetadata }>('../assets/partneri/*.{svg,png,jpg,webp}', { eager: true });
 const logo = (kljuc: string) => Object.entries(logoi).find(([p]) => p.split('/').pop()!.replace(/\.[^.]+$/, '') === kljuc)?.[1].default;
-const partneri = tx.partneri.lista.map((p) => ({ ...p, slika: logo(p.kljuc) }));
+const partneri = tx.partneri.lista.map((p: { kljuc: string; ime: string; uzIme?: boolean }) => ({ ...p, slika: logo(p.kljuc) }));
 // lista se ponavlja da bi traka bila neprekidna
 const krug = [...partneri, ...partneri];
 ---
@@ -18,7 +18,8 @@ const krug = [...partneri, ...partneri];
     <ul class="niz">
       {krug.map((p, i) => (
         <li aria-hidden={i >= partneri.length ? 'true' : undefined}>
-          {p.slika ? <Image src={p.slika} alt={p.ime} height={56} class="logo" /> : <span class="ime">{p.ime}</span>}
+          {p.slika && <Image src={p.slika} alt={p.uzIme ? '' : p.ime} height={112} class:list={['logo', { grb: p.uzIme }]} />}
+          {(!p.slika || p.uzIme) && <span class:list={['ime', { 'uz-logo': p.slika }]}>{p.ime}</span>}
         </li>
       ))}
     </ul>
@@ -35,8 +36,16 @@ const krug = [...partneri, ...partneri];
   @keyframes klizi { to { transform: translateX(-50%); } }
   li { flex: none; display: flex; align-items: center; height: 64px; padding: 0 44px; border-left: 1px solid var(--border); }
   .ime { font-family: var(--font-naslovi); font-weight: 700; font-size: 20px; white-space: nowrap; color: var(--text); opacity: 0.85; }
-  .logo { height: 48px; width: auto; filter: grayscale(1); opacity: 0.8; transition: filter 0.3s, opacity 0.3s; }
-  li:hover .logo { filter: none; opacity: 1; }
+  /* logoi su jednobojni (beli na tamnoj, tamni na svetloj temi) da bi traka izgledala ujednačeno */
+  .logo { height: 52px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; transition: opacity 0.3s; }
+  .logo.grb { height: 46px; filter: grayscale(1) brightness(1.5); opacity: 0.9; }
+  :global([data-theme='light']) .logo.grb { filter: grayscale(1); }
+  .logo[src*='grad-novi-sad'] { height: 64px; }
+  .logo[src*='opens'] { height: 30px; }
+  :global([data-theme='light']) .logo { filter: brightness(0); opacity: 0.75; }
+  li:hover .logo, li:hover .ime { opacity: 1; }
+  li { gap: 14px; }
+  .uz-logo { font-size: 15px; line-height: 1.25; max-width: 170px; white-space: normal; }
   @media (prefers-reduced-motion: reduce) {
     .niz { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
     li[aria-hidden='true'] { display: none; }
