@@ -11,7 +11,7 @@ const d = projekat.data;
 const { Content } = await render(projekat);
 const ostali = (await projektiNaJeziku(jezik, d.vrsta)).filter((p) => p.slug !== projekat.slug);
 ---
-<Base jezik={jezik} naslov={d.naslov} opis={d.uvod}>
+<Base jezik={jezik} naslov={d.naslov} opis={d.uvod} ogSlika={d.slika}>
   {/* Slika (ili kolaž) stoji iza naslova; tekst je preko nje, sa zatamnjenjem levo */}
   <section class:list={['glava', { 'sa-slikom': d.kolaz || d.slika }]}>
     {(d.kolaz || d.slika) && (

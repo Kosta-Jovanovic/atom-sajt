@@ -17,6 +17,8 @@ export function putanja(jezik: Jezik, p: string) {
 
 // Za datu putanju vraća istu stranicu na drugom jeziku
 export function drugiJezik(trenutna: string, jezik: Jezik): string {
+  // 404 strana nema engleski par: prekidač jezika vodi na početnu
+  if (/^\/(en\/)?404\/?$/.test(trenutna)) return jezik === 'en' ? '/en/' : '/';
   const bez = trenutna.replace(/^\/en(?=\/|$)/, '') || '/';
   if (jezik === 'sr') return bez;
   return `/en${bez === '/' ? '/' : bez}`;

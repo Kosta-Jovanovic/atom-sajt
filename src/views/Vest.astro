@@ -9,7 +9,7 @@ const tx = t(jezik);
 const { Content } = await render(vest);
 const nad = `<a href="${putanja(jezik, '/vesti/')}" style="color:inherit">${tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
 ---
-<Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis}>
+<Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={vest.data.slika?.format === 'png' ? undefined : vest.data.slika}>
   <PageHero nadnaslov={nad} naslov={vest.data.naslov} />
   {vest.data.slika && (
     <figure class:list={['wrap', 'slika', { logo: vest.data.slika.format === 'png' }]}>
