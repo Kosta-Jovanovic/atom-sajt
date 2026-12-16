@@ -13,6 +13,10 @@ cinjenice:
   - naziv: "Podrška"
     vrednost: "Grad Novi Sad, Kancelarija za mlade"
 linkovi:
+  - tekst: "ATOMCast na YouTube-u"
+    href: "https://www.youtube.com/channel/UCoDBnFYgVN71DihE5gAKIuw"
+  - tekst: "ATOMCast na Spotify-ju"
+    href: "https://open.spotify.com/episode/38Ne4TbeJpjKV892ke6V0t"
   - tekst: "ATOMCast na Instagramu"
     href: "https://www.instagram.com/atomcast.rs/"
 kolaz: true

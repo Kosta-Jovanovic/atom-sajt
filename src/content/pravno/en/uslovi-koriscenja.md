@@ -28,3 +28,10 @@ We may update these terms from time to time. The version published on this page,
 ## Governing law
 
 These terms are governed by the law of the Republic of Serbia.
+
+## About the association
+
+Academy for Technological Education and Multidisciplinary Development – ATOM  
+Hrastova 4, Sremska Kamenica, Serbia  
+Registration number: 28400543  
+Email: [office@atom.org.rs](mailto:office@atom.org.rs)

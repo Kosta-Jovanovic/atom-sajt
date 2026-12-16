@@ -7,7 +7,11 @@ Ova politika objašnjava koje podatke prikuplja sajt udruženja „Akademija za 
 
 ## Ko je rukovalac podacima
 
-ATOM, Novi Sad. Za sva pitanja o privatnosti pišite nam na [office@atom.org.rs](mailto:office@atom.org.rs).
+Akademija za tehnološko obrazovanje i multidisciplinarni razvoj – ATOM  
+Hrastova 4, Sremska Kamenica  
+Matični broj: 28400543
+
+Za sva pitanja o privatnosti pišite nam na [office@atom.org.rs](mailto:office@atom.org.rs).
 
 ## Šta sajt ne radi
 

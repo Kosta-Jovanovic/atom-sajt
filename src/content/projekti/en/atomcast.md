@@ -13,6 +13,10 @@ cinjenice:
   - naziv: "Supported by"
     vrednost: "City of Novi Sad Youth Office"
 linkovi:
+  - tekst: "ATOMCast on YouTube"
+    href: "https://www.youtube.com/channel/UCoDBnFYgVN71DihE5gAKIuw"
+  - tekst: "ATOMCast on Spotify"
+    href: "https://open.spotify.com/episode/38Ne4TbeJpjKV892ke6V0t"
   - tekst: "ATOMCast on Instagram"
     href: "https://www.instagram.com/atomcast.rs/"
 kolaz: true

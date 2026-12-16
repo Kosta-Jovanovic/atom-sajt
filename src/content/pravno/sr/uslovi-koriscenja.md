@@ -28,3 +28,10 @@ Uslove možemo povremeno menjati. Važi verzija objavljena na ovoj stranici, sa 
 ## Merodavno pravo
 
 Na ove uslove primenjuje se pravo Republike Srbije.
+
+## Podaci o udruženju
+
+Akademija za tehnološko obrazovanje i multidisciplinarni razvoj – ATOM  
+Hrastova 4, Sremska Kamenica  
+Matični broj: 28400543  
+Imejl: [office@atom.org.rs](mailto:office@atom.org.rs)

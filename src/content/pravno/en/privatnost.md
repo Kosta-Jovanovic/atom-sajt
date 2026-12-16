@@ -7,7 +7,11 @@ This policy explains what data the website of the Academy for Technological Educ
 
 ## Data controller
 
-ATOM, Novi Sad. For any privacy questions, write to [office@atom.org.rs](mailto:office@atom.org.rs).
+Academy for Technological Education and Multidisciplinary Development – ATOM  
+Hrastova 4, Sremska Kamenica, Serbia  
+Registration number: 28400543
+
+For any privacy questions, write to [office@atom.org.rs](mailto:office@atom.org.rs).
 
 ## What this website does not do
 
