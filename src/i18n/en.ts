@@ -20,6 +20,9 @@ const en: typeof sr = {
     nijePronadjeno: 'This page does not exist',
     nijePronadjenoOpis: 'It may have been moved.',
     naPocetnu: 'Back to the home page',
+    saznajVise: 'Learn more',
+    ukratko: 'At a glance',
+    josProjekata: 'More projects',
   },
   hero: {
     nadnaslov: 'STEM club · Novi Sad',
@@ -41,12 +44,14 @@ const en: typeof sr = {
     naslov: 'Programmes that give young people space, mentors and an audience',
     proton: {
       naslov: 'PROTON 2026',
+      dugme: 'More about PROTON',
       tekst: 'A programme for teams aged 15 to 25 who solve real problems in their communities. Mentoring, a final with 6 teams at the OPENS Youth Centre and RSD 50,000 to bring the winning idea to life.',
       podrska: 'Supported by the Ministry of Tourism and Youth',
       slikaAlt: 'A team presents its project on Fruška Gora biodiversity at PROTON 2026, OPENS',
     },
     atomcast: {
       naslov: 'ATOMCast',
+      dugme: 'More about ATOMCast',
       tekst: 'An educational podcast about young talent in science and technology. Season one: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC and more. On YouTube and Spotify.',
       podrska: 'Supported by the City of Novi Sad Youth Office',
       slikaAlt: 'The first ATOMCast episode with the Crni Stršljeni team',

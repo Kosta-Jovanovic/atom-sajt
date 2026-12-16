@@ -7,3 +7,10 @@ export async function vestiNaJeziku(jezik: Jezik) {
     .map((v) => ({ ...v, slug: v.id.slice(jezik.length + 1) }))
     .sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
 }
+
+export async function projektiNaJeziku(jezik: Jezik) {
+  const svi = await getCollection('projekti', (p) => p.id.startsWith(`${jezik}/`));
+  return svi
+    .map((p) => ({ ...p, slug: p.id.slice(jezik.length + 1) }))
+    .sort((a, b) => a.data.redosled - b.data.redosled);
+}

@@ -18,6 +18,9 @@ export default {
     nijePronadjeno: 'Ova stranica ne postoji',
     nijePronadjenoOpis: 'Možda je premeštena.',
     naPocetnu: 'Vratite se na početnu',
+    saznajVise: 'Saznaj više',
+    ukratko: 'Ukratko',
+    josProjekata: 'Još projekata',
   },
   hero: {
     nadnaslov: 'STEM klub · Novi Sad',
@@ -39,12 +42,14 @@ export default {
     naslov: 'Programi koji mladima daju prostor, mentore i publiku',
     proton: {
       naslov: 'PROTON 2026',
+      dugme: 'Saznaj više o PROTON-u',
       tekst: 'Program za timove mladih od 15 do 25 godina koji rešavaju stvarne probleme svoje zajednice. Mentorski program, finale sa 6 timova u Omladinskom centru OPENS i 50.000 dinara za realizaciju pobedničke ideje.',
       podrska: 'Uz podršku Ministarstva turizma i omladine',
       slikaAlt: 'Tim predstavlja projekat o biodiverzitetu Fruške gore na takmičenju PROTON 2026 u OPENS-u',
     },
     atomcast: {
       naslov: 'ATOMCast',
+      dugme: 'Saznaj više o ATOMCast-u',
       tekst: 'Obrazovni podkast o mladim talentima iz nauke i tehnologije. Prva sezona: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i drugi. Na YouTube-u i Spotify-u.',
       podrska: 'Uz podršku Grada Novog Sada, Kancelarije za mlade',
       slikaAlt: 'Prva epizoda ATOMCast-a sa timom Crni Stršljeni',

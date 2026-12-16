@@ -4,13 +4,35 @@ import { z } from 'astro/zod';
 
 // Vesti: src/content/vesti/sr/*.md (srpski) i src/content/vesti/en/*.md (engleski).
 // Isti naziv fajla u oba foldera = ista vest na dva jezika.
+// slika (nije obavezna): putanja do slike u src/assets, npr. ../../../assets/vest.jpg
 const vesti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/vesti' }),
-  schema: z.object({
-    naslov: z.string(),
-    datum: z.coerce.date(),
-    kratakOpis: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      naslov: z.string(),
+      datum: z.coerce.date(),
+      kratakOpis: z.string(),
+      slika: image().optional(),
+      slikaAlt: z.string().default(''),
+    }),
+});
+
+// Projekti: src/content/projekti/sr/*.md i src/content/projekti/en/*.md
+// Svaki fajl = jedna stranica /radionice-i-projekti/<naziv-fajla>/
+const projekti = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projekti' }),
+  schema: ({ image }) =>
+    z.object({
+      naslov: z.string(),
+      uvod: z.string(),
+      redosled: z.number().default(10),
+      slika: image().optional(),
+      slikaAlt: z.string().default(''),
+      logo: image().optional(),
+      cinjenice: z.array(z.object({ naziv: z.string(), vrednost: z.string() })).default([]),
+      linkovi: z.array(z.object({ tekst: z.string(), href: z.string() })).default([]),
+      galerija: z.array(z.object({ slika: image(), alt: z.string() })).default([]),
+    }),
 });
 
 // Pravne stranice: src/content/pravno/sr/*.md i src/content/pravno/en/*.md
@@ -22,4 +44,4 @@ const pravno = defineCollection({
   }),
 });
 
-export const collections = { vesti, pravno };
+export const collections = { vesti, projekti, pravno };

@@ -1,0 +1,116 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { t, putanja, type Jezik } from '../i18n';
+import { projektiNaJeziku } from '../lib';
+const { jezik, projekat } = Astro.props as { jezik: Jezik; projekat: any };
+const tx = t(jezik);
+const d = projekat.data;
+const { Content } = await render(projekat);
+const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat.slug);
+---
+<Base jezik={jezik} naslov={d.naslov} opis={d.uvod}>
+  <section class="glava">
+    <div class="wrap glava-red">
+      <div class="glava-tekst">
+        <p class="eyebrow"><a href={putanja(jezik, '/radionice-i-projekti/')}>{tx.meni.projekti}</a></p>
+        <h1>{d.naslov}</h1>
+        <p class="lead">{d.uvod}</p>
+      </div>
+      {d.logo && <Image src={d.logo} alt="" width={160} height={160} class="logo" />}
+    </div>
+  </section>
+
+  {d.slika ? (
+    <figure class="velika">
+      <Image src={d.slika} alt={d.slikaAlt} widths={[800, 1280, 1800]} sizes="100vw" loading="eager" />
+    </figure>
+  ) : (
+    <div class="wrap"><div class="traka" /></div>
+  )}
+
+  <section class="section">
+    <div class="wrap telo">
+      <article class="prose"><Content /></article>
+      <aside>
+        <h2 class="eyebrow">{tx.ui.ukratko}</h2>
+        <dl>
+          {d.cinjenice.map((c: any) => (
+            <div><dt>{c.naziv}</dt><dd>{c.vrednost}</dd></div>
+          ))}
+        </dl>
+        {d.linkovi.map((l: any) => (
+          <a class="link-arrow" href={l.href} rel="noopener">{l.tekst} <span>→</span></a>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  {d.galerija.length > 0 && (
+    <section class="galerija-sekcija">
+      <div class="wrap galerija">
+        {d.galerija.map((g: any) => (
+          <figure><Image src={g.slika} alt={g.alt} widths={[600, 1200, 1800]} sizes="(max-width: 900px) 100vw, 1200px" /></figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {ostali.length > 0 && (
+    <section class="section ostali">
+      <div class="wrap">
+        <h2 class="eyebrow">{tx.ui.josProjekata}</h2>
+        <ul>
+          {ostali.map((p) => (
+            <li><a href={putanja(jezik, `/radionice-i-projekti/${p.slug}/`)}><span class="ime">{p.data.naslov}</span><span class="opis">{p.data.uvod}</span><span class="strelica" aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .glava { padding: 148px 0 56px; }
+  .glava-red { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .glava-tekst { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
+  .eyebrow a { color: inherit; text-decoration: none; }
+  .eyebrow a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em; }
+  .logo { width: 160px; height: 160px; object-fit: contain; flex: none; }
+  .velika { margin: 0; }
+  .velika :global(img) { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; }
+  .traka { border-top: 1px solid var(--border); }
+  .telo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 80px; align-items: start; }
+  .prose :global(ol) { padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.6em; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  aside { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 20px; }
+  aside dl { margin: 0; border-top: 1px solid var(--border); }
+  aside dl div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  aside dt { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  aside dd { margin: 6px 0 0; font-family: var(--font-naslovi); font-weight: 700; font-size: 18px; line-height: 1.35; }
+  .galerija-sekcija { padding-bottom: 96px; }
+  .galerija { display: flex; flex-direction: column; gap: 24px; }
+  .galerija figure { margin: 0; display: flex; justify-content: center; background: var(--bg-2); border-radius: 6px; overflow: hidden; }
+  .galerija :global(img) { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; }
+  .ostali { border-top: 1px solid var(--border); }
+  .ostali ul { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--border); }
+  .ostali a { display: grid; grid-template-columns: 260px 1fr 40px; gap: 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .ime { font-family: var(--font-naslovi); font-weight: 800; font-size: clamp(24px, 3vw, 36px); }
+  .opis { color: var(--muted); }
+  .strelica { justify-self: end; color: var(--accent-text); font-size: 22px; transition: transform 0.2s; }
+  .ostali a:hover .strelica { transform: translateX(4px); }
+  .ostali a:hover .ime { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  @media (max-width: 900px) {
+    .telo { grid-template-columns: 1fr; gap: 48px; }
+    aside { position: static; }
+    .logo { width: 96px; height: 96px; }
+    .ostali a { grid-template-columns: 1fr 24px; gap: 8px 16px; }
+    .opis { grid-column: 1; }
+  }
+  @media (max-width: 560px) {
+    .glava { padding-top: 116px; }
+    .glava-red { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
+  }
+</style>
