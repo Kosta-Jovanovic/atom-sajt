@@ -5,7 +5,7 @@ kratakOpis: "GSM modul SIM800L: napajanje, AT komande, slanje i prijem SMS-a, i 
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 5
-slika: ../../../assets/tut-sim800l.jpg
+slika: ../../../assets/tut-sim800l.png
 slikaAlt: "SIM800L GSM moduli"
 ---
 

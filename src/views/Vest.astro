@@ -3,31 +3,98 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import { vestiNaJeziku } from '../lib';
 import { t, putanja, formatDatum, type Jezik } from '../i18n';
 const { jezik, vest, prethodni, sledeci, serija } = Astro.props as { jezik: Jezik; vest: any; prethodni?: any; sledeci?: any; serija?: any };
-const tutorijal = vest.data.kategorija === 'tutorijal';
 const baza = serija ? `/tutorijali/${serija.slug}/` : '/vesti/';
 const tx = t(jezik);
-const { Content } = await render(vest);
+const { Content, headings } = await render(vest);
 const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${serija ? serija.data.naslov : tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
+const sadrzaj = headings.filter((h: any) => h.depth === 2);
+const reci = (vest.body ?? '').replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+const minuta = Math.max(1, Math.round(reci / 200));
+const korak = serija ? serija.tutorijali.findIndex((x: any) => x.slug === vest.slug) + 1 : 0;
+const ukupno = serija ? serija.tutorijali.length : 0;
+const korakTekst = tx.ui.korakOd.replace('{n}', String(korak)).replace('{m}', String(ukupno));
+const josVesti = serija ? [] : (await vestiNaJeziku(jezik)).filter((v) => v.slug !== vest.slug).slice(0, 3);
+const tut = (x: any) => putanja(jezik, `/tutorijali/${serija.slug}/${x.slug}/`);
+// PNG sa providnom pozadinom (baneri tutorijala) stoji na tamnom panelu; mali PNG (logo) u uskom okviru
+const providna = vest.data.slika?.format === 'png';
+const maliLogo = providna && vest.data.slika.width < 800;
 ---
-<Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={vest.data.slika?.format === 'png' ? undefined : vest.data.slika}>
-  <PageHero nadnaslov={nad} naslov={vest.data.naslov} lang={vest.naSrpskom ? 'sr' : undefined} />
+<Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={providna ? undefined : vest.data.slika}>
+  <PageHero nadnaslov={nad} naslov={vest.data.naslov} lang={vest.naSrpskom ? 'sr' : undefined}>
+    {serija && (
+      <nav class="niz-gore" aria-label={tx.tutorijali.meni}>
+        {prethodni ? <a href={tut(prethodni)} rel="prev">← <span>{prethodni.data.naslov}</span></a> : <span class="prazno" />}
+        <span class="korak">{korakTekst}</span>
+        {sledeci ? <a href={tut(sledeci)} rel="next"><span>{sledeci.data.naslov}</span> →</a> : <span class="prazno" />}
+      </nav>
+    )}
+  </PageHero>
   {vest.data.slika && (
-    <figure class:list={['wrap', 'slika', { logo: vest.data.slika.format === 'png' }]}>
+    <figure class:list={['wrap', 'slika', { panel: providna && !maliLogo, logo: maliLogo }]}>
       <Image src={vest.data.slika} alt={vest.data.slikaAlt} widths={[800, 1280, 1800]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
     </figure>
   )}
   <article class="section" data-kod-tekst={JSON.stringify({ kopiraj: tx.tutorijali.kopiraj, kopirano: tx.tutorijali.kopirano, primer: tx.tutorijali.primer })}>
-    <div class="wrap prose">
-      {vest.naSrpskom && <p class="napomena">This article is available in Serbian only.</p>}
-      <div lang={vest.naSrpskom ? 'sr' : undefined}><Content /></div>
-      {serija && (prethodni || sledeci) && (
-        <nav class="niz" aria-label={tx.tutorijali.meni}>
-          {prethodni ? <a href={putanja(jezik, `/tutorijali/${serija.slug}/${prethodni.slug}/`)} class="prethodni"><span>← {tx.tutorijali.prethodni}</span>{prethodni.data.naslov}</a> : <span />}
-          {sledeci && <a href={putanja(jezik, `/tutorijali/${serija.slug}/${sledeci.slug}/`)} class="sledeci"><span>{tx.tutorijali.sledeci} →</span>{sledeci.data.naslov}</a>}
-        </nav>
-      )}
+    <div class="wrap mreza">
+      <aside class="strana" data-strana>
+        <div class="lepljivo">
+          {serija ? (
+            <section class="blok">
+              <p class="mala">{serija.data.naslov}</p>
+              <p class="korak-veliki">{korakTekst}</p>
+              <div class="traka" aria-hidden="true"><span style={`width:${(korak / ukupno) * 100}%`}></span></div>
+              <ol class="koraci">
+                {serija.tutorijali.map((x: any, i: number) => (
+                  <li class:list={{ trenutni: x.slug === vest.slug, gotov: i + 1 < korak }}>
+                    <a href={tut(x)} aria-current={x.slug === vest.slug ? 'page' : undefined}><span class="br">{String(i + 1).padStart(2, '0')}</span>{x.data.naslov}</a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : (
+            <section class="blok meta">
+              <p><span class="mala">{tx.ui.objavljeno}</span>{formatDatum(vest.data.datum, jezik)}</p>
+              <p><span class="mala">{minuta} {tx.ui.minCitanja}</span></p>
+            </section>
+          )}
+          {sadrzaj.length > 2 && (
+            <details class="blok sadrzaj" open>
+              <summary class="mala">{tx.ui.sadrzaj}{serija && ` · ${minuta} ${tx.ui.minCitanja}`}</summary>
+              <ol>
+                {sadrzaj.map((h: any) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
+              </ol>
+            </details>
+          )}
+          <section class="blok alati">
+            <button type="button" class="alat-dugme" data-kopiraj-link data-gotovo={tx.ui.linkKopiran}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+              <span>{tx.ui.kopirajLink}</span>
+            </button>
+            <a href="#sadrzaj" class="alat-dugme">↑ <span>{tx.ui.nazadNaVrh}</span></a>
+          </section>
+          {josVesti.length > 0 && (
+            <section class="blok jos">
+              <p class="mala">{tx.ui.josVesti}</p>
+              <ul>
+                {josVesti.map((v) => <li><a href={putanja(jezik, `/vesti/${v.slug}/`)}><time>{formatDatum(v.data.datum, jezik)}</time>{v.data.naslov}</a></li>)}
+              </ul>
+            </section>
+          )}
+        </div>
+      </aside>
+      <div class="prose">
+        {vest.naSrpskom && <p class="napomena">This article is available in Serbian only.</p>}
+        <div lang={vest.naSrpskom ? 'sr' : undefined}><Content /></div>
+        {serija && (prethodni || sledeci) && (
+          <nav class="niz" aria-label={tx.tutorijali.meni}>
+            {prethodni ? <a href={tut(prethodni)} class="prethodni"><span>← {tx.tutorijali.prethodni}</span>{prethodni.data.naslov}</a> : <span />}
+            {sledeci && <a href={tut(sledeci)} class="sledeci"><span>{tx.tutorijali.sledeci} →</span>{sledeci.data.naslov}</a>}
+          </nav>
+        )}
+      </div>
     </div>
   </article>
 </Base>
@@ -65,18 +132,97 @@ const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${serija ? 
     pre.replaceWith(okvir);
     okvir.append(traka, pre);
   });
+
+  // Na telefonu je sadržaj zatvoren, da ne gura tekst nadole
+  if (window.matchMedia('(max-width: 1100px)').matches) document.querySelector('.sadrzaj')?.removeAttribute('open');
+  // Kopiranje linka stranice
+  document.querySelector<HTMLButtonElement>('[data-kopiraj-link]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    const natpis = b.querySelector('span')!;
+    const staro = natpis.textContent;
+    try { await navigator.clipboard.writeText(location.href); } catch {}
+    natpis.textContent = b.dataset.gotovo ?? '';
+    setTimeout(() => { natpis.textContent = staro; }, 1800);
+  });
+  // Sadržaj: označi deo teksta koji se trenutno čita
+  const linkovi = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  if (linkovi.length && 'IntersectionObserver' in window) {
+    const naslovi = linkovi.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[];
+    const oznaci = () => {
+      let aktivan = naslovi[0];
+      for (const h of naslovi) if (h.getBoundingClientRect().top < 160) aktivan = h;
+      linkovi.forEach((a) => a.classList.toggle('aktivan', a.dataset.toc === aktivan?.id));
+    };
+    oznaci();
+    window.addEventListener('scroll', oznaci, { passive: true });
+  }
 </script>
 
 <style>
+  .slika { margin-top: 0; margin-bottom: 0; }
+  .slika :global(img) { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin: 0 auto; border-radius: 6px; }
+  .slika.panel { padding: 0 24px; }
+  .slika.panel :global(img) { width: 100%; max-height: none; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; }
+  .slika.logo { display: grid; place-items: center; background: #021c32; border-radius: 6px; padding: 48px; }
+  .slika.logo :global(img) { width: auto; max-width: 320px; }
+
+  .niz-gore { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; max-width: 980px; }
+  .niz-gore a { color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: baseline; max-width: 40%; }
+  .niz-gore a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .niz-gore a:hover { color: var(--accent-text); }
+  .niz-gore .korak { color: var(--accent-text); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; white-space: nowrap; }
+  .prazno { flex: 1 1 0; max-width: 40%; }
+
+  .mreza { display: grid; grid-template-columns: 260px minmax(0, 760px); gap: 64px; justify-content: center; align-items: start; }
+  .mreza .prose { margin: 0; max-width: none; }
+  .strana { align-self: stretch; }
+  .lepljivo { position: sticky; top: calc(var(--traka-h, 0px) + 100px); display: flex; flex-direction: column; gap: 20px; max-height: calc(100vh - var(--traka-h, 0px) - 120px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 8px; }
+  .blok { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+  .mala { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .korak-veliki { font-family: var(--font-naslovi); font-weight: 700; font-size: 18px; }
+  .traka { height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+  .traka span { display: block; height: 100%; background: var(--accent); }
+  .koraci { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .koraci a { display: flex; gap: 10px; padding: 7px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.35; }
+  .koraci a:hover { color: var(--text); background: var(--surface-2); }
+  .koraci .br { font-family: var(--font-naslovi); font-weight: 700; font-size: 12px; padding-top: 1px; color: var(--muted); }
+  .koraci .gotov .br { color: var(--accent-text); }
+  .koraci .trenutni a { color: var(--text); background: var(--surface-2); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+  .koraci .trenutni .br { color: var(--accent); }
+  .meta p { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+  .sadrzaj summary { cursor: pointer; list-style: none; }
+  .sadrzaj summary::-webkit-details-marker { display: none; }
+  .sadrzaj ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+  .sadrzaj a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.4; }
+  .sadrzaj a:hover { color: var(--text); }
+  .sadrzaj a.aktivan { color: var(--text); border-left-color: var(--accent); }
+  .alati { flex-direction: row; flex-wrap: wrap; padding: 10px; gap: 8px; }
+  .alat-dugme { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font: 600 13px var(--font-tekst); text-decoration: none; cursor: pointer; }
+  .alat-dugme:hover { border-color: var(--accent); }
+  .alat-dugme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .jos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .jos a { display: flex; flex-direction: column; gap: 2px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .jos a:hover { color: var(--accent-text); }
+  .jos time { font-size: 12px; font-weight: 500; color: var(--muted); }
+
   .niz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); }
   .niz a { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-family: var(--font-naslovi); font-weight: 700; font-size: 18px; line-height: 1.3; }
   .niz a:hover { border-color: var(--accent); }
   .niz a span { font-family: var(--font-tekst); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
   .niz .sledeci { text-align: right; grid-column: 2; }
-  @media (max-width: 560px) { .niz { grid-template-columns: 1fr; } .niz .sledeci { grid-column: 1; } }
   .prose .napomena { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
-  .slika { margin-top: 0; margin-bottom: 0; }
-  .slika :global(img) { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin: 0 auto; border-radius: 6px; }
-  .slika.logo { display: grid; place-items: center; background: #021c32; border-radius: 6px; padding: 48px; }
-  .slika.logo :global(img) { width: auto; max-width: 320px; }
+  .prose :global(h2) { scroll-margin-top: calc(var(--traka-h, 0px) + 110px); }
+
+  @media (max-width: 1100px) {
+    .mreza { grid-template-columns: minmax(0, 760px); gap: 32px; }
+    .lepljivo { position: static; max-height: none; overflow: visible; }
+    .jos, .alati, .koraci { display: none; }
+    .sadrzaj:not([open]) ol { display: none; }
+  }
+  @media (max-width: 560px) {
+    .niz { grid-template-columns: 1fr; }
+    .niz .sledeci { grid-column: 1; }
+    .niz-gore a span { display: none; }
+    .slika.panel { padding: 0 16px; }
+  }
 </style>

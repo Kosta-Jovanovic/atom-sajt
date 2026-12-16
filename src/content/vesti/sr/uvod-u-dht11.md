@@ -5,7 +5,7 @@ kratakOpis: "Kako DHT11 meri temperaturu i vlažnost vazduha, kako komunicira sa
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 2
-slika: ../../../assets/tut-dht11.jpg
+slika: ../../../assets/tut-dht11.png
 slikaAlt: "DHT11 senzori"
 ---
 

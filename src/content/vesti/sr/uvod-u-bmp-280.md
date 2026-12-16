@@ -5,7 +5,7 @@ kratakOpis: "Kako MEMS senzor BMP280 meri pritisak i temperaturu, kako se povezu
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 3
-slika: ../../../assets/tut-bmp280.jpg
+slika: ../../../assets/tut-bmp280.png
 slikaAlt: "BMP280 senzori"
 ---
 

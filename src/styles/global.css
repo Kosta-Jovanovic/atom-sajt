@@ -136,3 +136,4 @@ body:has(.traka) main { padding-top: var(--traka-h, 38px); }
 .kod-kopiraj.ok { border-color: #3fb68b; color: #7ee2b8; }
 .kod-kopiraj svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .prose :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.page-hero .eyebrow { display: block; }

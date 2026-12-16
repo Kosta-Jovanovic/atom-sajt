@@ -5,7 +5,7 @@ kratakOpis: "3D model kućišta meteo stanice, spreman za preuzimanje."
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 6
-slika: ../../../assets/tut-kuciste.jpg
+slika: ../../../assets/tut-kuciste.png
 slikaAlt: "3D štampano kućište meteo stanice"
 ---
 

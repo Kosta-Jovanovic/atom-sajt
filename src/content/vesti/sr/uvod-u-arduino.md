@@ -5,7 +5,7 @@ kratakOpis: "Šta je Arduino, kako rade njegovi pinovi i komunikacije i zašto j
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 1
-slika: ../../../assets/tut-arduino.jpg
+slika: ../../../assets/tut-arduino.png
 slikaAlt: "Arduino Uno ploče"
 ---
 
