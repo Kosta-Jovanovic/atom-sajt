@@ -77,11 +77,12 @@ const en: typeof sr = {
   partneri: {
     naslov: 'Partners and supporters',
     lista: [
-      { kljuc: 'ministarstvo', ime: 'Ministry of Tourism and Youth', uzIme: true },
-      { kljuc: 'grad-novi-sad', ime: 'City of Novi Sad · Youth Office' },
-      { kljuc: 'opens', ime: 'OPENS Youth Centre' },
-      { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },
-      { kljuc: 'kc-cacak', ime: 'Čačak Cultural Centre' },
+      { kljuc: 'ministarstvo', ime: 'Ministry of Tourism and Youth', uzIme: true, link: 'https://mto.gov.rs' },
+      { kljuc: 'grad-novi-sad', ime: 'City of Novi Sad · Youth Office', link: 'https://novisad.rs' },
+      { kljuc: 'opens', ime: 'OPENS Youth Centre', link: 'https://opens.rs' },
+      { kljuc: 'aktiv-ns', ime: 'Aktiv NS', link: 'https://www.instagram.com/aktivns/' },
+      { kljuc: 'kc-cacak', ime: 'Čačak Cultural Centre', link: 'https://kulturnicentarcacak.org' },
+      { kljuc: 'mikro-princ', ime: 'Mikro Princ', link: 'https://www.mikroprinc.com' },
     ],
   },
   stranicaProjekti: {

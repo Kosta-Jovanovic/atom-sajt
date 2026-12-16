@@ -8,7 +8,7 @@ const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
 const logoi = import.meta.glob<{ default: ImageMetadata }>('../assets/partneri/*.{svg,png,jpg,webp}', { eager: true });
 const logo = (kljuc: string) => Object.entries(logoi).find(([p]) => p.split('/').pop()!.replace(/\.[^.]+$/, '') === kljuc)?.[1].default;
-const partneri = tx.partneri.lista.map((p: { kljuc: string; ime: string; uzIme?: boolean }) => ({ ...p, slika: logo(p.kljuc) }));
+const partneri = tx.partneri.lista.map((p: { kljuc: string; ime: string; uzIme?: boolean; link?: string }) => ({ ...p, slika: logo(p.kljuc) }));
 // lista se ponavlja da bi traka bila neprekidna
 const krug = [...partneri, ...partneri];
 ---
@@ -18,8 +18,10 @@ const krug = [...partneri, ...partneri];
     <ul class="niz">
       {krug.map((p, i) => (
         <li aria-hidden={i >= partneri.length ? 'true' : undefined}>
-          {p.slika && <Image src={p.slika} alt={p.uzIme ? '' : p.ime} height={112} class:list={['logo', { grb: p.uzIme }]} />}
-          {(!p.slika || p.uzIme) && <span class:list={['ime', { 'uz-logo': p.slika }]}>{p.ime}</span>}
+          <a href={p.link} target="_blank" rel="noopener" tabindex={i >= partneri.length ? -1 : undefined}>
+            {p.slika && <Image src={p.slika} alt={p.uzIme ? '' : p.ime} height={112} class:list={['logo', { grb: p.uzIme }]} />}
+            {(!p.slika || p.uzIme) && <span class:list={['ime', { 'uz-logo': p.slika }]}>{p.ime}</span>}
+          </a>
         </li>
       ))}
     </ul>
@@ -43,8 +45,9 @@ const krug = [...partneri, ...partneri];
   .logo[src*='grad-novi-sad'] { height: 64px; }
   .logo[src*='opens'] { height: 30px; }
   :global([data-theme='light']) .logo { filter: brightness(0); opacity: 0.75; }
-  li:hover .logo, li:hover .ime { opacity: 1; }
-  li { gap: 14px; }
+  li:hover .logo, li:hover .ime, li a:focus-visible .logo { opacity: 1; }
+  li a { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+  .logo[src*='mikro-princ'] { height: 36px; }
   .uz-logo { font-size: 15px; line-height: 1.25; max-width: 170px; white-space: normal; }
   @media (prefers-reduced-motion: reduce) {
     .niz { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }

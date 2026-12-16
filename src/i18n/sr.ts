@@ -75,11 +75,12 @@ export default {
   partneri: {
     naslov: 'Sarađujemo i podržavaju nas',
     lista: [
-      { kljuc: 'ministarstvo', ime: 'Ministarstvo turizma i omladine', uzIme: true },
-      { kljuc: 'grad-novi-sad', ime: 'Grad Novi Sad · Kancelarija za mlade' },
-      { kljuc: 'opens', ime: 'Omladinski centar OPENS' },
-      { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },
-      { kljuc: 'kc-cacak', ime: 'Kulturni centar Čačak' },
+      { kljuc: 'ministarstvo', ime: 'Ministarstvo turizma i omladine', uzIme: true, link: 'https://mto.gov.rs' },
+      { kljuc: 'grad-novi-sad', ime: 'Grad Novi Sad · Kancelarija za mlade', link: 'https://novisad.rs' },
+      { kljuc: 'opens', ime: 'Omladinski centar OPENS', link: 'https://opens.rs' },
+      { kljuc: 'aktiv-ns', ime: 'Aktiv NS', link: 'https://www.instagram.com/aktivns/' },
+      { kljuc: 'kc-cacak', ime: 'Kulturni centar Čačak', link: 'https://kulturnicentarcacak.org' },
+      { kljuc: 'mikro-princ', ime: 'Mikro Princ', link: 'https://www.mikroprinc.com' },
     ],
   },
   stranicaProjekti: {
