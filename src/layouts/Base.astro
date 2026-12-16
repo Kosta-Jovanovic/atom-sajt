@@ -11,8 +11,9 @@ interface Props {
   naslov?: string;
   opis?: string;
   bezPreusmeravanja?: boolean; // npr. 404 strana: ne preusmeravaj po jeziku
+  sakrijOdPretrage?: boolean; // probne strane: ne prikazuj u Google-u
 }
-const { jezik, naslov, opis, bezPreusmeravanja = false } = Astro.props;
+const { jezik, naslov, opis, bezPreusmeravanja = false, sakrijOdPretrage = false } = Astro.props;
 const tx = t(jezik);
 const punNaslov = naslov ? `${naslov} | ATOM` : `ATOM | ${tx.naziv}`;
 const opisStr = opis ?? tx.opis;
@@ -27,6 +28,7 @@ const enUrl = new URL(drugiJezik(put, 'en'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{punNaslov}</title>
     <meta name="description" content={opisStr} />
+    {sakrijOdPretrage && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

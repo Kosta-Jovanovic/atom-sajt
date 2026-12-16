@@ -1,37 +1,39 @@
 ---
-// Animirani ATOM znak: 8 debelih orbita (kao u logotipu) i elektroni koji kruže po njima.
-// U sredini (jezgro) je slika. Sve se kreće sporo; isključeno ako sistem traži manje pokreta.
-const ORBITE = 4;
-const RX = 188;
-const RY = 54;
-const putanja = `M ${-RX} 0 a ${RX} ${RY} 0 1 0 ${2 * RX} 0 a ${RX} ${RY} 0 1 0 ${-2 * RX} 0`;
-const orbite = Array.from({ length: ORBITE }, (_, i) => ({
-  ugao: (180 / ORBITE) * i,
-  trajanje: 38 + ((i * 7) % 17), // svaki elektron svojim tempom, 38–54 s po krugu
-  pocetak: -((i * 11) % 40),
+// Animirani ATOM znak, istog oblika kao logo: 4 debele elipse
+// (vodoravna, uspravna i dve dijagonalne, malo duže) i elektroni koji kruže po njima.
+// Sve se kreće veoma sporo; zaustavlja se ako sistem traži manje pokreta.
+const orbite = [
+  { ugao: 0, rx: 182, ry: 96 },
+  { ugao: 90, rx: 182, ry: 96 },
+  { ugao: 45, rx: 226, ry: 104 },
+  { ugao: 135, rx: 226, ry: 104 },
+].map((o, i) => ({
+  ...o,
+  d: `M ${-o.rx} 0 a ${o.rx} ${o.ry} 0 1 0 ${2 * o.rx} 0 a ${o.rx} ${o.ry} 0 1 0 ${-2 * o.rx} 0`,
+  trajanje: 40 + ((i * 7) % 17), // svaki elektron svojim tempom, 40–56 s po krugu
+  pocetak: -((i * 13) % 40),
   obrnuto: i % 2 === 1,
 }));
+const id = `atom-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <div class="atom" aria-hidden="true">
-  <svg viewBox="-205 -205 410 410" class="orbite" data-atom>
+  <svg viewBox="-250 -250 500 500" class="orbite" data-atom>
     <g class="sve">
       {orbite.map((o, i) => (
-        <g transform={`rotate(${o.ugao})`}>
-          <path id={`orbita-${i}`} d={putanja} class="orbita" />
-        </g>
+        <path id={`${id}-${i}`} d={o.d} transform={`rotate(${o.ugao})`} class="orbita" />
       ))}
+      <circle r="16" class="jezgro" />
       {orbite.map((o, i) => (
         <g transform={`rotate(${o.ugao})`}>
-          <circle r="8.5" class="elektron">
+          <circle r="10" class="elektron">
             <animateMotion dur={`${o.trajanje}s`} begin={`${o.pocetak}s`} repeatCount="indefinite" keyPoints={o.obrnuto ? '1;0' : '0;1'} keyTimes="0;1" calcMode="linear">
-              <mpath href={`#orbita-${i}`} />
+              <mpath href={`#${id}-${i}`} />
             </animateMotion>
           </circle>
         </g>
       ))}
     </g>
   </svg>
-  <div class="jezgro"><slot /></div>
 </div>
 
 <script>
@@ -43,10 +45,9 @@ const orbite = Array.from({ length: ORBITE }, (_, i) => ({
 <style>
   .atom { position: relative; width: 100%; aspect-ratio: 1; }
   .orbite { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .sve { animation: okret 240s linear infinite; transform-origin: 0 0; }
+  .sve { animation: okret 300s linear infinite; transform-origin: 0 0; }
   @keyframes okret { to { transform: rotate(360deg); } }
-  .orbita { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; opacity: 0.92; }
-  .elektron { fill: var(--text); stroke: var(--bg); stroke-width: 3; }
-  .jezgro { position: absolute; left: 13%; right: 13%; top: 50%; transform: translateY(-50%); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--bg-2); box-shadow: 0 0 0 6px var(--bg); }
-  .jezgro :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .orbita { fill: none; stroke: var(--accent); stroke-width: 11; }
+  .jezgro { fill: var(--accent); }
+  .elektron { fill: var(--text); stroke: var(--bg); stroke-width: 4; }
 </style>
