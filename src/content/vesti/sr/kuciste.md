@@ -11,7 +11,7 @@ slikaAlt: "3D štampano kućište meteo stanice"
 
 Pet koraka, pet delova, i svaki radi za sebe. Ovde ih spajamo u jednu stanicu: jedan program koji meri sve, prati trend pritiska, odgovara na SMS i sam javlja kada naglo pada pritisak; jedno napajanje za ceo sistem; i kućište koje štiti elektroniku, a da pritom ne kvari merenja.
 
-[Preuzmi 3D model kućišta (.7z)](https://atom.org.rs/wp-content/uploads/2025/11/3D-model-kucista.7z)
+[Preuzmi 3D model kućišta (.7z, 28 KB)](/preuzimanja/3D-model-kucista.7z)
 
 ## Zašto je kućište važnije nego što izgleda
 
@@ -26,6 +26,16 @@ Meteorološke službe ovaj problem rešavaju **meteorološkim zaklonom**: belom 
 
 ## Štampanje kućišta
 
+Model se sastoji iz tri dela, da bi se lakše štampao:
+
+| Fajl | Deo | Dimenzije | Podrška |
+| --- | --- | --- | --- |
+| `stanica main.stl` | telo kućišta | 110 × 110 × 80 mm | potrebna |
+| `stanica krov.stl` | krov | 100 × 100 × 5 mm | nije potrebna |
+| `stanica front.stl` | prednja ploča | 30 × 2 × 40,5 mm | nije potrebna |
+
+Za sve delove dovoljna je ispuna (infill) od 10 % ili više. Arhiva sadrži i kratko uputstvo (`read.me.txt`).
+
 | Materijal | Napolju | Napomena |
 | --- | --- | --- |
 | PLA | ne preporučuje se | omekšava već oko 55 do 60 °C, a kutija na letnjem suncu lako dostigne toliko; dobar za probu i stanicu u prostoriji |
@@ -35,7 +45,7 @@ Meteorološke službe ovaj problem rešavaju **meteorološkim zaklonom**: belom 
 Nekoliko podešavanja koja se isplate kod delova koji stoje napolju:
 
 - **bela ili svetlosiva** plastika;
-- najmanje **3 zida** (perimetra) i 20 do 30 % ispune, zbog čvrstine i vodonepropusnosti;
+- najmanje **3 zida** (perimetra), zbog čvrstine i vodonepropusnosti; ispuna od 10 % je dovoljna, a 20 % daje čvršće kućište za napolje;
 - otvori za vazduh okrenuti **nadole i ukoso**, da kiša ne ulazi;
 - rupe za šrafove proveri na probnom komadu pre nego što odštampaš ceo model.
 
