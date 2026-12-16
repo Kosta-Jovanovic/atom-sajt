@@ -58,10 +58,6 @@ Na kraju, **GND napajanja, GND SIM800L-a i GND Arduina moraju biti spojeni**. Be
 
 ## Povezivanje
 
-![Šema: SIM800L TXD na D7, D8 preko delitelja 10k i 20k na RXD, zajednički GND, napajanje 4 V sa kondenzatorom 1000 µF](/tutorijali/sheme/sim800l.svg)
-
-*SIM800L sa zasebnim napajanjem, delitelj napona na liniji ka RXD i zajednička masa.*
-
 | SIM800L | Povezuje se na | Napomena |
 | --- | --- | --- |
 | VCC | + napajanja 4,0 V | kondenzator 1000 µF između VCC i GND, uz sam modul |

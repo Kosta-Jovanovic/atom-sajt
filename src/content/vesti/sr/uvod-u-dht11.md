@@ -52,10 +52,6 @@ Topao vazduh može da primi više vodene pare od hladnog. Relativna vlažnost (R
 
 ## Povezivanje
 
-![Šema: Arduino 5V na VCC, D2 na DATA, GND na GND modula DHT11](/tutorijali/sheme/dht11.svg)
-
-*DHT11 modul na Arduinu: tri žice, podaci na pinu D2.*
-
 | DHT11 modul | Arduino Uno | Boja žice |
 | --- | --- | --- |
 | VCC (ili `+`) | 5V | crvena |

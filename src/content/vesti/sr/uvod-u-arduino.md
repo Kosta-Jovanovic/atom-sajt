@@ -265,9 +265,12 @@ Dobra navika: crvena žica uvek za plus, crna (ili siva) uvek za GND, a žute, p
 
 Evo kuda idemo. Svaki od narednih koraka dodaje po jedan modul, a na kraju sve radi zajedno na ovim pinovima:
 
-![Raspored pinova cele meteo stanice: DHT11 na D2, MQ-135 na A0, BMP280 na A4 i A5, SIM800L na D7 i D8](/tutorijali/sheme/cela-stanica.svg)
-
-*Raspored pinova koji koristimo kroz celu seriju.*
+| Modul | Pin modula | Arduino Uno | Napajanje |
+| --- | --- | --- | --- |
+| DHT11 | DATA | D2 | 5 V |
+| MQ-135 | AO | A0 | 5 V |
+| BMP280 | SDA / SCL | A4 / A5 | 3,3 V |
+| SIM800L | TXD / RXD | D7 / D8 (preko delitelja) | zasebnih 4,0 V |
 
 ## Šta ti treba za celu seriju
 

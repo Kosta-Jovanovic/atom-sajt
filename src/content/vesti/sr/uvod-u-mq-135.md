@@ -59,10 +59,6 @@ Iz toga slede tri stvari koje moraš da znaš:
 
 ## Povezivanje
 
-![Šema: Arduino 5V na VCC, A0 na AO, GND na GND modula MQ-135](/tutorijali/sheme/mq135.svg)
-
-*MQ-135 na Arduinu: analogni izlaz na A0, pin DO ostaje slobodan.*
-
 | MQ-135 modul | Arduino Uno | Boja žice |
 | --- | --- | --- |
 | VCC | 5V | crvena |

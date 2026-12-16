@@ -51,10 +51,6 @@ I2C je magistrala sa dve žice: **SDA** prenosi podatke, a **SCL** daje takt. Na
 
 ## Povezivanje
 
-![Šema: Arduino 3.3V na VCC, GND na GND, A5 na SCL, A4 na SDA modula BMP280](/tutorijali/sheme/bmp280.svg)
-
-*BMP280 na Arduinu preko I2C: napajanje sa 3.3V pina, podaci na A4 i A5.*
-
 | BMP280 modul | Arduino Uno | Boja žice |
 | --- | --- | --- |
 | VCC | 3.3V | narandžasta |

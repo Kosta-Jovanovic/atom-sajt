@@ -85,9 +85,16 @@ Ne povezuj sve odjednom. Ako nešto ne radi, nećeš znati šta. Dodaj deo po de
 
 Tek kada sve ovo prođe na stolu, prebaci elektroniku u kućište. Žice učvrsti, a za konačnu verziju razmisli o lemljenju na univerzalnu pločicu umesto prototipske; utaknute žice se napolju vremenom olabave.
 
-![Raspored pinova cele meteo stanice: DHT11 na D2, MQ-135 na A0, BMP280 na A4 i A5, SIM800L na D7 i D8](/tutorijali/sheme/cela-stanica.svg)
+Konačan raspored pinova:
 
-*Konačan raspored pinova. Napajanje: DHT11 i MQ-135 na 5 V, BMP280 na 3,3 V, SIM800L na zasebnih 4 V.*
+| Modul | Pin modula | Arduino Uno | Napajanje |
+| --- | --- | --- | --- |
+| DHT11 | DATA | D2 | 5 V |
+| MQ-135 | AO | A0 | 5 V |
+| BMP280 | SDA / SCL | A4 / A5 | 3,3 V |
+| SIM800L | TXD / RXD | D7 / D8 (preko delitelja) | zasebnih 4,0 V |
+
+Svi GND-ovi su spojeni u jednu zajedničku tačku.
 
 ## Završni program
 
