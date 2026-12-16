@@ -5,6 +5,8 @@ kratakOpis: "Kako DHT11 meri temperaturu i vlažnost vazduha, kako komunicira sa
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 2
+slika: ../../../assets/tut-dht11.jpg
+slikaAlt: "DHT11 senzori"
 ---
 
 DHT11 je možda najpoznatiji početnički senzor za merenje temperature i relativne vlažnosti vazduha, ali njegova popularnost ne potiče samo iz jednostavnosti. On je zapravo vrlo dobro projektovan kombinovani modul koji objedinjuje dva različita merna elementa i pretvara ih u digitalni signal koji bilo koji mikrokontroler može da obradi. Upravo ta kombinacija niskog napona, male potrošnje, jednostavne komunikacije i solidne tačnosti čini ga idealnim izborom za edukativne projekte, meteo stanice, kontrolu okruženja i automatizovane sisteme.

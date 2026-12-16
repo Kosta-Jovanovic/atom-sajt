@@ -5,6 +5,8 @@ kratakOpis: "Kako analogni senzor MQ-135 prati kvalitet vazduha, šta može da d
 kategorija: tutorijal
 serija: meteo-stanica
 redosled: 4
+slika: ../../../assets/tut-mq135.jpg
+slikaAlt: "MQ-135 senzori kvaliteta vazduha"
 ---
 
 ## MQ-135: princip rada, karakteristike, ograničenja i praktična primena

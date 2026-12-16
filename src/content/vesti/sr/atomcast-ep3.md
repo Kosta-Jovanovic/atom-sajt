@@ -2,8 +2,8 @@
 naslov: "Objavljena treća epizoda ATOMCast-a: Moneta Works, finansijska pismenost kroz igru"
 datum: 2026-12-03T11:03:10
 kratakOpis: "Razgovor sa Anđelom Božić i Natalijom Kundačinom iz tima Moneta Works o finansijskoj pismenosti kroz društvenu igru."
-slika: ../../../assets/atomcast.png
-slikaAlt: "ATOMCast logo"
+slika: ../../../assets/atomcast-ep3-cover.jpg
+slikaAlt: "ATOMCast epizoda 3: Od ideje do Evrope, Moneta Works, Anđela i Natalija"
 ---
 
 Akademija za tehnološko obrazovanje i multidisciplinarni razvoj ATOM predstavila je **treću epizodu obrazovnog podkasta ATOMCast**, posvećenog mladim talentima, nauci, tehnologiji i inovacijama.

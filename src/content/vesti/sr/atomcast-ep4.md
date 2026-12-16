@@ -2,8 +2,8 @@
 naslov: "Objavljena četvrta epizoda ATOMCast-a: EcoCouture, održiva moda i novi život stare odeće"
 datum: 2026-12-03T11:05:36
 kratakOpis: "Razgovor sa Lanom Šarenac i Marijom Janjić iz tima EcoCouture o održivoj modi i redizajnu odeće."
-slika: ../../../assets/atomcast.png
-slikaAlt: "ATOMCast logo"
+slika: ../../../assets/atomcast-ep4-cover.jpg
+slikaAlt: "ATOMCast epizoda 4: Od ideje do revije, Eco Couture, Lana i Marija"
 ---
 
 Akademija za tehnološko obrazovanje i multidisciplinarni razvoj ATOM predstavila je **četvrtu epizodu obrazovnog podkasta ATOMCast**, posvećenog mladim talentima, nauci, tehnologiji i inovacijama.

@@ -2,8 +2,8 @@
 naslov: "Objavljena prva epizoda ATOMCast-a: Od ideje do električnog bolida"
 datum: 2026-11-07T16:08:13
 kratakOpis: "Razgovor sa Samuelom Benkom i Teom Knebl iz studentskog tima Crni Stršljeni o razvoju električnog trkačkog bolida."
-slika: ../../../assets/ac-crni-strsljeni.jpg
-slikaAlt: "Snimanje prve epizode ATOMCast-a sa timom Crni Stršljeni"
+slika: ../../../assets/atomcast-ep1-cover.jpg
+slikaAlt: "ATOMCast epizoda 1: Od ideje do formule, Crni Stršljeni, Samuel Benka i Tea Knebl"
 ---
 
 Akademija za tehnološko obrazovanje i multidisciplinarni razvoj ATOM predstavila je **prvu epizodu obrazovnog podkasta ATOMCast**, posvećenog mladim talentima, nauci, tehnologiji i inovacijama.

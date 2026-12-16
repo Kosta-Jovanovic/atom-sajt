@@ -2,8 +2,8 @@
 naslov: "Objavljena druga epizoda ATOMCast-a: Teslino jaje, od Novog Sada do međunarodnog takmičenja"
 datum: 2026-11-16T16:41:30
 kratakOpis: "Razgovor sa Aleksom Čeperkovićem i Andrijom Krstićem iz tima Teslino jaje o robotici i takmičenju Eurobot Junior 2026."
-slika: ../../../assets/atomcast.png
-slikaAlt: "ATOMCast logo"
+slika: ../../../assets/atomcast-ep2-cover.jpg
+slikaAlt: "ATOMCast epizoda 2: Od ideje do robota, Teslino jaje, Aleksa i Andrija"
 ---
 
 Akademija za tehnološko obrazovanje i multidisciplinarni razvoj ATOM predstavila je **drugu epizodu obrazovnog podkasta ATOMCast**, posvećenog mladim talentima, nauci, tehnologiji i inovacijama.
