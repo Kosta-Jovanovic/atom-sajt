@@ -53,7 +53,7 @@ const ostali = (await projektiNaJeziku(jezik, d.vrsta)).filter((p) => p.slug !==
 
   {d.galerija.length > 0 && (
     <section class="galerija-sekcija">
-      <div class="wrap galerija">
+      <div class:list={['wrap galerija', { vise: d.galerija.length > 1 }]}>
         {d.galerija.map((g: any) => (
           <figure><Image src={g.slika} alt={g.alt} widths={[600, 1200, 1800]} sizes="(max-width: 900px) 100vw, 1200px" /></figure>
         ))}
@@ -107,6 +107,10 @@ const ostali = (await projektiNaJeziku(jezik, d.vrsta)).filter((p) => p.slug !==
   .galerija { display: flex; flex-direction: column; gap: 24px; }
   .galerija figure { margin: 0; display: flex; justify-content: center; background: var(--bg-2); border-radius: 6px; overflow: hidden; }
   .galerija :global(img) { display: block; width: auto; max-width: 100%; height: auto; max-height: 80vh; }
+  .galerija.vise { display: block; columns: 2; column-gap: 24px; }
+  .galerija.vise figure { break-inside: avoid; margin-bottom: 24px; }
+  .galerija.vise :global(img) { width: 100%; max-height: none; }
+  @media (max-width: 700px) { .galerija.vise { columns: 1; } }
   .ostali { border-top: 1px solid var(--border); }
   .ostali ul { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--border); }
   .ostali a { display: grid; grid-template-columns: 260px 1fr 40px; gap: 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
