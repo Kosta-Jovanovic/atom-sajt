@@ -31,9 +31,9 @@ const en: typeof sr = {
     slikaOpis: 'PROTON 2026 final · OPENS Youth Centre, Novi Sad',
   },
   brojke: [
-    { broj: '6', tekst: 'teams in the PROTON 2026 final' },
-    { broj: '6', tekst: 'episodes in the first season of ATOMCast' },
-    { broj: 'RSD 50,000', tekst: 'to bring the winning team’s idea to life' },
+    { broj: '2,500+', tekst: 'young people reached through workshops, competition and podcast' },
+    { broj: 'PROTON', tekst: 'competition supported by the Ministry of Tourism and Youth' },
+    { broj: 'ATOMCast', tekst: 'podcast supported by the City of Novi Sad' },
     { broj: '2025', tekst: 'founded in Novi Sad on 6 June' },
   ],
   projekti: {
@@ -43,7 +43,7 @@ const en: typeof sr = {
       naslov: 'PROTON 2026',
       tekst: 'A programme for teams aged 15 to 25 who solve real problems in their communities. Mentoring, a final with 6 teams at the OPENS Youth Centre and RSD 50,000 to bring the winning idea to life.',
       podrska: 'Supported by the Ministry of Tourism and Youth',
-      slikaAlt: 'Finalists and organisers at the PROTON 2026 final at OPENS',
+      slikaAlt: 'A team presents its project on Fruška Gora biodiversity at PROTON 2026, OPENS',
     },
     atomcast: {
       naslov: 'ATOMCast',

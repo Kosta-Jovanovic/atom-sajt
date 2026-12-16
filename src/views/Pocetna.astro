@@ -1,23 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Atom from '../components/Atom.astro';
 import Projekti from '../components/Projekti.astro';
 import Radionice from '../components/Radionice.astro';
 import VestiLista from '../components/VestiLista.astro';
 import glavna from '../assets/proton-2026-finale.jpg';
 import { t, putanja, type Jezik } from '../i18n';
-// pozadina: probna varijanta u kojoj slika stoji iza naslova (stranica /proba-pozadina/)
-const { jezik, pozadina = false } = Astro.props as { jezik: Jezik; pozadina?: boolean };
+const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
 ---
-<Base jezik={jezik} bezPreusmeravanja={pozadina} sakrijOdPretrage={pozadina}>
-  <section class:list={['hero', { 'hero-pozadina': pozadina }]}>
-    {pozadina && (
-      <div class="pozadina-slika">
-        <Image src={glavna} alt="" widths={[1280, 1920, 2560]} sizes="100vw" loading="eager" />
-      </div>
-    )}
+<Base jezik={jezik}>
+  <section class="hero">
+    <div class="pozadina-slika">
+      <Image src={glavna} alt={tx.hero.slikaAlt} widths={[800, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-tekst">
         <p class="eyebrow">{tx.hero.nadnaslov}</p>
@@ -32,20 +28,10 @@ const tx = t(jezik);
           <a href={putanja(jezik, '/o-nama/')} class="btn btn-ghost">{tx.hero.dugme2}</a>
         </div>
       </div>
-      {!pozadina && (
-        <div class="hero-vizual"><Atom /></div>
-      )}
     </div>
   </section>
 
-  {pozadina ? (
-    <p class="wrap opis-pozadina">{tx.hero.slikaOpis}</p>
-  ) : (
-    <figure class="glavna-slika">
-      <Image src={glavna} alt={tx.hero.slikaAlt} widths={[800, 1280, 1920, 2560]} sizes="100vw" loading="eager" />
-      <figcaption class="wrap">{tx.hero.slikaOpis}</figcaption>
-    </figure>
-  )}
+  <p class="wrap opis-slike">{tx.hero.slikaOpis}</p>
 
   <section class="brojke-sekcija">
     <div class="wrap">
@@ -122,32 +108,22 @@ const tx = t(jezik);
 </Base>
 
 <style>
-  .hero { padding: 148px 0 72px; position: relative; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; position: relative; }
-  .hero-tekst { display: flex; flex-direction: column; gap: 28px; }
-  h1 { font-size: clamp(56px, 8.5vw, 116px); line-height: 0.94; font-weight: 800; letter-spacing: -0.045em; }
+  /* Glavna slika stoji iza naslova; levo je zatamnjena da bi tekst bio čitljiv */
+  .hero { position: relative; overflow: hidden; min-height: min(100vh, 47vw + 80px); display: flex; align-items: center; padding: 120px 0 64px; background: #021c32; }
+  .hero-grid { position: relative; width: 100%; }
+  .hero-tekst { display: flex; flex-direction: column; gap: 28px; max-width: 720px; }
+  .pozadina-slika { position: absolute; inset: 0; }
+  .pozadina-slika :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+  .pozadina-slika::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 28, 50, 0.94) 0%, rgba(2, 28, 50, 0.82) 38%, rgba(2, 28, 50, 0.35) 70%, rgba(2, 28, 50, 0.2) 100%); }
+  h1 { font-size: clamp(56px, 8.5vw, 116px); line-height: 0.94; font-weight: 800; letter-spacing: -0.045em; color: #fff; }
   .rec { display: block; }
   .naglasak { color: var(--accent); }
-  [data-theme='light'] .naglasak { color: #c45f00; }
+  .hero .eyebrow, .hero .lead { color: #fff; }
   .hero .lead { max-width: 560px; }
   .dugmad { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-vizual { max-width: 520px; width: 100%; justify-self: end; }
-
-  /* Glavna slika: cela, od ivice do ivice */
-  .glavna-slika { margin: 0; }
-  .glavna-slika :global(img) { display: block; width: 100%; height: auto; }
-  .glavna-slika figcaption { padding-top: 12px; font-size: 13px; color: var(--muted); }
-
-  /* Probna varijanta: slika iza naslova, zatamnjena */
-  .hero-pozadina { min-height: min(100vh, 47vw + 80px); display: flex; align-items: center; padding: 120px 0 64px; }
-  .hero-pozadina .hero-grid { grid-template-columns: minmax(0, 720px); width: 100%; }
-  .pozadina-slika { position: absolute; inset: 0; background: #021c32; }
-  .pozadina-slika :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-  .pozadina-slika::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 28, 50, 0.94) 0%, rgba(2, 28, 50, 0.82) 38%, rgba(2, 28, 50, 0.35) 70%, rgba(2, 28, 50, 0.2) 100%); }
-  .hero-pozadina h1, .hero-pozadina .lead, .hero-pozadina .eyebrow { color: #fff; }
-  .hero-pozadina .naglasak { color: var(--accent) !important; }
-  .hero-pozadina .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-  .opis-pozadina { padding-top: 12px; font-size: 13px; color: var(--muted); }
+  .hero .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+  .hero .btn-ghost:hover { border-color: #fff; }
+  .opis-slike { padding-top: 12px; font-size: 13px; color: var(--muted); }
 
   .brojke { margin: 72px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .brojka { padding: 32px 24px 32px 0; }
@@ -180,16 +156,16 @@ const tx = t(jezik);
 
   @media (max-width: 980px) {
     .hero-grid, .poziv-red { grid-template-columns: 1fr; }
-    .hero-vizual { justify-self: center; max-width: 360px; }
     .brojke { grid-template-columns: repeat(2, 1fr); margin-top: 64px; }
     .brojka:nth-child(3) { border-left: 0; padding-left: 0; }
     .brojka:nth-child(n + 3) { border-top: 1px solid var(--border); }
   }
   @media (max-width: 760px) {
-    .hero-vizual { display: none; }
+    .hero { min-height: 0; padding-top: 116px; }
+    .pozadina-slika::after { background: linear-gradient(180deg, rgba(2, 28, 50, 0.78) 0%, rgba(2, 28, 50, 0.9) 100%); }
   }
   @media (max-width: 560px) {
-    .hero { padding-top: 116px; padding-bottom: 48px; }
+    .hero { padding-bottom: 48px; }
     .brojka, .brojka + .brojka { padding: 22px 12px 22px 0; }
     .brojke .brojka:nth-child(even) { padding-left: 16px; }
   }

@@ -29,9 +29,9 @@ export default {
     slikaOpis: 'Finale takmičenja PROTON 2026 · Omladinski centar OPENS, Novi Sad',
   },
   brojke: [
-    { broj: '6', tekst: 'timova u finalu takmičenja PROTON 2026' },
-    { broj: '6', tekst: 'epizoda prve sezone podkasta ATOMCast' },
-    { broj: '50.000 din', tekst: 'za realizaciju ideje pobedničkog tima' },
+    { broj: '2.500+', tekst: 'mladih kroz radionice, takmičenje i podkast' },
+    { broj: 'PROTON', tekst: 'takmičenje uz podršku Ministarstva turizma i omladine' },
+    { broj: 'ATOMCast', tekst: 'podkast uz podršku Grada Novog Sada' },
     { broj: '2025.', tekst: 'osnovani u Novom Sadu, 6. juna' },
   ],
   projekti: {
@@ -41,7 +41,7 @@ export default {
       naslov: 'PROTON 2026',
       tekst: 'Program za timove mladih od 15 do 25 godina koji rešavaju stvarne probleme svoje zajednice. Mentorski program, finale sa 6 timova u Omladinskom centru OPENS i 50.000 dinara za realizaciju pobedničke ideje.',
       podrska: 'Uz podršku Ministarstva turizma i omladine',
-      slikaAlt: 'Finalisti i organizatori na finalu PROTON 2026 u OPENS-u',
+      slikaAlt: 'Tim predstavlja projekat o biodiverzitetu Fruške gore na takmičenju PROTON 2026 u OPENS-u',
     },
     atomcast: {
       naslov: 'ATOMCast',
