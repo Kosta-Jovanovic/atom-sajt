@@ -12,7 +12,7 @@
     ],
     "dugmePrijava": "Apply",
     "dugmeVise": "Meet the operations team",
-    "oblastiNaslov": "areas where you can contribute"
+    "oblastiNaslov": "teams where you can contribute"
   },
   "stranica": {
     "seoNaslov": "Open call for the operations team",
@@ -41,12 +41,12 @@
       "clanstvoNaslov": "Regular membership",
       "clanstvo": "For those who want to take part in educational activities, use the future space and equipment, develop their own projects and be part of the community.",
       "timNaslov": "Operations team",
-      "tim": "For those who want to take an active part in running and developing the organisation itself: to design, organise, create and take responsibility. The role is mostly voluntary."
+      "tim": "For those who want to take an active part in running and developing the organisation itself: to design, organise, create and take responsibility. The role is primarily voluntary."
     },
     "oblasti": {
-      "oznaka": "Find your area",
-      "naslov": "Where you can contribute",
-      "uvod": "These areas are a starting point. You do not need to know where you belong: tell us what interests you in your application and we will choose the area together.",
+      "oznaka": "Find your team",
+      "naslov": "Three teams, one goal",
+      "uvod": "You do not need to know in advance where you belong. In the application you can choose one or more teams, or say you are open to any of them.",
       "radis": "What you do",
       "zaTebe": "It is for you if",
       "napomenaStem": "ATOM is not only for people from STEM. We need creatives, designers, organisers and communicators just as much as engineers."
@@ -83,84 +83,34 @@
   },
   "oblasti": [
     {
-      "naziv": "Projects and operations",
-      "kratko": "Getting projects from idea to finish.",
+      "naziv": "Projects and events team",
+      "kratko": "Designing and running projects, talks, conferences and other activities.",
       "aktivnosti": [
-        "planning and tracking projects",
-        "deadlines, tasks and team coordination",
-        "preparing grant applications and reports"
+        "designing new projects and programmes",
+        "organising talks, workshops, competitions and conferences",
+        "logistics, working with speakers and participants, running events"
       ],
-      "interesovanja": "you like order, plans and getting things done"
+      "interesovanja": "you like turning an idea into something that actually happens"
     },
     {
-      "naziv": "Event organisation",
-      "kratko": "Workshops, talks, competitions and finals.",
-      "aktivnosti": [
-        "logistics, venues and schedules",
-        "working with speakers and participants",
-        "running events on the day"
-      ],
-      "interesovanja": "you enjoy it when everything clicks and people leave happy"
-    },
-    {
-      "naziv": "Marketing and communications",
-      "kratko": "How ATOM speaks and who hears about it.",
+      "naziv": "Promotion team",
+      "kratko": "Social media, writing, promoting activities, communicating with partners and sponsors.",
       "aktivnosti": [
         "social media and content planning",
-        "copy for the website, news and press releases",
-        "campaigns for calls and events"
+        "copy for the website, news and announcements",
+        "communication with partners and sponsors"
       ],
-      "interesovanja": "you like writing, follow social media and know what people care about"
+      "interesovanja": "you like writing, talking to people and following what happens online"
     },
     {
-      "naziv": "Design and creative production",
-      "kratko": "The visual identity of everything we do.",
+      "naziv": "Creative team",
+      "kratko": "Graphic design, photography, filming and editing.",
       "aktivnosti": [
         "visuals for social media, posters and slides",
-        "applying the ATOM brand",
-        "materials for events and projects"
-      ],
-      "interesovanja": "you work in Figma, Illustrator or Canva, or want to learn"
-    },
-    {
-      "naziv": "Photo, video and media production",
-      "kratko": "Camera, microphone and editing.",
-      "aktivnosti": [
         "photographing and filming events",
-        "editing videos and short formats",
-        "producing ATOMCast"
+        "video editing and ATOMCast production"
       ],
-      "interesovanja": "you have an eye for framing or are into audio and video"
-    },
-    {
-      "naziv": "Partnerships, sponsorships and collaboration",
-      "kratko": "The people and organisations who support us.",
-      "aktivnosti": [
-        "reaching out to schools, institutions and companies",
-        "preparing sponsorship proposals",
-        "looking after existing partnerships"
-      ],
-      "interesovanja": "you talk to people easily and like connecting them"
-    },
-    {
-      "naziv": "Science and education",
-      "kratko": "The content of workshops, talks and programmes.",
-      "aktivnosti": [
-        "designing workshops and materials",
-        "popular science writing and talks",
-        "mentoring younger participants"
-      ],
-      "interesovanja": "you love explaining things and never stop asking why"
-    },
-    {
-      "naziv": "Technology and digital development",
-      "kratko": "The website, the platform and our tools.",
-      "aktivnosti": [
-        "developing the website and the future ATOM platform",
-        "electronics, Arduino and technical projects",
-        "digital tools for the team"
-      ],
-      "interesovanja": "you code, build things or want to start"
+      "interesovanja": "you have an eye for design or framing, or want to learn"
     }
   ],
   "inicijative": [
@@ -226,7 +176,7 @@
     },
     {
       "pitanje": "Is the role paid?",
-      "odgovor": "The role is mostly voluntary. This is not a job posting but an invitation to build something that matters to all of us."
+      "odgovor": "The role is primarily voluntary, with the possibility of payment for work on specific projects, depending on available funds."
     },
     {
       "pitanje": "Do I need previous experience?",
@@ -237,12 +187,16 @@
       "odgovor": "No. The organisation needs designers, organisers, communicators and people with completely different interests just as much."
     },
     {
-      "pitanje": "What if I do not know which area suits me?",
-      "odgovor": "That is completely fine. Tell us in your application what interests you and what you like doing, and we will choose the area together."
+      "pitanje": "What if I do not know which team suits me?",
+      "odgovor": "That is completely fine. In the application, say you are open to different teams and tell us a bit about yourself, and we will choose together."
+    },
+    {
+      "pitanje": "How much time do I need to commit?",
+      "odgovor": "The role is flexible and adapts to each team member. The application asks roughly how much time you have per week, but this does not affect selection; it helps us plan."
     },
     {
       "pitanje": "How do I apply?",
-      "odgovor": "Click the Apply button. You do not need an account on the website."
+      "odgovor": "The Apply button opens the application form. It takes just a few minutes, and you can attach a CV or portfolio if you have one."
     }
   ]
 }

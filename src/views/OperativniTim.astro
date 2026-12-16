@@ -80,20 +80,17 @@ const br = (n: number) => String(n).padStart(2, '0');
       </header>
       <div class="kartice">
         {pz.tx.oblasti.map((o, i) => (
-          <details class="kartica">
-            <summary>
-              <span class="br">{br(i + 1)}</span>
-              <span class="naziv">{o.naziv}</span>
-              <span class="kratko">{o.kratko}</span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
+          <article class="kartica">
+            <p class="br">{br(i + 1)}</p>
+            <h3 class="naziv">{o.naziv}</h3>
+            <p class="kratko">{o.kratko}</p>
             <div class="detalji">
               <p class="mala">{s.oblasti.radis}</p>
               <ul>{o.aktivnosti.map((a) => <li>{a}</li>)}</ul>
               <p class="mala">{s.oblasti.zaTebe}</p>
               <p>{o.interesovanja}.</p>
             </div>
-          </details>
+          </article>
         ))}
       </div>
       <p class="stem">{s.oblasti.napomenaStem}</p>
@@ -211,20 +208,12 @@ const br = (n: number) => String(n).padStart(2, '0');
   .kolona { border: 1px solid var(--border); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.65; color: var(--muted); }
   .kolona.istaknuta { border-color: var(--accent); color: var(--text); }
 
-  .kartice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  .kartica { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); transition: border-color 0.2s; }
-  .kartica[open], .kartica:hover { border-color: var(--accent); }
-  summary { list-style: none; cursor: pointer; }
-  summary::-webkit-details-marker { display: none; }
-  .kartica summary { display: grid; grid-template-columns: auto 1fr auto; column-gap: 18px; row-gap: 6px; padding: 24px; }
-  .br { font-family: var(--font-naslovi); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; color: var(--accent-text); padding-top: 5px; }
-  .naziv { font-family: var(--font-naslovi); font-weight: 700; font-size: 20px; line-height: 1.3; }
-  .kratko { grid-column: 2; color: var(--muted); font-size: 16px; }
-  .plus { grid-row: 1; grid-column: 3; width: 18px; height: 18px; position: relative; margin-top: 4px; }
-  .plus::before, .plus::after { content: ''; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: currentColor; transition: transform 0.2s; }
-  .plus::after { transform: rotate(90deg); }
-  details[open] .plus::after { transform: rotate(0deg); }
-  .detalji { padding: 0 24px 24px 24px; margin-left: 40px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; }
+  .kartice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .kartica { border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 6px; background: var(--surface); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .br { font-family: var(--font-naslovi); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+  .naziv { font-size: 24px; line-height: 1.2; }
+  .kratko { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .detalji { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px; }
   .detalji ul { margin: 0 0 8px; padding-left: 1.1em; }
   .stem { margin-top: 40px; font-family: var(--font-naslovi); font-weight: 600; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; max-width: 900px; border-left: 3px solid var(--accent); padding-left: 20px; }
 
@@ -245,6 +234,12 @@ const br = (n: number) => String(n).padStart(2, '0');
   .osobine li { border: 1px solid var(--accent); color: var(--text); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; }
 
   .pitanja { border-top: 1px solid var(--border); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .plus { width: 18px; height: 18px; position: relative; margin-top: 4px; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: currentColor; transition: transform 0.2s; }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0deg); }
   .pitanja details { border-bottom: 1px solid var(--border); }
   .pitanja summary { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: var(--font-naslovi); font-weight: 600; font-size: 19px; line-height: 1.4; }
   .pitanja summary .plus { flex: none; }
@@ -265,8 +260,7 @@ const br = (n: number) => String(n).padStart(2, '0');
     .uvod { padding-top: 136px; }
     .dugmad .btn { flex: 1 1 100%; justify-content: center; }
     .tekst, .ocekivanja li { font-size: 17px; }
-    .kartica summary { padding: 20px; column-gap: 14px; }
-    .detalji { margin-left: 0; padding: 0 20px 20px; }
+    .kartica { padding: 22px; }
     .kraj { padding: 80px 0; }
     .kraj-btn { width: 100%; justify-content: center; }
   }
