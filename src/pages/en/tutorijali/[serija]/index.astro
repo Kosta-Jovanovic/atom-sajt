@@ -1,0 +1,11 @@
+---
+import SerijaStranica from '../../../../views/SerijaStranica.astro';
+import { serijeNaJeziku } from '../../../../lib';
+
+export async function getStaticPaths() {
+  const serije = await serijeNaJeziku('en');
+  return serije.filter((s) => s.tutorijali.length > 0).map((s) => ({ params: { serija: s.slug }, props: { serija: s } }));
+}
+const { serija } = Astro.props;
+---
+<SerijaStranica jezik="en" serija={serija} />

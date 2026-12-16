@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import tamni from '../assets/logo-h.png';
+import svetli from '../assets/logo-h-svetli.png';
+const { visina = 48, eager = false } = Astro.props;
+---
+<span class="logo">
+  <Image src={tamni} alt="STEM klub ATOM" height={visina} densities={[1, 2]} class="samo-tamna" loading={eager ? 'eager' : 'lazy'} style={`height:${visina}px;width:auto`} />
+  <Image src={svetli} alt="STEM klub ATOM" height={visina} densities={[1, 2]} class="samo-svetla" loading={eager ? 'eager' : 'lazy'} style={`height:${visina}px;width:auto`} />
+</span>

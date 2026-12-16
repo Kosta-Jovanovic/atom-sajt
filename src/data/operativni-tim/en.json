@@ -1,0 +1,202 @@
+{
+  "traka": {
+    "tekst": "Applications are open for the ATOM operations team.",
+    "link": "Join us"
+  },
+  "pocetna": {
+    "oznaka": "Open call",
+    "naslov": "Help us build ATOM.",
+    "tekst": [
+      "We have plenty of ideas, ambitious plans and a clear picture of what we want to create. Now we are looking for people who want to work on it with us.",
+      "Whether you are into technology, science, design, event organisation or communications, there is room for your contribution at ATOM."
+    ],
+    "dugmePrijava": "Apply",
+    "dugmeVise": "Meet the operations team",
+    "oblastiNaslov": "teams where you can contribute"
+  },
+  "stranica": {
+    "seoNaslov": "Open call for the operations team",
+    "seoOpis": "ATOM is forming an operations team: people who want to design projects, organise events and build the organisation with us. No account needed to apply.",
+    "oznaka": "Open call",
+    "naslov": "We are not just looking for members. We are building a team.",
+    "uvod": "ATOM is forming an operations team: people who want to design projects, organise events, create content and build an organisation that will grow into much more than what we are today.",
+    "dugmePrijava": "Apply",
+    "dugmeOblasti": "See the areas",
+    "rokPrefiks": "Applications are open until",
+    "bezRoka": "Applications are open",
+    "zatvorenNaslov": "The call is currently closed",
+    "zatvorenTekst": "Thank you to everyone who applied. When we open a new call, we will announce it here and on Instagram. Until then, you can write to us at",
+    "rezervnaNapomena": "The button opens an email. Tell us briefly who you are and which area interests you.",
+    "zasto": {
+      "oznaka": "Why now",
+      "naslov": "From a small crew to a serious organisation",
+      "tekst": [
+        "So far ATOM has worked the way many young organisations do: a handful of people did almost everything. That is how PROTON, ATOMCast, our workshops and talks came to be.",
+        "For the coming years we are planning much more: a permanent space, a digital learning platform, science talks, a conference, research projects and new educational programmes. A few people cannot carry that.",
+        "That is why we are moving to functional teams with clear responsibilities. People who join now will not step into a finished structure. They will help us build it."
+      ]
+    },
+    "razlika": {
+      "naslov": "The operations team is not the same as membership",
+      "clanstvoNaslov": "Regular membership",
+      "clanstvo": "For those who want to take part in educational activities, use the future space and equipment, develop their own projects and be part of the community.",
+      "timNaslov": "Operations team",
+      "tim": "For those who want to take an active part in running and developing the organisation itself: to design, organise, create and take responsibility. The role is primarily voluntary."
+    },
+    "oblasti": {
+      "oznaka": "Find your team",
+      "naslov": "Three teams, one goal",
+      "uvod": "You do not need to know in advance where you belong. In the application you can choose one or more teams, or say you are open to any of them.",
+      "radis": "What you do",
+      "zaTebe": "It is for you if",
+      "napomenaStem": "ATOM is not only for people from STEM. We need creatives, designers, organisers and communicators just as much as engineers."
+    },
+    "inicijative": {
+      "oznaka": "What we will work on",
+      "naslov": "Projects already running and those we are still building",
+      "aktivno": "Active",
+      "uPlanu": "Planned"
+    },
+    "ocekivanja": {
+      "oznaka": "What to expect",
+      "naslov": "Real work, real impact"
+    },
+    "koga": {
+      "oznaka": "Who we are looking for",
+      "naslov": "You do not have to be an expert yet",
+      "tekst": "We are not looking for finished professionals. What matters more is that you care, take initiative, keep your word and want to learn and work with others. Skills come along the way, and that is part of the point.",
+      "osobine": [
+        "Curiosity",
+        "Initiative",
+        "Responsibility",
+        "Willingness to collaborate and learn"
+      ]
+    },
+    "pitanja": {
+      "oznaka": "FAQ",
+      "naslov": "Before you apply"
+    },
+    "kraj": {
+      "naslov": "We are still building ATOM. Be part of it.",
+      "dugme": "Apply"
+    }
+  },
+  "oblasti": [
+    {
+      "naziv": "Projects and events team",
+      "kratko": "Designing and running projects, talks, conferences and other activities.",
+      "aktivnosti": [
+        "designing new projects and programmes",
+        "organising talks, workshops, competitions and conferences",
+        "logistics, working with speakers and participants, running events"
+      ],
+      "interesovanja": "you like turning an idea into something that actually happens"
+    },
+    {
+      "naziv": "Promotion team",
+      "kratko": "Social media, writing, promoting activities, communicating with partners and sponsors.",
+      "aktivnosti": [
+        "social media and content planning",
+        "copy for the website, news and announcements",
+        "communication with partners and sponsors"
+      ],
+      "interesovanja": "you like writing, talking to people and following what happens online"
+    },
+    {
+      "naziv": "Creative team",
+      "kratko": "Graphic design, photography, filming and editing.",
+      "aktivnosti": [
+        "visuals for social media, posters and slides",
+        "photographing and filming events",
+        "video editing and ATOMCast production"
+      ],
+      "interesovanja": "you have an eye for design or framing, or want to learn"
+    }
+  ],
+  "inicijative": [
+    {
+      "naziv": "PROTON",
+      "opis": "A competition for youth teams solving problems in their communities.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOMCast",
+      "opis": "A podcast about young talent in science and technology.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "STEM workshops and educational programmes",
+      "opis": "Workshops and talks in Novi Sad and other cities.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "Collaboration with organisations and institutions",
+      "opis": "Growing our network of schools, institutions and partners.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOM digital platform",
+      "opis": "An online place for learning, projects and a community of young researchers.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Education and research space",
+      "opis": "A permanent space with equipment for work, learning and projects.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Popular science talk series",
+      "opis": "Regular talks open to everyone.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Science conference",
+      "opis": "A conference where young people present their work.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Research and engineering projects",
+      "opis": "Long-term projects that teams develop from idea to prototype.",
+      "status": "plan"
+    }
+  ],
+  "ocekivanja": [
+    "Work on real projects, not on paper",
+    "Hands-on experience you will not get in a classroom",
+    "The chance to start your own initiative",
+    "Growth in professional and personal skills",
+    "Working with people from different fields",
+    "A direct say in what kind of organisation ATOM becomes",
+    "Freedom to suggest ideas and take responsibility"
+  ],
+  "pitanja": [
+    {
+      "pitanje": "How is the operations team different from regular membership?",
+      "odgovor": "Regular membership is for those who want to take part in activities and be part of the community. The operations team is for those who want to work on the organisation itself: designing projects, organising events, creating content and taking responsibility for part of the work."
+    },
+    {
+      "pitanje": "Is the role paid?",
+      "odgovor": "The role is primarily voluntary, with the possibility of payment for work on specific projects, depending on available funds."
+    },
+    {
+      "pitanje": "Do I need previous experience?",
+      "odgovor": "No. Curiosity, initiative and responsibility matter more to us than a CV. Experience is welcome, but it is not a requirement."
+    },
+    {
+      "pitanje": "Do I have to be from a STEM field?",
+      "odgovor": "No. The organisation needs designers, organisers, communicators and people with completely different interests just as much."
+    },
+    {
+      "pitanje": "What if I do not know which team suits me?",
+      "odgovor": "That is completely fine. In the application, say you are open to different teams and tell us a bit about yourself, and we will choose together."
+    },
+    {
+      "pitanje": "How much time do I need to commit?",
+      "odgovor": "The role is flexible and adapts to each team member. The application asks roughly how much time you have per week, but this does not affect selection; it helps us plan."
+    },
+    {
+      "pitanje": "How do I apply?",
+      "odgovor": "The Apply button opens the application form. It takes just a few minutes, and you can attach a CV or portfolio if you have one."
+    }
+  ]
+}

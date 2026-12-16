@@ -1,0 +1,8 @@
+{
+  "name": "ATOM",
+  "short_name": "ATOM",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#010e1a",
+  "background_color": "#010e1a",
+  "display": "browser"
+}

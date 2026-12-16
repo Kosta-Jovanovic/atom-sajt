@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/mark.png';
+import { putanja, type Jezik } from '../i18n';
+import { projektiNaJeziku } from '../lib';
+const { jezik } = Astro.props as { jezik: Jezik };
+// Radionice i predavanja su fajlovi u src/content/projekti/<jezik>/ sa "vrsta: radionica"
+const stavke = await projektiNaJeziku(jezik, 'radionica');
+---
+<ol class="lista">
+  {stavke.map((r, i) => (
+    <li>
+      <a class="red" href={putanja(jezik, `/radionice-i-projekti/${r.slug}/`)}>
+        <span class="broj">{String(i + 1).padStart(2, '0')}</span>
+        <div class="foto">
+          {r.data.slika ? <Image src={r.data.slika} alt={r.data.slikaAlt} width={480} /> : <div class="znak"><Image src={mark} alt="" width={120} height={120} /></div>}
+        </div>
+        <div class="telo">
+          <h3>{r.data.naslov}</h3>
+          {r.data.meta && <p class="meta">{r.data.meta}</p>}
+        </div>
+        <p class="opis">{r.data.uvod}</p>
+        <span class="strelica" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .red { display: grid; grid-template-columns: 48px 200px 1fr 1.2fr 32px; gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .broj { font-family: var(--font-naslovi); font-weight: 700; color: var(--accent-text); font-size: 15px; }
+  .foto { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #021c32; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .znak { width: 100%; height: 100%; display: grid; place-items: center; }
+  .znak :global(img) { width: 60% !important; height: auto !important; object-fit: contain; }
+  .telo { display: flex; flex-direction: column; gap: 8px; }
+  h3 { font-size: 26px; font-weight: 700; line-height: 1.15; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .opis { color: var(--muted); font-size: 16px; line-height: 1.65; }
+  .strelica { justify-self: end; color: var(--accent-text); font-size: 22px; transition: transform 0.2s; }
+  .red:hover .strelica { transform: translateX(4px); }
+  .red:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  @media (max-width: 860px) {
+    .red { grid-template-columns: 120px 1fr 24px; gap: 16px 20px; align-items: start; }
+    .broj { display: none; }
+    .opis { grid-column: 1 / -1; }
+    .strelica { grid-column: 3; grid-row: 1; }
+  }
+</style>

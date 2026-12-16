@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import { t, drugiJezik, type Jezik } from '../i18n';
+
+interface Props {
+  jezik: Jezik;
+  naslov?: string;
+  opis?: string;
+  bezPreusmeravanja?: boolean; // npr. 404 strana: ne preusmeravaj po jeziku
+  sakrijOdPretrage?: boolean; // probne strane: ne prikazuj u Google-u
+  ogSlika?: ImageMetadata; // slika za deljenje linka (inače opšta ATOM slika)
+}
+const { jezik, naslov, opis, bezPreusmeravanja = false, sakrijOdPretrage = false, ogSlika } = Astro.props;
+const tx = t(jezik);
+const punNaslov = naslov ? `${naslov} | ATOM` : `ATOM | ${tx.naziv}`;
+const opisStr = opis ?? tx.opis;
+const put = Astro.url.pathname;
+const srUrl = new URL(drugiJezik(put, 'sr'), Astro.site);
+const enUrl = new URL(drugiJezik(put, 'en'), Astro.site);
+const ogPut = ogSlika ? (await getImage({ src: ogSlika, width: 1200, height: 630, format: 'jpeg' })).src : '/og-slika.jpg';
+const ogUrl = new URL(ogPut, Astro.site);
+---
+<!doctype html>
+<html lang={tx.htmlLang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{punNaslov}</title>
+    <meta name="description" content={opisStr} />
+    {sakrijOdPretrage && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={new URL(put, Astro.site)} />
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="sr" href={srUrl} />}
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!bezPreusmeravanja && <link rel="alternate" hreflang="x-default" href={srUrl} />}
+    <meta property="og:title" content={punNaslov} />
+    <meta property="og:description" content={opisStr} />
+    <meta property="og:locale" content={tx.ogLocale} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(put, Astro.site)} />
+    <meta property="og:site_name" content="ATOM" />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#010e1a" />
+    <script is:inline define:vars={{ jezik, bezPreusmeravanja, srPut: drugiJezik(put, 'sr'), enPut: drugiJezik(put, 'en') }}>
+      // Tema: zapamćen izbor, inače tamna
+      try {
+        var tema = localStorage.getItem('atom-tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+      // Jezik: zapamćen izbor, inače jezik pregledača (srpski/BHS → srpski, ostalo → engleski)
+      try {
+        var izbor = localStorage.getItem('atom-jezik');
+        if (!izbor) {
+          var jez = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').toLowerCase(); });
+          var nasi = jez.some(function (l) { return /^(sr|hr|bs|sh|cnr|me)\b/.test(l); });
+          izbor = nasi ? 'sr' : 'en';
+        }
+        if (!bezPreusmeravanja && izbor !== jezik) {
+          location.replace((izbor === 'en' ? enPut : srPut) + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#sadrzaj">{tx.ui.preskoci}</a>
+    <Header jezik={jezik} />
+    <main id="sadrzaj">
+      <slot />
+    </main>
+    <Footer jezik={jezik} />
+  </body>
+</html>

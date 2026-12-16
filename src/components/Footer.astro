@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { t, putanja, type Jezik } from '../i18n';
+const { jezik } = Astro.props as { jezik: Jezik };
+const tx = t(jezik);
+const godina = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col about">
+        <Logo visina={56} />
+        <p>{tx.naziv} – ATOM, Novi Sad</p>
+      </div>
+      <div class="col">
+        <h2>{tx.podnozje.kontakt}</h2>
+        <a href="mailto:office@atom.org.rs">office@atom.org.rs</a>
+        <a href="tel:+381604483808">+381 60 44 83808</a>
+        <span>{tx.kontakt.grad}</span>
+      </div>
+      <div class="col">
+        <h2>{tx.podnozje.pratite}</h2>
+        <a href="https://www.instagram.com/atom.org.rs/" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/atomcast.rs/" rel="noopener">{tx.podnozje.atomcastIg}</a>
+      </div>
+      <div class="col">
+        <h2>ATOM</h2>
+        <a href={putanja(jezik, '/o-nama/')}>{tx.meni.oNama}</a>
+        <a href={putanja(jezik, '/radionice-i-projekti/')}>{tx.meni.projekti}</a>
+        <a href={putanja(jezik, '/vesti/')}>{tx.meni.vesti}</a>
+        <a href={putanja(jezik, '/tutorijali/')}>{tx.tutorijali.meni}</a>
+        <a href={putanja(jezik, '/pridruzi-se/operativni-tim/')} data-poziv="podnozje">{tx.meni.pridruziSe}</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {godina} ATOM</span>
+      <span class="pravno">
+        <a href={putanja(jezik, '/privatnost/')}>{tx.pravno.privatnost}</a>
+        <a href={putanja(jezik, '/uslovi-koriscenja/')}>{tx.pravno.uslovi}</a>
+      </span>
+      <span class="slogan">{tx.slogan}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; overflow: hidden; border-top: 1px solid var(--border); padding: 80px 0 40px; background: var(--bg-2); }
+  .wrap { position: relative; z-index: 1; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+  .col { flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--muted); }
+  .about { flex: 2 1 300px; gap: 18px; max-width: 380px; }
+  .about p { line-height: 1.6; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text); margin-bottom: 8px; }
+  a { color: var(--muted); text-decoration: none; width: fit-content; }
+  a:hover { color: var(--accent-text); }
+  .bottom { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+  .pravno { display: flex; gap: 20px; }
+  .slogan { font-family: var(--font-naslovi); font-weight: 700; color: var(--accent-text); }
+</style>

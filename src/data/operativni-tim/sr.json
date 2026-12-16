@@ -1,0 +1,202 @@
+{
+  "traka": {
+    "tekst": "Otvoren je poziv za operativni tim ATOM-a.",
+    "link": "Pridruži nam se"
+  },
+  "pocetna": {
+    "oznaka": "Otvoreni poziv",
+    "naslov": "Pomozi nam da izgradimo ATOM.",
+    "tekst": [
+      "Imamo mnogo ideja, ambiciozne planove i jasnu viziju onoga što želimo da napravimo. Sada tražimo ljude koji žele da zajedno sa nama rade na tome.",
+      "Bez obzira na to da li se baviš tehnologijom, naukom, dizajnom, organizacijom događaja ili komunikacijama, u ATOM-u postoji prostor za tvoj doprinos."
+    ],
+    "dugmePrijava": "Prijavi se",
+    "dugmeVise": "Upoznaj operativni tim",
+    "oblastiNaslov": "tima u kojima možeš da doprineseš"
+  },
+  "stranica": {
+    "seoNaslov": "Otvoreni poziv za operativni tim",
+    "seoOpis": "ATOM formira operativni tim: ljude koji žele da zajedno sa nama osmišljavaju projekte, organizuju događaje i grade organizaciju. Prijava bez naloga.",
+    "oznaka": "Otvoreni poziv",
+    "naslov": "Ne tražimo samo članove. Gradimo tim.",
+    "uvod": "ATOM formira operativni tim: ljude koji žele da zajedno sa nama osmišljavaju projekte, organizuju događaje, stvaraju sadržaj i grade organizaciju iz koje će izaći mnogo više od onoga što danas jesmo.",
+    "dugmePrijava": "Prijavi se",
+    "dugmeOblasti": "Pogledaj oblasti",
+    "rokPrefiks": "Prijave su otvorene do",
+    "bezRoka": "Prijave su otvorene",
+    "zatvorenNaslov": "Poziv je trenutno zatvoren",
+    "zatvorenTekst": "Hvala svima koji su se prijavili. Kada otvorimo novi poziv, objavićemo ga ovde i na Instagramu. Do tada nam možeš pisati na",
+    "rezervnaNapomena": "Dugme otvara mejl. Napiši nam ukratko ko si i koja oblast te zanima.",
+    "zasto": {
+      "oznaka": "Zašto sada",
+      "naslov": "Iz male ekipe u ozbiljnu organizaciju",
+      "tekst": [
+        "ATOM je do sada radio onako kako rade mnoge mlade organizacije: mali broj ljudi radio je gotovo sve. Tako su nastali PROTON, ATOMCast, radionice i predavanja.",
+        "Za naredne godine planiramo mnogo više: stalni prostor, digitalnu obrazovnu platformu, naučna predavanja, konferenciju, istraživačke projekte i nove obrazovne programe. To ne može da iznese nekoliko ljudi.",
+        "Zato prelazimo na funkcionalne timove sa jasnim odgovornostima. Ljudi koji nam se pridruže sada neće ulaziti u gotovu strukturu. Pomoći će nam da je napravimo."
+      ]
+    },
+    "razlika": {
+      "naslov": "Operativni tim nije isto što i članstvo",
+      "clanstvoNaslov": "Redovno članstvo",
+      "clanstvo": "Za one koji žele da učestvuju u obrazovnim aktivnostima, koriste budući prostor i opremu, razvijaju svoje projekte i budu deo zajednice.",
+      "timNaslov": "Operativni tim",
+      "tim": "Za one koji žele da aktivno učestvuju u radu i razvoju same organizacije: da osmišljavaju, organizuju, stvaraju i preuzimaju odgovornost. Angažovanje je prvenstveno volontersko."
+    },
+    "oblasti": {
+      "oznaka": "Pronađi svoj tim",
+      "naslov": "Tri tima, jedan cilj",
+      "uvod": "Ne moraš unapred da znaš gde pripadaš. U prijavi možeš izabrati jedan ili više timova, ili označiti da si otvoren/a za različite timove.",
+      "radis": "Šta radiš",
+      "zaTebe": "Za tebe je ako",
+      "napomenaStem": "ATOM nije samo za ljude iz STEM-a. Kreativci, dizajneri, organizatori i komunikatori nam trebaju jednako kao inženjeri."
+    },
+    "inicijative": {
+      "oznaka": "Na čemu ćemo raditi",
+      "naslov": "Projekti koji već rade i oni koje tek gradimo",
+      "aktivno": "Aktivno",
+      "uPlanu": "U planu"
+    },
+    "ocekivanja": {
+      "oznaka": "Šta možeš da očekuješ",
+      "naslov": "Stvaran rad, stvaran uticaj"
+    },
+    "koga": {
+      "oznaka": "Koga tražimo",
+      "naslov": "Ne moraš već biti stručnjak",
+      "tekst": "Ne tražimo gotove profesionalce. Važnije nam je da te stvar zanima, da preuzimaš inicijativu, da držiš reč i da želiš da učiš i radiš sa drugima. Znanje se stiče usput, i to je deo poente.",
+      "osobine": [
+        "Interesovanje",
+        "Inicijativa",
+        "Odgovornost",
+        "Spremnost na saradnju i učenje"
+      ]
+    },
+    "pitanja": {
+      "oznaka": "Česta pitanja",
+      "naslov": "Pre nego što se prijaviš"
+    },
+    "kraj": {
+      "naslov": "ATOM tek gradimo. Budi deo toga.",
+      "dugme": "Prijavi se"
+    }
+  },
+  "oblasti": [
+    {
+      "naziv": "Tim za projekte i dešavanja",
+      "kratko": "Osmišljavanje i realizacija projekata, predavanja, konferencija i drugih aktivnosti.",
+      "aktivnosti": [
+        "osmišljavanje novih projekata i programa",
+        "organizacija predavanja, radionica, takmičenja i konferencija",
+        "logistika, rad sa predavačima i učesnicima i vođenje događaja"
+      ],
+      "interesovanja": "voliš da od ideje napraviš nešto što se stvarno desi"
+    },
+    {
+      "naziv": "Tim za promociju",
+      "kratko": "Društvene mreže, pisanje tekstova, promocija aktivnosti, komunikacija sa partnerima i sponzorima.",
+      "aktivnosti": [
+        "društvene mreže i plan objava",
+        "tekstovi za sajt, vesti i najave",
+        "komunikacija sa partnerima i sponzorima"
+      ],
+      "interesovanja": "voliš da pišeš, pričaš sa ljudima i pratiš šta se dešava na mrežama"
+    },
+    {
+      "naziv": "Kreativni tim",
+      "kratko": "Grafički dizajn, fotografija, snimanje i montaža.",
+      "aktivnosti": [
+        "vizuali za mreže, plakate i prezentacije",
+        "fotografisanje i snimanje događaja",
+        "montaža videa i produkcija ATOMCast-a"
+      ],
+      "interesovanja": "imaš oko za dizajn ili kadar, ili želiš to da naučiš"
+    }
+  ],
+  "inicijative": [
+    {
+      "naziv": "PROTON",
+      "opis": "Takmičenje za timove mladih koji rešavaju probleme svoje zajednice.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOMCast",
+      "opis": "Podkast o mladim talentima iz nauke i tehnologije.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "STEM radionice i obrazovni programi",
+      "opis": "Radionice i predavanja u Novom Sadu i drugim gradovima.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "Saradnja sa organizacijama i institucijama",
+      "opis": "Širenje mreže škola, institucija i partnera.",
+      "status": "aktivno"
+    },
+    {
+      "naziv": "ATOM digitalna platforma",
+      "opis": "Online mesto za učenje, projekte i zajednicu mladih istraživača.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Obrazovno-istraživački prostor",
+      "opis": "Stalni prostor sa opremom za rad, učenje i projekte.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Program naučno-popularnih predavanja",
+      "opis": "Redovna predavanja otvorena za sve.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Naučna konferencija",
+      "opis": "Konferencija na kojoj mladi predstavljaju svoj rad.",
+      "status": "plan"
+    },
+    {
+      "naziv": "Istraživački i inženjerski projekti",
+      "opis": "Dugoročni projekti koje timovi razvijaju od ideje do prototipa.",
+      "status": "plan"
+    }
+  ],
+  "ocekivanja": [
+    "Rad na konkretnim projektima, ne na papiru",
+    "Praktično iskustvo koje se ne stiče u učionici",
+    "Mogućnost da pokreneš sopstvenu inicijativu",
+    "Razvoj profesionalnih i ličnih veština",
+    "Saradnju sa ljudima iz različitih oblasti",
+    "Direktan uticaj na to kakva će organizacija ATOM biti",
+    "Slobodu da predlažeš ideje i preuzimaš odgovornost"
+  ],
+  "pitanja": [
+    {
+      "pitanje": "Po čemu se operativni tim razlikuje od redovnog članstva?",
+      "odgovor": "Redovno članstvo je za one koji žele da učestvuju u aktivnostima i budu deo zajednice. Operativni tim je za one koji žele da rade na samoj organizaciji: da osmišljavaju projekte, organizuju događaje, stvaraju sadržaj i preuzimaju odgovornost za deo posla."
+    },
+    {
+      "pitanje": "Da li je angažovanje plaćeno?",
+      "odgovor": "Angažovanje je prvenstveno volontersko, uz mogućnost finansijske naknade za rad na pojedinim projektima, u skladu sa raspoloživim sredstvima."
+    },
+    {
+      "pitanje": "Da li mi treba prethodno iskustvo?",
+      "odgovor": "Ne. Važnije su nam radoznalost, inicijativa i odgovornost od biografije. Ako imaš iskustva, odlično, ali to nije uslov da se prijaviš."
+    },
+    {
+      "pitanje": "Da li moram da budem iz STEM oblasti?",
+      "odgovor": "Ne. Organizaciji su jednako potrebni dizajneri, organizatori, komunikatori i ljudi sa potpuno drugačijim interesovanjima."
+    },
+    {
+      "pitanje": "Šta ako ne znam koji tim mi odgovara?",
+      "odgovor": "To je sasvim u redu. U prijavi označi da si otvoren/a za različite timove i napiši nam nešto o sebi, a tim ćemo izabrati zajedno."
+    },
+    {
+      "pitanje": "Koliko vremena treba da izdvojim?",
+      "odgovor": "Angažovanje je fleksibilno i prilagođava se mogućnostima članova tima. U prijavi pitamo koliko okvirno možeš nedeljno, ali to ne utiče na odabir, već nam pomaže u planiranju."
+    },
+    {
+      "pitanje": "Kako se prijavljujem?",
+      "odgovor": "Klikom na dugme „Prijavi se“ otvara se prijavni formular. Popunjavanje traje svega nekoliko minuta, a CV ili portfolio možeš priložiti ako ih imaš."
+    }
+  ]
+}

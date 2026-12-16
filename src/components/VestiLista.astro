@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { vestiNaJeziku } from '../lib';
+import { putanja, formatDatum, type Jezik } from '../i18n';
+import znak from '../assets/mark.png';
+const { jezik, limit } = Astro.props as { jezik: Jezik; limit?: number };
+const sve = await vestiNaJeziku(jezik);
+const vesti = limit ? sve.slice(0, limit) : sve;
+---
+<ul class="vesti">
+  {vesti.map((v) => (
+    <li>
+      <a href={putanja(jezik, `/vesti/${v.slug}/`)} class="vest">
+        <span class:list={['slicica', { logo: !v.data.slika || v.data.slika.format === 'png' }]}>
+          {v.data.slika ? (
+            <Image src={v.data.slika} alt="" width={480} />
+          ) : (
+            <Image src={znak} alt="" width={120} />
+          )}
+        </span>
+        <span class="tekst">
+          <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
+          <span class="naslov" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.naslov}</span>
+        </span>
+        <span class="strelica" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .vesti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .vest { display: grid; grid-template-columns: 240px 1fr 40px; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .slicica { display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #021c32; }
+  .slicica :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .slicica.logo { display: grid; place-items: center; }
+  .slicica.logo :global(img) { width: 56%; height: 56%; object-fit: contain; }
+  .tekst { display: flex; flex-direction: column; gap: 8px; }
+  time { font-size: 14px; color: var(--muted); }
+  .naslov { font-family: var(--font-naslovi); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.3; }
+  .strelica { font-size: 22px; color: var(--accent-text); transition: transform 0.2s; justify-self: end; }
+  .vest:hover .naslov { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .vest:hover .strelica { transform: translateX(4px); }
+  .vest:hover .slicica:not(.logo) :global(img) { transform: scale(1.03); }
+  @media (max-width: 700px) {
+    .vest { grid-template-columns: 128px 1fr; gap: 16px; align-items: start; }
+    .strelica { display: none; }
+    .naslov { font-size: 18px; }
+  }
+</style>

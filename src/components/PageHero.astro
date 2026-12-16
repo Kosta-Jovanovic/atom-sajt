@@ -1,0 +1,11 @@
+---
+const { nadnaslov, naslov, uvod, lang } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    {nadnaslov && <p class="eyebrow"><Fragment set:html={nadnaslov} /></p>}
+    <h1 lang={lang}>{naslov}</h1>
+    {uvod && <p class="lead">{uvod}</p>}
+    <slot />
+  </div>
+</section>

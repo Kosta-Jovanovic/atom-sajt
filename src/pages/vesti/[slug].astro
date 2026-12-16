@@ -1,0 +1,11 @@
+---
+import Vest from '../../views/Vest.astro';
+import { vestiNaJeziku } from '../../lib';
+
+export async function getStaticPaths() {
+  const vesti = await vestiNaJeziku('sr');
+  return vesti.map((v) => ({ params: { slug: v.slug }, props: { vest: v } }));
+}
+const { vest } = Astro.props;
+---
+<Vest jezik="sr" vest={vest} />

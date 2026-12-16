@@ -1,0 +1,161 @@
+/* ATOM — boje iz brendbuka, dve teme: tamna (podrazumevana) i svetla */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #010e1a;
+  --bg-2: #021c32;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(238, 221, 184, 0.12);
+  --text: #f6f0e4;
+  --muted: #a8b3bf;
+  --accent: #eb7407;
+  --accent-text: #f7a04e;
+  --glow-1: rgba(235, 116, 7, 0.55);
+  --glow-2: rgba(255, 170, 60, 0.28);
+  --grid: rgba(238, 221, 184, 0.05);
+  --header-bg: rgba(1, 14, 26, 0.86);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fbf7ee;
+  --bg-2: #f3ead6;
+  --surface: #ffffff;
+  --surface-2: #fffdf8;
+  --border: #e6d9bc;
+  --text: #021c32;
+  --muted: #4a5a68;
+  --accent: #eb7407;
+  --accent-text: #8a4a05;
+  --glow-1: rgba(235, 116, 7, 0.28);
+  --glow-2: rgba(255, 190, 110, 0.3);
+  --grid: rgba(2, 28, 50, 0.05);
+  --header-bg: rgba(251, 247, 238, 0.9);
+  --shadow: 0 30px 70px -35px rgba(2, 28, 50, 0.35);
+}
+
+:root {
+  --navy: #021c32;
+  --cream: #eeddb8;
+  --font-naslovi: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --font-tekst: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --sirina: 1240px;
+  --radius: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-tekst);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+h1, h2, h3 { font-family: var(--font-naslovi); margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--navy); padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 0 24px; }
+.section { padding: 112px 0; position: relative; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 800; }
+.lead { font-size: 19px; line-height: 1.65; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600; text-decoration: none; font-size: 16px;
+  padding: 15px 26px; border-radius: 8px; border: 1px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--navy); }
+.btn-primary:hover { background: #ff8a1f; }
+.btn-ghost { border-color: color-mix(in srgb, var(--text) 35%, transparent); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); }
+
+.link-arrow { font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.link-arrow span { transition: transform 0.2s; }
+.link-arrow:hover span { transform: translateX(4px); }
+
+.rule { border: 0; border-top: 1px solid var(--border); margin: 0; }
+
+
+
+/* Prikaz logotipa po temi */
+[data-theme='light'] .samo-tamna, :root:not([data-theme='light']) .samo-svetla { display: none; }
+
+/* Zaglavlje stranica (ne Početna) */
+.page-hero { position: relative; padding: 168px 0 72px; border-bottom: 1px solid var(--border); }
+.page-hero h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; font-weight: 800; margin-top: 18px; max-width: 980px; }
+.page-hero .lead { margin-top: 24px; max-width: 680px; }
+.page-hero .wrap { position: relative; z-index: 1; }
+
+.prose { font-size: 18px; line-height: 1.75; max-width: 760px; }
+.prose p + p { margin-top: 1.1em; }
+.prose h2 { font-size: 30px; margin: 1.6em 0 0.6em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.prose h2 { font-size: 24px; }
+.prose ul { padding-left: 1.2em; margin: 0.8em 0; }
+.prose li + li { margin-top: 0.4em; }
+.prose a { text-underline-offset: 3px; }
+
+/* Traka poziva iznad zaglavlja: sadržaj se spušta za njenu visinu */
+body:has(.traka) main { padding-top: var(--traka-h, 38px); }
+
+/* Kod u člancima i tutorijalima: tamni prozor u obe teme */
+.prose pre.astro-code { background: #061524 !important; margin: 0; padding: 20px 22px; font-size: 14.5px; line-height: 1.65; border-radius: 0 0 8px 8px; tab-size: 2; }
+.prose pre.astro-code code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.prose > div > pre.astro-code, .prose pre.astro-code:only-child { border-radius: 8px; }
+.prose pre.astro-code { border: 1px solid rgba(238, 221, 184, 0.14); }
+.kod { margin: 1.4em 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(238, 221, 184, 0.14); background: #061524; }
+.kod pre.astro-code { border: 0; border-radius: 0; }
+.kod-traka { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 18px; background: #0b2136; border-bottom: 1px solid rgba(238, 221, 184, 0.1); font: 600 12px var(--font-tekst); letter-spacing: 0.08em; text-transform: uppercase; color: #a8b3bf; }
+.kod-traka > span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 1px; }
+.kod-kopiraj { display: inline-flex; align-items: center; gap: 7px; background: transparent; color: #e6edf3; border: 1px solid rgba(238, 221, 184, 0.2); border-radius: 6px; padding: 6px 11px; font: 600 13px var(--font-tekst); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.kod-kopiraj:hover { border-color: var(--accent); }
+.kod-kopiraj.ok { border-color: #3fb68b; color: #7ee2b8; }
+.kod-kopiraj svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.prose :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.page-hero .eyebrow { display: block; }
+
+/* Tekst tutorijala: podnaslovi, liste, tabele, napomene, šeme */
+.prose h3 { font-size: 20px; margin: 1.6em 0 0.5em; }
+.prose h2 + h3 { margin-top: 0.6em; }
+.prose ol { padding-left: 1.4em; margin: 0.8em 0; }
+.prose ol li::marker { color: var(--accent-text); font-weight: 700; }
+.prose ul li::marker { color: var(--accent); }
+.prose strong { color: var(--text); font-weight: 700; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.4em 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 15.5px; line-height: 1.5; }
+@media (max-width: 700px) { .prose table { display: block; overflow-x: auto; } }
+.prose thead th { text-align: left; font: 700 12.5px var(--font-tekst); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 2px solid var(--accent); white-space: nowrap; }
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose tbody tr:nth-child(even) td { background: var(--surface); }
+.prose td code { white-space: nowrap; }
+.prose blockquote { margin: 1.6em 0; padding: 16px 20px 16px 22px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 16.5px; line-height: 1.65; }
+.prose blockquote p + p { margin-top: 0.6em; }
+.prose blockquote strong:first-child { color: var(--accent-text); letter-spacing: 0.02em; }
+.prose p > img, .prose figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(238, 221, 184, 0.14); margin: 1.6em 0 0.4em; }
+.prose p:has(> img) + p > em:only-child { display: block; font-size: 14px; color: var(--muted); font-style: normal; margin-top: -0.6em; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.2em; }
+.prose li > input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin-right: 10px; vertical-align: -2px; }
