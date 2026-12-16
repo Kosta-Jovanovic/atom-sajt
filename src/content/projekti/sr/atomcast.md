@@ -9,7 +9,7 @@ cinjenice:
   - naziv: "Gde slušati"
     vrednost: "YouTube i Spotify"
   - naziv: "Gosti"
-    vrednost: "Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i drugi"
+    vrednost: "Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i Moneta Works"
   - naziv: "Podrška"
     vrednost: "Grad Novi Sad, Kancelarija za mlade"
 linkovi:
@@ -27,6 +27,6 @@ ATOMCast je podkast u kome mladi koji već prave nešto u nauci i tehnologiji pr
 
 ## Prva sezona
 
-Prva sezona ima šest epizoda. U prvoj su gosti bili članovi tima Crni Stršljeni, a u šestoj članovi studentske organizacije EESTEC, sa kojima smo pričali o putu od studentskih klupa do međunarodnih prilika. Između njih su bili i Teslino jaje, EcoCouture i ASSER.
+Prva sezona ima šest epizoda. U prvoj su gosti bili članovi tima Crni Stršljeni, a u šestoj članovi studentske organizacije EESTEC, sa kojima smo pričali o putu od studentskih klupa do međunarodnih prilika. Između njih su bili i Teslino jaje, EcoCouture, ASSER i Moneta Works.
 
 Sve epizode su dostupne na YouTube-u i Spotify-u.

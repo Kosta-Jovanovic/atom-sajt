@@ -50,7 +50,7 @@ export default {
     atomcast: {
       naslov: 'ATOMCast',
       dugme: 'Saznaj više o ATOMCast-u',
-      tekst: 'Obrazovni podkast o mladim talentima iz nauke i tehnologije. Prva sezona: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i drugi. Na YouTube-u i Spotify-u.',
+      tekst: 'Obrazovni podkast o mladim talentima iz nauke i tehnologije. Prva sezona: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC i Moneta Works. Na YouTube-u i Spotify-u.',
       podrska: 'Uz podršku Grada Novog Sada, Kancelarije za mlade',
       slikaAlt: 'Prva epizoda ATOMCast-a sa timom Crni Stršljeni',
       link: 'ATOMCast na Instagramu',
@@ -78,7 +78,13 @@ export default {
   },
   partneri: {
     naslov: 'Sarađujemo i podržavaju nas',
-    lista: ['Ministarstvo turizma i omladine', 'Grad Novi Sad · Kancelarija za mlade', 'Omladinski centar OPENS', 'Aktiv NS', 'Kulturni centar Čačak'],
+    lista: [
+      { kljuc: 'ministarstvo', ime: 'Ministarstvo turizma i omladine' },
+      { kljuc: 'grad-novi-sad', ime: 'Grad Novi Sad · Kancelarija za mlade' },
+      { kljuc: 'opens', ime: 'Omladinski centar OPENS' },
+      { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },
+      { kljuc: 'kc-cacak', ime: 'Kulturni centar Čačak' },
+    ],
   },
   stranicaProjekti: {
     naslov: 'Od ideje do projekta',

@@ -9,7 +9,7 @@ cinjenice:
   - naziv: "Where to listen"
     vrednost: "YouTube and Spotify"
   - naziv: "Guests"
-    vrednost: "Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC and more"
+    vrednost: "Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC and Moneta Works"
   - naziv: "Supported by"
     vrednost: "City of Novi Sad Youth Office"
 linkovi:
@@ -27,6 +27,6 @@ On ATOMCast, young people who are already building things in science and technol
 
 ## Season one
 
-Season one has six episodes. The first featured the Crni Stršljeni team and the sixth featured the student organisation EESTEC, talking about the path from university to international opportunities. In between came Teslino jaje, EcoCouture and ASSER.
+Season one has six episodes. The first featured the Crni Stršljeni team and the sixth featured the student organisation EESTEC, talking about the path from university to international opportunities. In between came Teslino jaje, EcoCouture, ASSER and Moneta Works.
 
 All episodes are available on YouTube and Spotify.

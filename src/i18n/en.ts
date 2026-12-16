@@ -52,7 +52,7 @@ const en: typeof sr = {
     atomcast: {
       naslov: 'ATOMCast',
       dugme: 'More about ATOMCast',
-      tekst: 'An educational podcast about young talent in science and technology. Season one: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC and more. On YouTube and Spotify.',
+      tekst: 'An educational podcast about young talent in science and technology. Season one: Crni Stršljeni, Teslino jaje, EcoCouture, ASSER, EESTEC and Moneta Works. On YouTube and Spotify.',
       podrska: 'Supported by the City of Novi Sad Youth Office',
       slikaAlt: 'The first ATOMCast episode with the Crni Stršljeni team',
       link: 'ATOMCast on Instagram',
@@ -80,7 +80,13 @@ const en: typeof sr = {
   },
   partneri: {
     naslov: 'Partners and supporters',
-    lista: ['Ministry of Tourism and Youth', 'City of Novi Sad · Youth Office', 'OPENS Youth Centre', 'Aktiv NS', 'Čačak Cultural Centre'],
+    lista: [
+      { kljuc: 'ministarstvo', ime: 'Ministry of Tourism and Youth' },
+      { kljuc: 'grad-novi-sad', ime: 'City of Novi Sad · Youth Office' },
+      { kljuc: 'opens', ime: 'OPENS Youth Centre' },
+      { kljuc: 'aktiv-ns', ime: 'Aktiv NS' },
+      { kljuc: 'kc-cacak', ime: 'Čačak Cultural Centre' },
+    ],
   },
   stranicaProjekti: {
     naslov: 'From idea to project',

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Projekti from '../components/Projekti.astro';
 import Radionice from '../components/Radionice.astro';
 import VestiLista from '../components/VestiLista.astro';
+import Partneri from '../components/Partneri.astro';
 import glavna from '../assets/proton-2026-finale.jpg';
 import { t, putanja, type Jezik } from '../i18n';
 const { jezik } = Astro.props as { jezik: Jezik };
@@ -77,14 +78,7 @@ const tx = t(jezik);
     </div>
   </section>
 
-  <section class="partneri">
-    <div class="wrap">
-      <h2 class="eyebrow">{tx.partneri.naslov}</h2>
-      <ul>
-        {tx.partneri.lista.map((p) => <li>{p}</li>)}
-      </ul>
-    </div>
-  </section>
+  <Partneri jezik={jezik} />
 
   <section class="section">
     <div class="wrap">
@@ -141,11 +135,6 @@ const tx = t(jezik);
   .mv div { max-width: 640px; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 17px; line-height: 1.7; }
   .mv h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-text); }
 
-  .partneri { border-block: 1px solid var(--border); padding: 40px 0; }
-  .partneri .wrap { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: baseline; }
-  .partneri h2 { font-family: var(--font-tekst); color: var(--muted); letter-spacing: 0.14em; }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
-  li { font-family: var(--font-naslovi); font-weight: 700; font-size: 17px; }
 
   .poziv { background: var(--accent); color: var(--navy); padding: 88px 0; }
   .poziv-red { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
