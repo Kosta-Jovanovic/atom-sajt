@@ -9,7 +9,7 @@ const { jezik, projekat } = Astro.props as { jezik: Jezik; projekat: any };
 const tx = t(jezik);
 const d = projekat.data;
 const { Content } = await render(projekat);
-const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat.slug);
+const ostali = (await projektiNaJeziku(jezik, d.vrsta)).filter((p) => p.slug !== projekat.slug);
 ---
 <Base jezik={jezik} naslov={d.naslov} opis={d.uvod}>
   {/* Slika (ili kolaž) stoji iza naslova; tekst je preko nje, sa zatamnjenjem levo */}
@@ -64,7 +64,7 @@ const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat
   {ostali.length > 0 && (
     <section class="section ostali">
       <div class="wrap">
-        <h2 class="eyebrow">{tx.ui.josProjekata}</h2>
+        <h2 class="eyebrow">{d.vrsta === 'radionica' ? tx.ui.josRadionica : tx.ui.josProjekata}</h2>
         <ul>
           {ostali.map((p) => (
             <li><a href={putanja(jezik, `/radionice-i-projekti/${p.slug}/`)}><span class="ime">{p.data.naslov}</span><span class="opis">{p.data.uvod}</span><span class="strelica" aria-hidden="true">→</span></a></li>

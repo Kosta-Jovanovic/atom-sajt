@@ -21,6 +21,7 @@ export default {
     saznajVise: 'Saznaj više',
     ukratko: 'Ukratko',
     josProjekata: 'Još projekata',
+    josRadionica: 'Još radionica i predavanja',
   },
   hero: {
     nadnaslov: 'STEM klub · Novi Sad',
@@ -58,11 +59,6 @@ export default {
   },
   radionice: {
     naslov: 'Radionice i predavanja',
-    stavke: [
-      { naslov: 'Pažnja na putu!', meta: 'Novi Sad · decembar 2025 · sa Aktiv NS', opis: 'Napravili smo reakcionu tablu i uređaj za jačinu sirena, da deca iskuse stvarne rizike u saobraćaju.', alt: 'Učesnici radionice Pažnja na putu' },
-      { naslov: 'Meteo stanica', meta: 'Čačak · decembar 2025', opis: 'Srednjoškolci iz Čačka napravili su funkcionalnu meteo stanicu: od senzora i elektronike do programiranja i testiranja.', alt: 'Radionica meteo stanice u Čačku' },
-      { naslov: 'Zakorači u ATOM', meta: 'OPENS, Novi Sad · 6. jul 2025.', opis: 'Prva ATOM radionica: eksperimenti, astro-inženjerstvo i predavanje „Srbi u svemiru“.', alt: '' },
-    ],
   },
   oNama: {
     nadnaslov: 'O nama',

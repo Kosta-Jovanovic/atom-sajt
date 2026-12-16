@@ -8,8 +8,11 @@ export async function vestiNaJeziku(jezik: Jezik) {
     .sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
 }
 
-export async function projektiNaJeziku(jezik: Jezik) {
-  const svi = await getCollection('projekti', (p) => p.id.startsWith(`${jezik}/`));
+export async function projektiNaJeziku(jezik: Jezik, vrsta?: 'projekat' | 'radionica') {
+  const svi = await getCollection(
+    'projekti',
+    (p) => p.id.startsWith(`${jezik}/`) && (!vrsta || p.data.vrsta === vrsta),
+  );
   return svi
     .map((p) => ({ ...p, slug: p.id.slice(jezik.length + 1) }))
     .sort((a, b) => a.data.redosled - b.data.redosled);

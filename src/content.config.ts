@@ -19,12 +19,15 @@ const vesti = defineCollection({
 
 // Projekti: src/content/projekti/sr/*.md i src/content/projekti/en/*.md
 // Svaki fajl = jedna stranica /radionice-i-projekti/<naziv-fajla>/
+// vrsta: 'projekat' (veliki projekti, npr. PROTON) ili 'radionica' (radionice i predavanja)
 const projekti = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projekti' }),
   schema: ({ image }) =>
     z.object({
       naslov: z.string(),
       uvod: z.string(),
+      vrsta: z.enum(['projekat', 'radionica']).default('projekat'),
+      meta: z.string().optional(), // kratka linija za listu, npr. "Čačak · decembar 2025"
       redosled: z.number().default(10),
       slika: image().optional(),
       slikaAlt: z.string().default(''),

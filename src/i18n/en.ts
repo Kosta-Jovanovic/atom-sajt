@@ -23,6 +23,7 @@ const en: typeof sr = {
     saznajVise: 'Learn more',
     ukratko: 'At a glance',
     josProjekata: 'More projects',
+    josRadionica: 'More workshops and talks',
   },
   hero: {
     nadnaslov: 'STEM club · Novi Sad',
@@ -60,11 +61,6 @@ const en: typeof sr = {
   },
   radionice: {
     naslov: 'Workshops & talks',
-    stavke: [
-      { naslov: 'Eyes on the road!', meta: 'Novi Sad · December 2025 · with Aktiv NS', opis: 'We built a reaction board and a siren loudness device so children could experience real traffic risks.', alt: 'Participants of the Eyes on the road workshop' },
-      { naslov: 'Weather station', meta: 'Čačak · December 2025', opis: 'High school students from Čačak built a working weather station: from sensors and electronics to programming and testing.', alt: 'Weather station workshop in Čačak' },
-      { naslov: 'Step into ATOM', meta: 'OPENS, Novi Sad · 6 July 2025', opis: 'The first ATOM workshop: experiments, astro-engineering and the talk “Serbs in Space”.', alt: '' },
-    ],
   },
   oNama: {
     nadnaslov: 'About us',
