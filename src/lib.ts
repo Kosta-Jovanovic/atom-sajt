@@ -2,10 +2,19 @@ import { getCollection } from 'astro:content';
 import type { Jezik } from './i18n';
 
 export async function vestiNaJeziku(jezik: Jezik) {
-  const sve = await getCollection('vesti', (v) => v.id.startsWith(`${jezik}/`));
-  return sve
-    .map((v) => ({ ...v, slug: v.id.slice(jezik.length + 1) }))
-    .sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+  const sve = await getCollection('vesti');
+  const naJeziku = sve
+    .filter((v) => v.id.startsWith(`${jezik}/`))
+    .map((v) => ({ ...v, slug: v.id.slice(jezik.length + 1), naSrpskom: false }));
+  // Vesti koje jos nemaju prevod prikazuju se na srpskom.
+  const imaPrevod = new Set(naJeziku.map((v) => v.slug));
+  const rezerva =
+    jezik === 'sr'
+      ? []
+      : sve
+          .filter((v) => v.id.startsWith('sr/') && !imaPrevod.has(v.id.slice(3)))
+          .map((v) => ({ ...v, slug: v.id.slice(3), naSrpskom: true }));
+  return [...naJeziku, ...rezerva].sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
 }
 
 export async function projektiNaJeziku(jezik: Jezik, vrsta?: 'projekat' | 'radionica') {

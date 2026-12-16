@@ -10,16 +10,22 @@ const { Content } = await render(vest);
 const nad = `<a href="${putanja(jezik, '/vesti/')}" style="color:inherit">${tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
 ---
 <Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={vest.data.slika?.format === 'png' ? undefined : vest.data.slika}>
-  <PageHero nadnaslov={nad} naslov={vest.data.naslov} />
+  <PageHero nadnaslov={nad} naslov={vest.data.naslov} lang={vest.naSrpskom ? 'sr' : undefined} />
   {vest.data.slika && (
     <figure class:list={['wrap', 'slika', { logo: vest.data.slika.format === 'png' }]}>
       <Image src={vest.data.slika} alt={vest.data.slikaAlt} widths={[800, 1280, 1800]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
     </figure>
   )}
-  <article class="section"><div class="wrap prose"><Content /></div></article>
+  <article class="section">
+    <div class="wrap prose">
+      {vest.naSrpskom && <p class="napomena">This article is available in Serbian only.</p>}
+      <div lang={vest.naSrpskom ? 'sr' : undefined}><Content /></div>
+    </div>
+  </article>
 </Base>
 
 <style>
+  .prose .napomena { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
   .slika { margin-top: 0; margin-bottom: 0; }
   .slika :global(img) { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: cover; border-radius: 6px; }
   .slika.logo { display: grid; place-items: center; background: #021c32; border-radius: 6px; padding: 48px; }

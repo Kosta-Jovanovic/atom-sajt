@@ -1,0 +1,9 @@
+---
+naslov: "Kućište meteo stanice"
+datum: 2025-11-27T11:20:16
+kratakOpis: "3D model kućišta meteo stanice, spreman za preuzimanje."
+---
+
+Ovde možete preuzeti 3D model kućišta meteo stanice.
+
+[Preuzmi 3D model kućišta (.7z)](https://atom.org.rs/wp-content/uploads/2025/11/3D-model-kucista.7z)

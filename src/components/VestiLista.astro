@@ -20,7 +20,7 @@ const vesti = limit ? sve.slice(0, limit) : sve;
         </span>
         <span class="tekst">
           <time datetime={v.data.datum.toISOString().slice(0, 10)}>{formatDatum(v.data.datum, jezik)}</time>
-          <span class="naslov">{v.data.naslov}</span>
+          <span class="naslov" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.naslov}</span>
         </span>
         <span class="strelica" aria-hidden="true">→</span>
       </a>
