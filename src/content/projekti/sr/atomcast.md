@@ -15,9 +15,10 @@ cinjenice:
 linkovi:
   - tekst: "ATOMCast na Instagramu"
     href: "https://www.instagram.com/atomcast.rs/"
+kolaz: true
 galerija:
-  - slika: ../../../assets/atomcast-ep1.jpg
-    alt: "Najava prve epizode ATOMCast-a sa timom Crni Stršljeni"
+  - slika: ../../../assets/ac-rezija.jpg
+    alt: "Režija tokom snimanja epizode ATOMCast-a"
 ---
 
 ## O podkastu

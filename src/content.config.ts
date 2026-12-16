@@ -28,6 +28,7 @@ const projekti = defineCollection({
       redosled: z.number().default(10),
       slika: image().optional(),
       slikaAlt: z.string().default(''),
+      kolaz: z.boolean().default(false), // ATOMCast: kolaž umesto jedne slike
       logo: image().optional(),
       cinjenice: z.array(z.object({ naziv: z.string(), vrednost: z.string() })).default([]),
       linkovi: z.array(z.object({ tekst: z.string(), href: z.string() })).default([]),

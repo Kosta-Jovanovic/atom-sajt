@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import AtomcastKolaz from '../components/AtomcastKolaz.astro';
 import { t, putanja, type Jezik } from '../i18n';
 import { projektiNaJeziku } from '../lib';
 const { jezik, projekat } = Astro.props as { jezik: Jezik; projekat: any };
@@ -22,7 +23,9 @@ const ostali = (await projektiNaJeziku(jezik)).filter((p) => p.slug !== projekat
     </div>
   </section>
 
-  {d.slika ? (
+  {d.kolaz ? (
+    <AtomcastKolaz jezik={jezik} siroko />
+  ) : d.slika ? (
     <figure class="velika">
       <Image src={d.slika} alt={d.slikaAlt} widths={[800, 1280, 1800]} sizes="100vw" loading="eager" />
     </figure>
