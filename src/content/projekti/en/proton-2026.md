@@ -15,8 +15,48 @@ cinjenice:
   - naziv: "Supported by"
     vrednost: "Ministry of Tourism and Youth"
 galerija:
-  - slika: ../../../assets/proton-2026-finale.jpg
-    alt: "Participants and organisers with certificates and diplomas at the PROTON 2026 final"
+  - slika: ../../../assets/proton-2026/proton-2026-01.jpg
+    alt: "The audience and teams in the OPENS youth center hall at the start of the PROTON 2026 final"
+  - slika: ../../../assets/proton-2026/proton-2026-02.jpg
+    alt: "A team presents its project on the big screen at OPENS"
+  - slika: ../../../assets/proton-2026/proton-2026-03.jpg
+    alt: "A team presenting how they chose and developed their problem"
+  - slika: ../../../assets/proton-2026/proton-2026-04.jpg
+    alt: "A participant presents part of her team's solution"
+  - slika: ../../../assets/proton-2026/proton-2026-05.jpg
+    alt: "Two team members answering questions during their presentation"
+  - slika: ../../../assets/proton-2026/proton-2026-06.jpg
+    alt: "Team members on stage during their talk"
+  - slika: ../../../assets/proton-2026/proton-2026-07.jpg
+    alt: "A team explains its solution to the audience and the jury"
+  - slika: ../../../assets/proton-2026/proton-2026-08.jpg
+    alt: "A PROTON 2026 project presentation in the darkened hall"
+  - slika: ../../../assets/proton-2026/proton-2026-09.jpg
+    alt: "A mentor addresses the finalists"
+  - slika: ../../../assets/proton-2026/proton-2026-10.jpg
+    alt: "Guests of the final talking to the audience in front of the PROTON 2026 logo"
+  - slika: ../../../assets/proton-2026/proton-2026-11.jpg
+    alt: "A guest speaker at the OPENS youth center"
+  - slika: ../../../assets/proton-2026/proton-2026-12.jpg
+    alt: "The audience follows the PROTON 2026 final"
+  - slika: ../../../assets/proton-2026/proton-2026-13.jpg
+    alt: "A team on stage at the start of the final"
+  - slika: ../../../assets/proton-2026/proton-2026-14.jpg
+    alt: "Certificates being handed to a team at the final"
+  - slika: ../../../assets/proton-2026/proton-2026-15.jpg
+    alt: "A team with their certificates and the organizers"
+  - slika: ../../../assets/proton-2026/proton-2026-16.jpg
+    alt: "A team with certificates in front of the PROTON 2026 screen"
+  - slika: ../../../assets/proton-2026/proton-2026-17.jpg
+    alt: "Team members with certificates and organizers on stage"
+  - slika: ../../../assets/proton-2026/proton-2026-18.jpg
+    alt: "Another team with certificates at the PROTON 2026 final"
+  - slika: ../../../assets/proton-2026/proton-2026-19.jpg
+    alt: "Organizers, mentors and participants on stage after the certificates"
+  - slika: ../../../assets/proton-2026/proton-2026-20.jpg
+    alt: "Group photo of all participants and organizers of the PROTON 2026 final"
+  - slika: ../../../assets/proton-2026/proton-2026-21.jpg
+    alt: "A participant of the PROTON 2026 final at OPENS"
 ---
 
 ## About the project

@@ -6,6 +6,12 @@ export default {
   opis: 'ATOM je udruženje iz Novog Sada koje mlade uči da nauku i tehnologiju istražuju, prave i primenjuju, kroz radionice, projekte, takmičenja i mentorstvo.',
   meni: { pocetna: 'Početna', oNama: 'O nama', projekti: 'Radionice i projekti', vesti: 'Vesti', pridruziSe: 'Pridruži se', kontakt: 'Kontakt' },
   ui: {
+    galerija: 'Galerija',
+    fotografija: 'fotografija',
+    uvecaj: 'Uvećaj',
+    zatvori: 'Zatvori',
+    prethodna: 'Prethodna fotografija',
+    sledeca: 'Sledeća fotografija',
     sadrzaj: 'Sadržaj',
     koraci: 'Svi koraci',
     korakOd: 'Korak {n} od {m}',

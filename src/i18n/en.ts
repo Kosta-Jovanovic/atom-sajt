@@ -8,6 +8,12 @@ const en: typeof sr = {
   opis: 'ATOM is a Novi Sad based association that helps young people explore, build and apply science and technology through workshops, projects, competitions and mentoring.',
   meni: { pocetna: 'Home', oNama: 'About us', projekti: 'Workshops & projects', vesti: 'News', pridruziSe: 'Join us', kontakt: 'Contact' },
   ui: {
+    galerija: 'Gallery',
+    fotografija: 'photos',
+    uvecaj: 'Enlarge',
+    zatvori: 'Close',
+    prethodna: 'Previous photo',
+    sledeca: 'Next photo',
     sadrzaj: 'Contents',
     koraci: 'All steps',
     korakOd: 'Step {n} of {m}',
