@@ -45,4 +45,10 @@ const pravno = defineCollection({
   }),
 });
 
-export const collections = { vesti, projekti, pravno };
+// Duži tekstovi stranica (npr. O nama): src/content/stranice/sr|en/*.md
+const stranice = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stranice' }),
+  schema: z.object({ naslov: z.string(), uvod: z.string() }),
+});
+
+export const collections = { vesti, projekti, pravno, stranice };
