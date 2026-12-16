@@ -21,9 +21,20 @@ export async function vestiNaJeziku(jezik: Jezik) {
   return (await sveObjaveNaJeziku(jezik)).filter((v) => v.data.kategorija === 'vest');
 }
 
-export async function tutorijaliNaJeziku(jezik: Jezik) {
+export async function tutorijaliNaJeziku(jezik: Jezik, serija?: string) {
   return (await sveObjaveNaJeziku(jezik))
-    .filter((v) => v.data.kategorija === 'tutorijal')
+    .filter((v) => v.data.kategorija === 'tutorijal' && (!serija || v.data.serija === serija))
+    .sort((a, b) => a.data.redosled - b.data.redosled);
+}
+
+export async function serijeNaJeziku(jezik: Jezik) {
+  const sve = await getCollection('serije', (s) => s.id.startsWith(`${jezik}/`));
+  const tutorijali = await tutorijaliNaJeziku(jezik);
+  return sve
+    .map((s) => {
+      const slug = s.id.slice(jezik.length + 1);
+      return { ...s, slug, tutorijali: tutorijali.filter((t) => t.data.serija === slug) };
+    })
     .sort((a, b) => a.data.redosled - b.data.redosled);
 }
 

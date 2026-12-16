@@ -121,3 +121,18 @@ a { color: var(--accent-text); }
 
 /* Traka poziva iznad zaglavlja: sadržaj se spušta za njenu visinu */
 body:has(.traka) main { padding-top: var(--traka-h, 38px); }
+
+/* Kod u člancima i tutorijalima: tamni prozor u obe teme */
+.prose pre.astro-code { background: #061524 !important; margin: 0; padding: 20px 22px; font-size: 14.5px; line-height: 1.65; border-radius: 0 0 8px 8px; tab-size: 2; }
+.prose pre.astro-code code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.prose > div > pre.astro-code, .prose pre.astro-code:only-child { border-radius: 8px; }
+.prose pre.astro-code { border: 1px solid rgba(238, 221, 184, 0.14); }
+.kod { margin: 1.4em 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(238, 221, 184, 0.14); background: #061524; }
+.kod pre.astro-code { border: 0; border-radius: 0; }
+.kod-traka { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 18px; background: #0b2136; border-bottom: 1px solid rgba(238, 221, 184, 0.1); font: 600 12px var(--font-tekst); letter-spacing: 0.08em; text-transform: uppercase; color: #a8b3bf; }
+.kod-traka > span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 1px; }
+.kod-kopiraj { display: inline-flex; align-items: center; gap: 7px; background: transparent; color: #e6edf3; border: 1px solid rgba(238, 221, 184, 0.2); border-radius: 6px; padding: 6px 11px; font: 600 13px var(--font-tekst); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.kod-kopiraj:hover { border-color: var(--accent); }
+.kod-kopiraj.ok { border-color: #3fb68b; color: #7ee2b8; }
+.kod-kopiraj svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.prose :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }

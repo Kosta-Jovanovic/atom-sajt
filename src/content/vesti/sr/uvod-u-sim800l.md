@@ -3,6 +3,7 @@ naslov: "Uvod u SIM800L"
 datum: 2026-02-10T13:49:56
 kratakOpis: "GSM modul SIM800L: napajanje, AT komande, slanje i prijem SMS-a, i kako meteo stanica odgovara na SMS upit bez interneta."
 kategorija: tutorijal
+serija: meteo-stanica
 redosled: 5
 ---
 

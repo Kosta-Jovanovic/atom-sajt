@@ -1,0 +1,16 @@
+---
+import Vest from '../../../../views/Vest.astro';
+import { serijeNaJeziku } from '../../../../lib';
+
+export async function getStaticPaths() {
+  const serije = await serijeNaJeziku('en');
+  return serije.flatMap((s) =>
+    s.tutorijali.map((v, i) => ({
+      params: { serija: s.slug, slug: v.slug },
+      props: { vest: v, serija: s, prethodni: s.tutorijali[i - 1], sledeci: s.tutorijali[i + 1] },
+    })),
+  );
+}
+const { vest, serija, prethodni, sledeci } = Astro.props;
+---
+<Vest jezik="en" vest={vest} serija={serija} prethodni={prethodni} sledeci={sledeci} />

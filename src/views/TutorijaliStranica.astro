@@ -2,51 +2,62 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { tutorijaliNaJeziku } from '../lib';
+import { serijeNaJeziku } from '../lib';
 import { t, putanja, type Jezik } from '../i18n';
 const { jezik } = Astro.props as { jezik: Jezik };
 const tx = t(jezik);
-const lista = await tutorijaliNaJeziku(jezik);
+const serije = (await serijeNaJeziku(jezik)).filter((s) => s.tutorijali.length > 0);
 ---
 <Base jezik={jezik} naslov={tx.tutorijali.meni} opis={tx.tutorijali.uvod}>
   <PageHero nadnaslov={tx.tutorijali.meni} naslov={tx.tutorijali.naslov} uvod={tx.tutorijali.uvod} />
   <section class="section">
-    <div class="wrap">
-      <p class="eyebrow serija">{tx.tutorijali.serija}</p>
-      <ol class="koraci">
-        {lista.map((v, i) => (
-          <li>
-            <a href={putanja(jezik, `/tutorijali/${v.slug}/`)} class="korak">
-              <span class="br">{String(i + 1).padStart(2, '0')}</span>
-              <span class="tekst">
-                <span class="naslov" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.naslov}</span>
-                <span class="opis" lang={v.naSrpskom ? 'sr' : undefined}>{v.data.kratakOpis}</span>
-              </span>
-              {v.data.slika ? <Image src={v.data.slika} alt="" width={480} class="baner" /> : <span />}
-              <span class="strelica" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+    <div class="wrap serije">
+      {serije.map((s, i) => (
+        <article class="serija">
+          <a href={putanja(jezik, `/tutorijali/${s.slug}/`)} class="slika" tabindex="-1" aria-hidden="true">
+            {s.data.slika && <Image src={s.data.slika} alt="" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 600px" />}
+          </a>
+          <div class="telo">
+            <p class="eyebrow">{tx.tutorijali.projekat} {String(i + 1).padStart(2, '0')}</p>
+            <h2><a href={putanja(jezik, `/tutorijali/${s.slug}/`)}>{s.data.naslov}</a></h2>
+            <p class="uvod">{s.data.uvod}</p>
+            <p class="meta"><strong>{s.tutorijali.length} {tx.tutorijali.tutorijala}</strong>{s.data.meta && <span> · {s.data.meta}</span>}</p>
+            <ol class="mini">
+              {s.tutorijali.map((tu) => (
+                <li><a href={putanja(jezik, `/tutorijali/${s.slug}/${tu.slug}/`)} lang={tu.naSrpskom ? 'sr' : undefined}>{tu.data.naslov}</a></li>
+              ))}
+            </ol>
+            <a class="btn btn-primary" href={putanja(jezik, `/tutorijali/${s.slug}/${s.tutorijali[0].slug}/`)}>{tx.tutorijali.pocni} →</a>
+          </div>
+        </article>
+      ))}
+      <p class="uskoro">{tx.tutorijali.uskoro}</p>
     </div>
   </section>
 </Base>
 
 <style>
-  .serija { margin-bottom: 24px; }
-  .koraci { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .korak { display: grid; grid-template-columns: 64px 1fr 240px 32px; gap: 28px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
-  .br { font-family: var(--font-naslovi); font-weight: 800; font-size: 34px; color: var(--accent); letter-spacing: -0.03em; }
-  .tekst { display: flex; flex-direction: column; gap: 8px; }
-  .naslov { font-family: var(--font-naslovi); font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.25; }
-  .opis { color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 620px; }
-  .baner { width: 100%; height: auto; border-radius: 6px; }
-  .strelica { font-size: 22px; color: var(--accent-text); transition: transform 0.2s; justify-self: end; }
-  .korak:hover .naslov { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
-  .korak:hover .strelica { transform: translateX(4px); }
-  @media (max-width: 860px) {
-    .korak { grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
-    .baner, .strelica, .korak > span:empty { display: none; }
-    .br { font-size: 26px; }
+  .serije { display: flex; flex-direction: column; gap: 32px; }
+  .serija { display: grid; grid-template-columns: 1fr 1.1fr; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .slika { display: block; min-height: 100%; }
+  .slika :global(img) { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
+  .telo { padding: 40px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .uvod { color: var(--muted); font-size: 17px; line-height: 1.65; }
+  .meta { font-size: 15px; color: var(--muted); }
+  .meta strong { color: var(--text); }
+  .mini { margin: 0; padding: 0; list-style: none; counter-reset: k; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; width: 100%; border-top: 1px solid var(--border); padding-top: 18px; }
+  .mini li { counter-increment: k; font-size: 15px; display: flex; gap: 10px; }
+  .mini li::before { content: counter(k, decimal-leading-zero); font-family: var(--font-naslovi); font-weight: 700; font-size: 12px; color: var(--accent-text); padding-top: 3px; }
+  .mini a { color: var(--text); text-decoration: none; }
+  .mini a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .uskoro { border: 1px dashed var(--border); border-radius: 6px; padding: 28px; text-align: center; color: var(--muted); font-weight: 500; }
+  @media (max-width: 900px) {
+    .serija { grid-template-columns: 1fr; }
+    .slika :global(img) { min-height: 0; aspect-ratio: 16 / 9; }
+    .telo { padding: 28px 22px; }
+    .mini { grid-template-columns: 1fr; }
   }
 </style>

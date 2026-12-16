@@ -23,7 +23,7 @@ cinjenice:
     vrednost: "Hands-on STEM workshop"
 linkovi:
   - tekst: "Weather station tutorials"
-    href: "/en/tutorijali/"
+    href: "/en/tutorijali/meteo-stanica/"
 galerija:
   - slika: ../../../assets/meteo-timovi.jpg
     alt: "High school students working in teams while ATOM mentors walk around"

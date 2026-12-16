@@ -3,6 +3,7 @@ naslov: "Uvod u BMP280"
 datum: 2025-11-26T16:41:37
 kratakOpis: "Kako MEMS senzor BMP280 meri pritisak i temperaturu, kako se povezuje preko I2C i kako dobiti stabilna merenja."
 kategorija: tutorijal
+serija: meteo-stanica
 redosled: 3
 ---
 

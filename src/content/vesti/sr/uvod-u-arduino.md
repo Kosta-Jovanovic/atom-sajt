@@ -3,6 +3,7 @@ naslov: "Uvod u Arduino"
 datum: 2025-11-24T03:11:14
 kratakOpis: "Šta je Arduino, kako rade njegovi pinovi i komunikacije i zašto je i dalje prva stanica za elektroniku i prototipove."
 kategorija: tutorijal
+serija: meteo-stanica
 redosled: 1
 ---
 

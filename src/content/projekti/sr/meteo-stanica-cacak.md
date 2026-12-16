@@ -23,7 +23,7 @@ cinjenice:
     vrednost: "Praktična STEM radionica"
 linkovi:
   - tekst: "Tutorijali za meteo stanicu"
-    href: "/tutorijali/"
+    href: "/tutorijali/meteo-stanica/"
 galerija:
   - slika: ../../../assets/meteo-timovi.jpg
     alt: "Srednjoškolci rade u timovima za stolovima dok ih mentori ATOM-a obilaze"

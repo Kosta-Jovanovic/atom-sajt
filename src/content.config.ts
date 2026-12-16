@@ -17,6 +17,7 @@ const vesti = defineCollection({
       slikaAlt: z.string().default(''),
       // 'tutorijal' = vodič (prikazuje se na /tutorijali/, ne među vestima)
       kategorija: z.enum(['vest', 'tutorijal']).default('vest'),
+      serija: z.string().optional(), // tutorijal: naziv fajla serije iz src/content/serije
       redosled: z.number().default(100), // redosled tutorijala u seriji
     }),
 });
@@ -58,4 +59,19 @@ const stranice = defineCollection({
   schema: z.object({ naslov: z.string(), uvod: z.string() }),
 });
 
-export const collections = { vesti, projekti, pravno, stranice };
+// Serije tutorijala (projekti koji se grade kroz tutorijale): src/content/serije/sr|en/*.md
+// Tutorijal pripada seriji preko polja `serija: <naziv-fajla>`
+const serije = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/serije' }),
+  schema: ({ image }) =>
+    z.object({
+      naslov: z.string(),
+      uvod: z.string(),
+      meta: z.string().default(''),
+      slika: image().optional(),
+      slikaAlt: z.string().default(''),
+      redosled: z.number().default(10),
+    }),
+});
+
+export const collections = { vesti, projekti, pravno, stranice, serije };

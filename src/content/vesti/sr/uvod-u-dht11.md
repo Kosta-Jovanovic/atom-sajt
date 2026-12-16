@@ -3,6 +3,7 @@ naslov: "Uvod u DHT11"
 datum: 2025-11-26T16:21:17
 kratakOpis: "Kako DHT11 meri temperaturu i vlažnost vazduha, kako komunicira sa Arduinom i kako izbeći najčešće greške."
 kategorija: tutorijal
+serija: meteo-stanica
 redosled: 2
 ---
 

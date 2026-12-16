@@ -4,12 +4,12 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, putanja, formatDatum, type Jezik } from '../i18n';
-const { jezik, vest, prethodni, sledeci } = Astro.props as { jezik: Jezik; vest: any; prethodni?: any; sledeci?: any };
+const { jezik, vest, prethodni, sledeci, serija } = Astro.props as { jezik: Jezik; vest: any; prethodni?: any; sledeci?: any; serija?: any };
 const tutorijal = vest.data.kategorija === 'tutorijal';
-const baza = tutorijal ? '/tutorijali/' : '/vesti/';
+const baza = serija ? `/tutorijali/${serija.slug}/` : '/vesti/';
 const tx = t(jezik);
 const { Content } = await render(vest);
-const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${tutorijal ? tx.tutorijali.meni : tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
+const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${serija ? serija.data.naslov : tx.ui.nazadNaVesti}</a> · ${formatDatum(vest.data.datum, jezik)}`;
 ---
 <Base jezik={jezik} naslov={vest.data.naslov} opis={vest.data.kratakOpis} ogSlika={vest.data.slika?.format === 'png' ? undefined : vest.data.slika}>
   <PageHero nadnaslov={nad} naslov={vest.data.naslov} lang={vest.naSrpskom ? 'sr' : undefined} />
@@ -18,19 +18,54 @@ const nad = `<a href="${putanja(jezik, baza)}" style="color:inherit">${tutorijal
       <Image src={vest.data.slika} alt={vest.data.slikaAlt} widths={[800, 1280, 1800]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
     </figure>
   )}
-  <article class="section">
+  <article class="section" data-kod-tekst={JSON.stringify({ kopiraj: tx.tutorijali.kopiraj, kopirano: tx.tutorijali.kopirano, primer: tx.tutorijali.primer })}>
     <div class="wrap prose">
       {vest.naSrpskom && <p class="napomena">This article is available in Serbian only.</p>}
       <div lang={vest.naSrpskom ? 'sr' : undefined}><Content /></div>
-      {tutorijal && (prethodni || sledeci) && (
+      {serija && (prethodni || sledeci) && (
         <nav class="niz" aria-label={tx.tutorijali.meni}>
-          {prethodni ? <a href={putanja(jezik, `/tutorijali/${prethodni.slug}/`)} class="prethodni"><span>← {tx.tutorijali.prethodni}</span>{prethodni.data.naslov}</a> : <span />}
-          {sledeci && <a href={putanja(jezik, `/tutorijali/${sledeci.slug}/`)} class="sledeci"><span>{tx.tutorijali.sledeci} →</span>{sledeci.data.naslov}</a>}
+          {prethodni ? <a href={putanja(jezik, `/tutorijali/${serija.slug}/${prethodni.slug}/`)} class="prethodni"><span>← {tx.tutorijali.prethodni}</span>{prethodni.data.naslov}</a> : <span />}
+          {sledeci && <a href={putanja(jezik, `/tutorijali/${serija.slug}/${sledeci.slug}/`)} class="sledeci"><span>{tx.tutorijali.sledeci} →</span>{sledeci.data.naslov}</a>}
         </nav>
       )}
     </div>
   </article>
 </Base>
+
+<script>
+  // Prozori za kod: zaglavlje sa jezikom i dugme za kopiranje
+  const nazivi: Record<string, string> = { cpp: 'Arduino · C++', c: 'C', arduino: 'Arduino', python: 'Python', js: 'JavaScript', bash: 'Terminal' };
+  const clanak = document.querySelector<HTMLElement>('[data-kod-tekst]');
+  const t = JSON.parse(clanak?.dataset.kodTekst ?? '{}');
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const jezik = pre.dataset.language ?? 'plaintext';
+    const okvir = document.createElement('div');
+    okvir.className = 'kod';
+    const traka = document.createElement('div');
+    traka.className = 'kod-traka';
+    const oznaka = document.createElement('span');
+    oznaka.textContent = nazivi[jezik] ?? t.primer;
+    const dugme = document.createElement('button');
+    dugme.type = 'button';
+    dugme.className = 'kod-kopiraj';
+    dugme.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>${t.kopiraj}</span>`;
+    dugme.addEventListener('click', async () => {
+      const tekst = (pre.querySelector('code') ?? pre).innerText.replace(/\n$/, '');
+      try {
+        await navigator.clipboard.writeText(tekst);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = tekst; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      dugme.classList.add('ok');
+      dugme.querySelector('span')!.textContent = t.kopirano;
+      setTimeout(() => { dugme.classList.remove('ok'); dugme.querySelector('span')!.textContent = t.kopiraj; }, 1800);
+    });
+    traka.append(oznaka, dugme);
+    pre.replaceWith(okvir);
+    okvir.append(traka, pre);
+  });
+</script>
 
 <style>
   .niz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); }
